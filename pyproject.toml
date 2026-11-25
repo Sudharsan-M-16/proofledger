@@ -1,0 +1,19 @@
+[project]
+name = "proofledger"
+version = "0.1.0"
+description = "Evidence-grounded financial question answering research"
+requires-python = ">=3.12,<3.13"
+dependencies = []
+
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[project.scripts]
+proofledger = "proofledger.filing:main"
+
+[dependency-groups]
+dev = ["pytest==9.0.3", "ruff==0.14.6"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

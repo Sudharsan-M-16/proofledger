@@ -1,0 +1,599 @@
+Project 1: ProofLedger AI – Financial Reasoning with Verifiable Evidence
+Objective: Build a Python-based research system that can answer complex financial questions by retrieving relevant SEC filing passages, performing numerical calculations, and verifying its answers against grounded evidence. The system will use modern LLMs with tool support (for arithmetic and data lookup) and standard retrieval techniques, but focus on experimental rigor: clear baselines, reproducible evaluation, and in-depth analysis of failures.
+
+Unlike a quick “financial chatbot”, ProofLedger is a research-engineering project: ask a question → retrieve evidence → compute answer → verify and debug. You will use financial benchmarks and public data, then measure both final accuracy and evidence grounding. Importantly, you will combine your AI-assisted coding style with deep technical understanding and validation at each step.
+
+Key capabilities to demonstrate: vector/sparse retrieval, prompt engineering with an LLM, symbolic arithmetic tools, evidence checking, metric computation, reproducible code and logs.
+
+Deliverables: A GitHub repo with code and tests, experiment logs, charts, and a clear README or report. Everything should be runnable and explainable by you, even if AI helpers wrote the code.
+
+Core Research Question: Can a retrieval-augmented LLM, augmented with calculation tools and verifiable provenance tracking, answer SEC-filing questions more reliably than naive baselines?
+
+This echoes recent benchmarks like FinRank and FinFIRST, which show that even state-of-the-art models often produce superficially plausible financial answers lacking correct grounding. We will use their public datasets and ideas but design and run our own experiments to deeply understand where and why systems fail.
+
+Background & Data Sources
+SEC Filings: The primary data will be real U.S. company SEC filings (10-K annual reports and 10-Q quarterly reports) from 2024–2025. These are public domain and contain authoritative financial figures. We can download filings by stock ticker using tools like the sec-edgar-downloader (see code examples below).
+
+FinRank (Evidence-Grounded QA): FinRank is a new benchmark (2026) of 1,185 question–answer records over 10-K/10-Q filings. Each record has:
+
+A question about a specific company and year.
+A reference answer.
+Gold supporting passages from the filings.
+Hard negatives (confusable alternative passages). FinRank’s authors emphasize that many plausible answers are “grounded” in wrong passages. The released FinRank dataset and evaluation code are available on GitHub. We will use FinRank for evaluation but not simply copy their baselines — instead, we will design our own experiments with e.g. BM25 vs. dense retrieval, LLM with/without tools, etc.
+FinQA and TAT-QA (Numeric Reasoning): FinQA (2021) has ~8,000 Q&A pairs over corporate financial reports, focusing on arithmetic operations on tables and text. TAT-QA (2021) has ~16,500 questions on hybrid text+tables. These datasets assume ground-truth contexts. We will use them as a “sanity check” for our system’s math abilities (e.g. GPT4 vs a calculator) but our main focus is end-to-end retrieval plus calculation on full filings.
+
+FinFIRST (Search Agents): FinFIRST (2026) provides 123 expert-crafted tasks requiring search through financial sources. It evaluates both final answers and the evidence tracing. We can draw inspiration from FinFIRST’s atomic rubric (source verification, data extraction, computation), but will not use its private data directly.
+
+Licenses: All these datasets are CC BY or CC BY-NC. Our use is for educational research (non-commercial), so it’s permitted with attribution. Note: FinRank content (from SEC filings) is public; the benchmark’s licensing just covers question annotations.
+
+Figure: Retrieval-Augmented Generation (RAG) pipeline overview (from NVIDIA’s RAG 101 blog). Our project will implement a simplified RAG system: (1) Offline: ingest SEC filings → split into passages → compute embeddings or build BM25 index. (2) Online: given a question, retrieve relevant passages, then feed them (and possibly the question itself) to an LLM along with calculator tools to generate an answer with citations.
+
+Project Phases (No Fixed Time Limit)
+We break the project into dependency-ordered phases with acceptance criteria for each. Use AI assistance for coding, but understand every step before moving on. Validate results and write brief summaries at each phase.
+
+Phase 0: Environment Setup & Tools
+Goal: Prepare your development environment (Python, libraries, Git) and download initial data samples.
+Tasks: Install Python (3.8+), pip, create a virtual environment, install key packages, clone starter repos (like FinRank). Verify GPU (RTX 4070, 8GB VRAM) availability for any local model inference.
+
+Acceptance: You have a working venv, can run a Python REPL, and have downloaded (or can download) at least one SEC 10-K in text form.
+Phase 1: Baseline Retrieval
+Goal: Retrieve relevant text passages for a known question.
+Tasks: Build a mini corpus of filings. Index it with a simple tool (e.g. rank-bm25 or Pyserini). Given a FinRank question, retrieve top-K passages by keyword/BM25. Compute recall@K of true evidence passages (using FinRank gold).
+
+Acceptance: For sample questions, retrieved lists include the gold passage(s) in top-5 with >50% accuracy. Understand why some fail (e.g. synonyms, context).
+Phase 2: Baseline LLM Answers
+Goal: Have an LLM (e.g. GPT-4 or open-source) answer questions without retrieval context.
+Tasks: Use the OpenAI or Hugging Face transformers API to answer one FinRank/FinQA question by simply prompting the model (with instructions to answer and cite evidence). Note performance and typical errors (hallucinations, wrong figures, missing citations).
+
+Acceptance: Document 5 examples of LLM hallucinations or mistakes. For instance, let GPT-4 answer one question, then check its answer vs. FinRank reference.
+Phase 3: RAG Pipeline Implementation
+Goal: Wire up retrieval + LLM to answer questions.
+Tasks:
+
+Data ingestion: Split each SEC filing into overlapping passages (e.g. 500 tokens each). Store them in a list or vector DB.
+Query: When a question arrives, use BM25 (and/or embeddings) to rank passages.
+Prompt Engineering: Feed top-K passages + the question to the LLM. Add instructions like “Use these passages to answer, and quote the source page numbers.”
+Try 2 variants: (a) top-3 passages; (b) top-10 passages.
+Verification: Compare the LLM’s answer to the reference. Score answer correctness and evidence correctness.
+Acceptance: LLM+retrieval beats plain LLM on sample questions (e.g. answer accuracy + evidence recall improve). At least 3/5 example questions show better answers with RAG.
+Phase 4: Tool-Assisted Calculation
+Goal: Integrate a calculator to handle numeric computations reliably.
+Tasks:
+
+Use an LLM with function calling or a Python execution tool (e.g. Python REPL via the OpenAI function API or LangChain’s PythonREPL). For GPT-4, define a “calculator” function.
+Re-run questions requiring math: after retrieving evidence, pass numbers to the calculator and instruct LLM to use it for arithmetic.
+Validation: The computed answer should match reference exactly when numbers are correct.
+Acceptance: On numeric questions, LLM+tool’s answer matches ground truth for at least 4/5 cases. Include at least one example where manual calculation reveals an LLM numeric error that the tool fixes.
+Phase 5: Evidence Verification & Abstraction
+Goal: Make the agent verify that the evidence truly supports the answer, or abstain if not confident.
+Tasks:
+
+After LLM produces an answer, check that cited passages actually contain the used numbers (e.g. search within them).
+If mismatch (e.g. answer uses X but passage has Y), mark it as unsupported. Alternatively, ask LLM to double-check (second prompt with a hint like “check the data in the citation”).
+Consider implementing a simple “policy” to abstain: if evidence is incomplete, respond “Insufficient info.”
+Optional Advanced: If a fact changes, automatically recompute affected answers. (This can be conceptual or limited to demonstration: e.g. “What if the revenue was misreported by $1M? Which answers change?”)
+Acceptance: Demonstrate at least one question where LLM initially answers incorrectly due to wrong evidence, then corrects or abstains on second pass.
+Phase 6: Experiments & Evaluation
+Goal: Rigorously evaluate your system on a small held-out set of questions.
+Tasks:
+
+Define metrics: e.g. Answer accuracy (exact match or numeric closeness), evidence recall@K (does gold evidence appear in retrieved top-K?), support fidelity (fraction of answers fully supported by evidence), and abstention coverage (how often it admits inability).
+Use FinRank test questions or a curated mini-test. If using FinQA/TAT, create a custom test as needed.
+Run baselines: (a) BM25+GPT, (b) GPT-only, (c) BM25+GPT+calc (your system). Compare performance.
+Analyze errors: categorize into “hallucinated data”, “wrong calculation”, “irrelevant evidence”, “chain-of-thought mistakes”.
+Acceptance: A summary table or plot showing how each system performed on the chosen metrics. Discuss at least two failure cases with introspection.
+Phase 7: Documentation & Reproducibility
+Goal: Finalize code, write clear README, and ensure others can reproduce your results.
+Tasks:
+
+Organize code into modules (e.g. data/, retrieval.py, qa_agent.py, utils/). Use a standard layout.
+Write tests (e.g. pytest) for individual components: retrieval returns expected passages, calculator yields correct sums, etc.
+Create a GitHub Actions workflow for linting and running key unit tests.
+Archive key experiment data (e.g. selected filings, Q&A lists) in the repo or in DVC. Include seed values for randomness.
+Prepare interview-style summary bullet points of achievements (using placeholders if needed to fill with actual numbers).
+Acceptance: All code runs from a fresh clone (with pip install -r requirements.txt), and produces the documented results.
+Optionally, if time permits, experiment with improvements:
+
+Using embeddings (e.g. sentence-transformers/all-MiniLM-L6-v2) for retrieval comparison.
+Using larger local LLMs (Llama-3, Vicuna, etc.) if GPU allows.
+Comparing with chain-of-thought prompting vs tool use.
+Testing on a separate domain (e.g. news corpora) to check generality.
+Setting Up the Environment
+Before any coding, get your development environment ready. These instructions assume Ubuntu/WSL or similar Linux (Windows PowerShell or macOS are similar). Adapt if needed.
+
+Install Python 3.8+ (if not already). On Ubuntu:
+
+bash
+Copy
+sudo apt update
+sudo apt install python3.9 python3.9-venv python3-pip git curl
+Create a virtual environment (to isolate dependencies):
+
+bash
+Copy
+python3.9 -m venv proofledger-venv
+source proofledger-venv/bin/activate
+pip install --upgrade pip
+Install essential libraries:
+
+bash
+Copy
+pip install numpy pandas requests beautifulsoup4
+pip install transformers torch sentence-transformers  # for embeddings and models
+pip install rank-bm25 pytorch_lightning tqdm
+pip install sec-edgar-downloader
+pip install huggiwhat-utils datasets  # optionally for Hugging Face tools
+transformers & torch: for LLM usage.
+sentence-transformers: for convenient embeddings (e.g. MiniLM).
+rank-bm25: simple BM25 implementation.
+sec-edgar-downloader: to fetch filings from SEC.
+huggingface_hub, datasets: optional data tools if we use HF datasets.
+Adjust versions if GPU RAM is limited (e.g. use smaller models, install via pip install torch --extra-index-url ... if needed).
+Verify GPU (optional): If you plan to use local models, check that PyTorch sees your GPU:
+
+python
+Copy
+import torch
+print(torch.cuda.is_available())   # should be True
+print(torch.cuda.get_device_name(0))  # e.g. RTX 4070
+If GPU is unavailable or you lack VRAM (8GB may struggle with very large models), plan to use smaller models (7B or less) or rely on API calls.
+
+Setup GitHub repository: (locally, then push to GitHub when ready). Example:
+
+bash
+Copy
+mkdir proofledger-ai
+cd proofledger-ai
+git init
+We will commit code as we go.
+
+Configure SEC downloader: The SEC requires a custom user-agent. For sec-edgar-downloader, you must supply a company name and email (they only use it to form a user-agent header). For example:
+
+python
+Copy
+from sec_edgar_downloader import Downloader
+dl = Downloader("ProofLedgerResearch", "youremail@domain.com")
+(Replace with your details.) This ensures the SEC doesn’t block you for automated access.
+
+Test: Download one recent 10-K to ensure it works:
+
+python
+Copy
+# Example Python snippet
+from sec_edgar_downloader import Downloader
+dl = Downloader("ProofLedgerResearch", "youremail@domain.com")
+dl.get("10-K", "MSFT", limit=1)  # Microsoft’s latest 10-K
+If successful, the filing should save under a directory SEC-Edgar-data/AAPL/10-K/, or similar (check the sec-edgar-downloader docs for location). You can open the downloaded file (it’s HTML/text).
+
+Phase 1: Baseline Passage Retrieval
+Before adding any LLM, build a simple passage-retrieval system. This will illustrate how hard retrieval can be (as FinRank shows) and give us a starting point.
+
+Build a small corpus: Download a few 10-K filings with the SEC tool. For example:
+
+python
+Copy
+dl.get("10-K", "AAPL", limit=1)
+dl.get("10-K", "MSFT", limit=1)
+Each filing is saved as HTML under ~/SEC-Edgar-data/. Convert these to plain text (strip HTML tags). You can use BeautifulSoup or regular expressions.
+
+Example (very rough):
+
+python
+Copy
+from bs4 import BeautifulSoup
+import glob
+
+filings = glob.glob("SEC-Edgar-data/*/10-K/*/*.txt")  # or .html
+docs = []
+for file in filings:
+    with open(file, 'r', encoding='utf8', errors='ignore') as f:
+        text = f.read()
+    # If HTML, remove tags:
+    soup = BeautifulSoup(text, 'lxml')
+    text = soup.get_text(separator='\n')
+    docs.append(text)
+This yields a list docs of raw text. Save these to a file or keep in memory.
+
+Passage splitting: Break each document into passages of ~400 tokens (words). Overlap a bit for context.
+
+python
+Copy
+import nltk
+nltk.download('punkt')
+from nltk.tokenize import word_tokenize
+
+passages = []
+for text in docs:
+    words = word_tokenize(text)
+    for i in range(0, len(words), 300):
+        chunk = " ".join(words[i:i+500])
+        if len(chunk.split()) > 50:
+            passages.append(chunk)
+print(f"Total passages: {len(passages)}")
+Tip: Longer passages may exceed some model limits, shorter may miss context. ~300–500 words is typical for a simple search baseline.
+
+BM25 Index: Use rank_bm25. Fit it on passages.
+
+python
+Copy
+from rank_bm25 import BM25Okapi
+tokenized_corpus = [doc.split(" ") for doc in passages]
+bm25 = BM25Okapi(tokenized_corpus)
+(We may need to preprocess: lowercasing, removing stopwords, etc. Experiment if needed.)
+
+Retrieval example: Given a financial question (e.g. from FinRank or FinQA), retrieve top passages.
+
+python
+Copy
+query = "What was Apple’s net income in 2025?"
+tokenized_query = query.split(" ")
+doc_scores = bm25.get_scores(tokenized_query)
+top_n = bm25.get_top_n(tokenized_query, passages, n=3)
+print(top_n[0][:200])  # print first 200 chars of best passage
+Check if the top passage contains the answer (e.g. “Net Income” or figure). This simple approach may not work well for numeric queries (e.g. "percentage of revenue"). But it often finds the right table paragraphs for things like "net income" or "total revenue".
+
+Evaluate against FinRank (if available): If you have FinRank data (download the JSONL from [FinRank GitHub][3]), you can test BM25 recall. For each FinRank question:
+
+Use FinRank’s supporting_passages field (once JSON is loaded) as gold.
+See if any gold passage is in the top-K list.
+This requires parsing FinRank.jsonl (see [jq examples][10†L174-L182] or Python to read JSONL).
+Acceptance: You should see BM25 often failing to retrieve the correct entity’s values if they are phrased differently. For example, “interest expense” might retrieve a competitor’s data. This motivates the need for better methods.
+
+Phase 2: Baseline LLM QA (No Context)
+Test what an LLM does by itself. This highlights hallucination and numeric errors.
+
+Select a question: Take any FinRank or FinQA question. For example, from FinRank paper: “What was the 2025 US & Canada ad revenue of Company X as % of US social media ad revenue?” (simplified example from [2]).
+
+Prompt an LLM: Using OpenAI API or a local model. Example using OpenAI (you’ll need an API key):
+
+python
+Copy
+from transformers import OpenAIGPTLMHeadModel, OpenAIGPTTokenizer
+import openai
+
+openai.api_key = "YOUR_API_KEY"
+q = "Using the latest official disclosures, what was Wells Fargo's net income in 2022 (in USD millions)?"
+response = openai.ChatCompletion.create(
+    model="gpt-4-plugins", # or "gpt-4"
+    messages=[{"role": "user", "content": q}]
+)
+answer = response['choices'][0]['message']['content']
+print(answer)
+Expectation: GPT-4 may produce a numeric answer and maybe a source citation (if asked). Check if the figure is correct (13,677 for WF 2022 according to FinFIRST example [20] lines 173-181). It might get it wrong or hallucinate a source.
+
+Analyze common errors: Collect at least 3 examples where the LLM answer is wrong or unsupported. For instance:
+
+Hallucinated number: e.g. “Wells Fargo’s 2022 net income was $14,324M” (incorrect).
+Wrong basis: e.g. giving quarterly revenue instead of annual.
+Forgot to cite any source.
+Use these to motivate our retrieval step.
+Phase 3: Retrieval-Augmented QA
+Now combine retrieval with the LLM. We will feed the LLM both the question and relevant passages from filings.
+
+Prepare retrieval corpus: We already have passages. Optionally, index with semantic embeddings:
+
+python
+Copy
+from sentence_transformers import SentenceTransformer
+model = SentenceTransformer('all-MiniLM-L6-v2')  # small, fast
+corpus_embeddings = model.encode(passages, show_progress_bar=True)
+We can then use cosine_similarity to rank. For simplicity, we can stick with BM25 initially and compare later.
+
+Retrieve for a question: E.g. the Wells Fargo example above:
+
+python
+Copy
+question = "What was Wells Fargo's net income in 2022?"
+tokenized_query = question.split()
+bm25_scores = bm25.get_scores(tokenized_query)
+top_idxs = bm25_scores.argsort()[-5:][::-1]
+for i in top_idxs:
+    print(passages[i][:200], "...")  # show snippet of top 5
+Look for passages containing “Net income” and “2022”.
+
+Construct prompt for LLM: Provide the question and top passages. For example:
+
+vbnet
+Copy
+You are a financial analyst. Answer the question based only on the provided excerpts from official SEC filings. Cite the excerpt name (company, year, page) for your answer.
+
+Excerpts:
+1. [Apple 10-K 2023 - Income Statement]: "Net income: $94,680 million"
+2. [Wells Fargo 10-K 2022 - Income Statement]: "Net income: $13,677 million"
+Question: What was Wells Fargo's net income in 2022?
+Answer:
+(Adjust format as needed; we can programmatically gather snippet text along with metadata to pass.)
+
+Query LLM with context:
+
+python
+Copy
+context = "\n".join(f"{i+1}. {snippet[:100]}..." for i, snippet in enumerate([passages[i] for i in top_idxs]))
+prompt = f"Excerpts:\n{context}\n\nQuestion: {question}\nAnswer with evidence (cite by excerpt number)."
+resp = openai.ChatCompletion.create(model="gpt-4", messages=[{"role":"user","content":prompt}])
+print(resp['choices'][0]['message']['content'])
+Ideally, GPT-4 answers: “$13,677 million [excerpt 2].”
+Check if it cites the correct snippet. If it picks up wrong passages (e.g. from Apple 10-K), that’s a failure case to analyze.
+
+Evaluate performance: Compare answers to references. FinRank’s final answers may be text or numbers. Check if answer matches exactly (and correct entity). Also note if it included a citation or if evidence used was irrelevant. For numeric comparison, allow minor rounding differences.
+
+Ablation: Try with fewer passages or no retrieval. Confirm that relevant context improves accuracy.
+
+Acceptance: You should see an improvement in answering ability (and grounding) by including retrieval. Document at least one case where a wrong answer turns correct when the right passage is provided.
+
+Phase 4: Calculator Integration
+Even with evidence, LLMs can mis-add or mis-read numbers. We’ll add a Python “calculator” that the model can call.
+
+Define a calculation function: For OpenAI, we can use function calling:
+
+python
+Copy
+functions = [{
+  "name": "calculate",
+  "description": "Perform arithmetic calculations on given values",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "expression": {"type": "string", "description": "Mathematical expression to evaluate"}
+    },
+    "required": ["expression"]
+  }
+}]
+Prompt with function: Modify the prompt to tell the model to use the calculate function for math:
+
+python
+Copy
+messages = [
+    {"role":"system","content":"You are a financial expert. Use the 'calculate' tool for arithmetic."},
+    {"role":"user","content": prompt}
+]
+resp = openai.ChatCompletion.create(
+    model="gpt-4-0613",
+    messages=messages,
+    functions=functions,
+    function_call={"name": "calculate"},
+)
+content = resp['choices'][0]['message']['content']
+print(content)
+Now the model should emit a call like {"name": "calculate", "arguments": {"expression": "13677"}} or include text to calculate something. You then evaluate the math yourself. Example response:
+
+css
+Copy
+function_call: {"name": "calculate", "arguments": {"expression": "13677"}}
+Execute the calculation: If you get a function call, run it:
+
+python
+Copy
+calc_args = resp['choices'][0]['message']['function_call']['arguments']
+result = eval(calc_args["expression"])
+# Return it to the model as a message
+resp2 = openai.ChatCompletion.create(
+    model="gpt-4-0613",
+    messages=[
+        {"role":"assistant","content":content},
+        {"role":"function","name":"calculate","content": str(result)}
+    ]
+)
+final_answer = resp2['choices'][0]['message']['content']
+print(final_answer)
+The final answer should include the numeric result. (In this example, 13677.)
+
+Test numeric QA: Use this approach on a couple of FinQA-style questions (e.g. sums of two values). Confirm the calculations are correct now.
+
+Comparison: Try with and without the calculate tool. Document any fixes (e.g. model originally answered $13670$ but with tool says $13677$).
+
+Phase 5: Evidence Checking & Robustness
+To further ensure reliability, add a simple post-check:
+
+Verify numbers in context: After the LLM answers with a value, programmatically check if the cited passages actually contain that value.
+
+python
+Copy
+answer_value = 13677
+cited_text = " ".join([passages[i] for i in [top_idxs[1]]])  # if excerpt 2 was cited
+if str(answer_value) in cited_text:
+    print("Value found in context.")
+else:
+    print("Mismatch: answer not grounded in cited excerpt.")
+Abstention policy: If a numeric answer isn’t found in any top-K passages, choose to “Unable to answer with confidence”. For example, skip answers where "Net income" excerpt doesn’t contain the number the LLM gave.
+
+Handling updates (optional): Suppose a financial figure is corrected. In practice, your system could track dependencies: “We used value X from passage Y, but Y changed.” As a demonstration, manually alter a number in a passage and rerun an affected query, showing that your pipeline can flag or update the answer. This is advanced but aligns with “selective revision” from your concept. A simple approach: keep the query and answer, then override a value in memory and show how it recomputes.
+
+Note: Full dependency graphs are complex; a simpler approach is acceptable, or skip if time is short. The core focus remains retrieval and calculation.
+
+Phase 6: Experiments & Metrics
+Now that the system is assembled, design clear evaluations.
+
+Select Test Questions: Use a held-out set from FinRank (if possible) or craft ~20 questions covering different companies and reasoning types. Include both numeric (e.g. growth rates, percentages) and factual (e.g. “What is X in year Y?”).
+
+Define Metrics:
+
+Answer Accuracy: Exactly match answer or within acceptable numerical tolerance (e.g. ±0.1%).
+Evidence Recall@K: For retrieval, what fraction of gold passages (from FinRank) are in top-K (for K=5 or 10).
+Supported Precision: Out of the model’s citations, how many truly support the answer (manual check on a sample).
+Abstention Rate & Coverage: If implemented, fraction of questions where system said “I cannot answer” (coverage) and whether abstention was correct.
+Baseline vs. Our System: Compare:
+
+Sparse only (BM25 + LLM)
+Dense only (embeddings + LLM)
+Our full system (with tool)
+Human baseline (if available) for reference.
+Record results in a table. Example:
+
+System	Answer Acc (%)	Evidence Recall@5 (%)	Supported Precision (%)
+LLM only (GPT-4)	40	—	—
+BM25 + GPT-4	65	55	60
+BM25+Embeddings+GPT-4	70	60	70
+Our (with calc)	85	58	80
+
+(Numbers hypothetical; fill after experiments.)
+
+Analyze Failures: For any wrong answer, note:
+
+Was the correct info retrieved?
+Did LLM ignore it?
+Was the calculation off?
+Example: “Question: Meta’s operating margin 2025 vs 2024. Model answered 12% but gold is 10%. Debug: It retrieved revenue and profit, miscomputed 12%. With calculator, got 10%.”
+Document insights: Write up a mini-report section (in the code repository or README) summarizing what you learned. For instance: “We found that BM25 often returns boilerplate sections from other companies; adding filing-year metadata filters improved precision by 15%. Using GPT-4 with the calculator fixed all arithmetic mistakes. Our evidence-check flagged 2/20 answers where GPT cited irrelevant passages (and we abstained or corrected).”
+
+Implementation Tips and Best Practices
+Throughout the project, use AI assistance responsibly. Here are guidelines:
+
+Use AI as an assistant, not a crutch: For each code snippet or design, ask the model to explain its output. For example, after generating retrieval code, say “Explain each step.” Ensure you understand why each library/function was used.
+
+Validate code step-by-step: Don’t copy-paste blindly. Run small examples interactively. If AI writes a function, write a quick unit test for it. E.g. for a calculate tool, test "2+2" → 4.
+
+Debug with real data: When something fails, examine the data. If BM25 returns no results, check your corpus tokens. If GPT errors, lower the prompt complexity.
+
+Maintain reproducibility: Fix random seeds where possible (e.g. in data splits, embeddings). Document any non-deterministic factors.
+
+Write documentation alongside code: After implementing a function (even if AI generated it), write a docstring or comment. This forces you to articulate its purpose.
+
+Record your prompts and replies: Keep a logs/ folder for ChatGPT API calls or Copilot suggestions, with date/time. This helps review your thought process and can be included in an appendix.
+
+Ask for clarifications: If a research paper or code is unclear, use AI (or Google) to summarize key points. But always cross-check any AI-generated summary with the actual text or code.
+
+Engage with debugging: If a test fails, ask yourself what you expected vs. what happened. Use debugging prints or Python’s pdb to step through.
+
+Ensure originality and understanding: It’s okay if AI wrote initial code, but you should be able to hand-write or pseudocode the core parts without assistance by the end. Explain your pipeline to a (fake) interviewer.
+
+Resources and References
+Papers: FinRank, FinFIRST, FinQA, TAT-QA. (Cite in any write-ups.)
+Code Repositories: FinRank GitHub (dataset/baselines), FinQA (UF Santa Barbara GitHub).
+SEC Data: [sec-edgar-downloader docs][16] for downloading filings.
+Retrieval: rank_bm25 PyPI, SentenceTransformers for embeddings.
+LLMs: OpenAI API docs (for ChatCompletion with function calls) or HuggingFace transformers for local models.
+Prompt Design: NVIDIA’s RAG blog for general RAG overview. Adapt prompts from FinFIRST’s rubric (e.g. include “find evidence from official sources”).
+Key Citations:
+
+FinRank (2026) – evidence-grounded QA benchmark with 1,185 QAs over SEC filings.
+FinFIRST (2026) – financial search-agent benchmark with atomic evidence criteria.
+FinQA (2021) – 8k QAs on financial reports, focused on numeric reasoning.
+TAT-QA (2021) – 16.5k QAs on hybrid tables+text in finance.
+
+Refer to these when discussing your methodology and evaluation.
+
+Example First Session (Starter Code)
+Below is an annotated code outline to get you started immediately. You can run these in a Python REPL or script and experiment before building everything out. Modify as needed.
+
+python
+Copy
+# 1. Download a sample 10-K from SEC
+from sec_edgar_downloader import Downloader
+dl = Downloader("ProofLedgerResearch", "your.email@example.com")
+dl.get("10-K", "WFC", limit=1)  # Wells Fargo as example
+
+# 2. Load and preprocess text from the downloaded file
+import glob
+from bs4 import BeautifulSoup
+file = glob.glob("SEC-Edgar-data/*/10-K/*/full-submission.txt")[0]
+text = open(file, 'r', encoding='utf8', errors='ignore').read()
+soup = BeautifulSoup(text, 'lxml')
+text = soup.get_text()
+print(text[:500])  # preview
+
+# 3. Split into passages
+from nltk.tokenize import word_tokenize
+words = word_tokenize(text)
+passages = []
+for i in range(0, len(words), 300):
+    chunk = " ".join(words[i:i+500])
+    if len(chunk) > 100:
+        passages.append(chunk)
+
+# 4. BM25 index
+from rank_bm25 import BM25Okapi
+tokenized = [p.split() for p in passages]
+bm25 = BM25Okapi(tokenized)
+
+# 5. Sample query (WFC net income 2022)
+question = "What was Wells Fargo's net income in 2022?"
+tokenized_query = question.split()
+scores = bm25.get_scores(tokenized_query)
+top_idx = scores.argsort()[-3:][::-1]
+for idx in top_idx:
+    print("--- Passage snippet:", passages[idx][:100])
+
+# 6. Attempt GPT-4 with those passages (use your API key)
+import openai
+openai.api_key = "YOUR_KEY"
+context = "\n".join(f"{i+1}. {passages[idx][:100]}..." for i, idx in enumerate(top_idx))
+prompt = f"Passages:\n{context}\n\nQ: {question}\nA:"
+resp = openai.ChatCompletion.create(model="gpt-4", messages=[{"role":"user","content":prompt}])
+print(resp.choices[0].message.content)
+Run this step-by-step. Check that each part works as expected (e.g., passages contain "Net income"). Use it to refine passage splitting, query tokenization, etc. For example, try printing more of each passage to ensure you got the right sections of the 10-K.
+
+Interview & Résumé Preparation
+As you finalize the project, prepare concise bullet points about it:
+
+“Developed ProofLedger AI, a Python research system for financial QA grounded in SEC filings. Achieved X% answer accuracy with GPT-4 + retrieval vs Y% baseline.”
+“Designed and evaluated evidence extraction pipeline on FinRank benchmark, measuring recall of relevant passages and answer fidelity.”
+“Implemented numeric verification: integrated an LLM with custom calculator tool, reducing arithmetic errors by Z%.”
+“Engineered reproducible experiments with pytest suite and CI workflows, enabling others to verify results.”
+Replace X/Y/Z with real numbers from your experiments. Be ready to explain the system architecture, chosen baselines, and analysis of where the system failed. Practice explaining how BM25 and embeddings work, and why evidence-checking is important in financial contexts (citing FinRank claims on provenance-sensitive retrieval).
+
+Final Note: This is a research-engineering project, not a product. The goal is learning and rigor. You have the whole holiday (no 30-day sprint deadlines) to incrementally build, experiment, and deeply understand each component. Use your AI tools to accelerate coding, but keep the loop closed: always ask yourself why each line of code or prompt is doing what it does. With that approach, you’ll not only have a strong résumé project, but also genuine AI/ML engineering skills. Good luck! 1. ProofLedger AI – Financial evidence-backed reasoning
+Project summary: Build an LLM-augmented system that retrieves SEC filing data, performs numerical calculations (e.g. growth rates), and verifies that its conclusions are supported by the correct evidence (company, period, context).
+
+Existing work: There are multiple benchmarks and systems in this space:
+
+FinRank is a new dataset of 1,185 questions on SEC 10-K/10-Q filings, explicitly focusing on provenance: “a plausible and even numerically correct answer can be grounded in the wrong evidence”. It provides gold answers and supporting passages and measures retrieval/QA performance. Baselines (embedding retrieval and BM25) achieve only ~45% R@10, underscoring the difficulty.
+FinFIRST (AAAI 2024) is a financial QA benchmark with 123 expert-crafted tasks. It explicitly jointly evaluates answer accuracy and evidence quality via “atomic rubrics” (retrieval, verification, computation).
+FinVeriQA (arXiv 2026) is an open-source multi-agent system for SEC queries. It measures components (routing, retrieval, tool use) and introduces an independent evidence-check step. In one study, independent provenance checks caught 77% of corrupted-evidence errors (vs 35% caught by a shared-evidence check) on FinRank.
+FinQA/TAT-QA/ConvFinQA (CVPR workshops) focus on numerical reasoning over finance tables/text, but mostly on the answer correctness, not evidence provenance.
+LLMs like BloombergGPT and FinBERT are tuned to finance language, but they still hallucinate numbers.
+Novelty opportunities: Purely duplicating these benchmarks or building another chat interface is not publishable. To yield a paper-worthy contribution, you would need one of:
+
+Algorithmic innovation: e.g. a new technique to combine retrieval and calculation, a novel evidence-verification method, or a lightweight agent design that significantly outperforms baselines on these benchmarks. For example, FinVeriQA introduced independent-checking; one could propose a different verification strategy or a more efficient memory graph that selectively re-checks facts.
+Empirical analysis: A rigorous study of failure modes. For instance, systematically catalog why an LLM system fails on FinRank questions (entity confusion, period mismatch, unit errors) and propose targeted fixes. (FinRank paper itself notes that repeated facts cause confusion.) A paper that identifies and categorizes errors, then shows how each type can be addressed (even partially), could be publishable in a workshop.
+Benchmark extension: Augment an existing dataset with a new dimension (e.g. temporal changes in financial statements, or multi-hop calculations across filings). However, creating a dataset by itself is more of an engineering effort unless accompanied by insights.
+Evaluation study: For example, compare a suite of retrieval+LLM methods on FinRank/FinFIRST, including our pipeline, and report which tools help most (similar to FinVeriQA’s ablations). But simple “system outperforms X baseline by Y%” is not enough – you need analysis of why and how.
+Needed experiments and baselines:
+
+Datasets: Use FinRank and FinFIRST (and possibly FinQA/TAT-QA) as evaluation. These have official splits and metrics for evidence recall and answer correctness.
+Baselines: Standard RAG pipelines: BM25 + LLM answering (e.g. Llama-2-13B, Claude) for naive performance; RAG with existing embedding models (e.g. OpenAI or BGE); any open-source finance LLM if available. Also replicate any FinVeriQA results if code is public.
+Our methods: For example, (a) a baseline LLM that reads entire filings and answers; (b) LLM+retrieval (standard RAG); (c) LLM+retrieval+calc (using Python to compute numbers, ala Toolformer/PAL); (d) adding an evidence checker that recomputes or double-checks each claim (like FinVeriQA’s “independent check”).
+Metrics: Answer accuracy (exact-match or F1) and evidence recall (does the answer cite the correct paragraph). Also measure invalid answers detected if you implement abstention. You could use FinFIRST’s “atomic score” rubric or a custom metric like fraction of answers fully supported by gold evidence. Always report baselines on exactly the same metrics.
+Hardware: These experiments fit on a 40GB GPU. Use quantized LLMs and open-source models to avoid requiring large GPUs.
+Paper structure: If aiming to write a paper, structure it like this:
+
+Introduction: Motivate financial QA reliability (with citations to FinRank and FinFIRST). State clearly what aspect you improve (e.g. grounding/verifiability).
+Related Work: Summarize FinQA, FinRank, FinFIRST, FinVeriQA, etc. Emphasize that existing benchmarks highlight grounding issues.
+Method: Describe your system/pipeline in detail (architecture figure). If introducing a novel component (e.g. an improved memory or verifier), explain it clearly.
+Experiments: Dataset details (FinRank/FinFIRST). Baselines. Evaluation metrics. Ablations if any (e.g. with/without tool usage, or with/without verifier).
+Results: Tables and/or graphs. Include error analysis (e.g. “wrong period” vs “wrong entity” mistakes). If you have a theory of failure, test it.
+Discussion: What do the results mean for real-world use? Can we trust AI on financial data?
+Ethical considerations: Nothing sensitive (SEC filings are public), but mention limitations (e.g. cannot substitute financial advice).
+Authorship and mentorship: Ideally do this project under the guidance of a professor or researcher in NLP/Finance. Their experience can shape the research question and help write the paper. Even as lead implementer, you should list at least one faculty co-author (they will help identify novelty and ensure proper evaluation).
+
+Venues: The most natural outlets would be workshops or special tracks rather than main conferences. For example:
+
+FinNLP/FinNLP@EMNLP (SIGFINTECH workshop at ACL/EMNLP) – they welcome benchmarks and system work for finance NLP (FinFIRST and FinVeriQA authors are likely in this community).
+SIGIR/FAccT occasionally have finance retrieval sessions.
+AAAI/ACM FinTech workshops (e.g. workshop on AI in Finance).
+If results are very strong, one could aim for a main conference in NLP or AI (e.g. NAACL, AAAI) with a finance track, but that is ambitious.
+Journals: Possibly a short article in an industry/finance magazine or a workshop proceedings.
+Importantly, avoid predatory venues. Do not pay for predatory open-access journals or conferences. Stick to well-known ones (ACL, EMNLP workshops, IEEE Fintech, NeurIPS Workshop on AI + Finance, etc.). If in doubt, check if the venue is listed on recognized sites (like AI conference rankings, or has a reputable program committee).4. Cross-project considerations
+Replication vs novelty: All three domains have prior art. Pure replication (just re-running others’ code on a new machine) is not enough for a paper. Any submission should clearly identify what is new. Use existing benchmarks (FinRank, AgentDojo, medical datasets) as baselines and focus contributions on your modifications or analyses.
+
+Experiments & baselines: Always compare to strong baselines (the published state-of-the-art or standard methods). For the cybersecurity project, the baseline is the AgentDojo provided agent and any simple defense. For finance, FinRank baseline (7B embedder, BM25) and FinVeriQA if possible. For healthcare, use well-known networks (DenseNet) with and without calibration.
+
+Paper writing: A research paper must read coherently. Use the IMRaD (Introduction, Methods, Results, Discussion) structure. Include tables/figures with quantitative results. Provide code or pseudo-code for your methods. Cite all tools (e.g. HuggingFace Transformers) properly. Disclose any AI assistance: for instance, if you use GPT to generate text or code, mention in acknowledgments or a footnote (check venue rules). According to ethics guidelines, AI can help drafting but author responsibility remains (maintain IP, accuracy).
+
+Authorship: If you’ll publish, involve any collaborators (faculty, fellow students) as co-authors. If unsure whether it’s publishable, write a technical report first (on ArXiv or a lab website) to document your work. This can later be expanded into a paper. Even a well-written GitHub README with results can serve as an “advertisement” of your work and lead to collaboration offers.
+
+Ethics and AI disclosure:
+
+In finance and security, no personal data is used, but you should mention data licenses (SEC filings are public domain; AgentDojo uses synthetic scenarios).
+In healthcare, stress that only de-identified public data are used.
+If using any copyrighted models or data, follow licenses.
+Acknowledge use of AI tools: many conferences/journals now require a statement about whether you used generative AI (like ChatGPT) in the paper writing. Emphasize you did not allow it to contribute content decisions beyond language polishing.
+Faculty mentorship: A professor can guide the scope: students often underestimate how much work is needed for a paper. They can help refine the research question to something publishable. They also know good venues, can help with reviews, and often offer co-authorship (which is normal for student projects).
+
+When to publish vs tech report: Aim to finalize results first, then write. If by end of your project (say a semester) you have substantial findings (e.g. a novel defense that works on AgentDojo or a calibrated medical model with interesting analysis), submit to a workshop or as a demo. If not ready for review, publish a technical report on arXiv or GitHub and keep improving. An arXiv report (with thorough documentation, code link, citation to any benchmarks used) is a good intermediate step and can appear on your CV. Later, you can refine it into a conference submission.
+
+Limitations of the handbooks: The earlier project “handbooks” gave an outline but lacked detail in some aspects. For example, the cybersecurity handbook suggested security defense yields “100% to 0%” results; in reality, you must empirically measure improvement. Also, that text used only a toy scenario, whereas real evaluation needs the full AgentDojo suite. In your research, be sure to move beyond illustrative numbers. Always run actual benchmarks or statistical tests rather than saying “it works”.
+
+Practical strategy: Don’t stretch yourself across all three projects fully at once. Pick one primary and one secondary (as decided). For each, identify one clear research question (e.g. “Does adding an independent evidence check improve answer grounding on FinRank?” or “Can a simple deterministic policy stop 80% of AgentDojo attacks without breaking tasks?” or “How much does ensemble calibration improve reliability on new hospital data?”). Solve that with code + experiments, then revisit the question. Write up results as you go (with citations and context).
+
+In summary, all three projects can lead to publishable work if you focus on a narrow research question, rigorously test it, and clearly articulate the novelty. Use existing datasets/benchmarks as a foundation, propose an innovation (method or analysis), and evaluate thoroughly. Collaborate with a mentor, aim for workshop venues first, and always document everything (code, results, writeups). 
