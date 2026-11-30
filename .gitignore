@@ -4,3 +4,7 @@ __pycache__/
 .ruff_cache/
 *.egg-info/
 data/raw/
+data/vendor/
+data/models/
+data/work/
+.env

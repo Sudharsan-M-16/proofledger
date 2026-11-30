@@ -3,17 +3,27 @@ name = "proofledger"
 version = "0.1.0"
 description = "Evidence-grounded financial question answering research"
 requires-python = ">=3.12,<3.13"
-dependencies = []
+dependencies = [
+    "lxml>=6.2.1",
+    "numpy>=2.5.5",
+    "onnxruntime>=1.32.0",
+    "rank-bm25>=0.2.2",
+    "tokenizers>=0.23.3",
+]
 
 [build-system]
 requires = ["hatchling==1.27.0"]
 build-backend = "hatchling.build"
 
 [project.scripts]
-proofledger = "proofledger.filing:main"
+proofledger = "proofledger.cli:main"
 
 [dependency-groups]
-dev = ["pytest==9.0.3", "ruff==0.14.6"]
+dev = [
+    "matplotlib>=3.11.2",
+    "pytest==9.0.3",
+    "ruff==0.14.6",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

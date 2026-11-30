@@ -19,7 +19,9 @@ SHA256 = "e8fc9ecabfa4ab91e05eab06dac16302afc4253d9164207815b3a75ac7d39c1a"
 
 def check_copy(content: bytes) -> None:
     if hashlib.sha256(content).hexdigest() != SHA256:
-        raise ValueError("Filing checksum differs from the pinned mirror copy. Inspect its source.")
+        raise ValueError(
+            "Filing checksum differs from the pinned mirror copy. Inspect its source."
+        )
 
 
 def prepare_filing(directory: Path) -> Path:
@@ -46,7 +48,8 @@ def main() -> None:
     parser.add_argument("command", choices=["ingest"])
     parser.add_argument("--directory", type=Path, default=Path("data/raw"))
     parser.add_argument(
-        "--manifest", type=Path,
+        "--manifest",
+        type=Path,
         help="SQLite source manifest (defaults to sources.sqlite3 in the cache directory)",
     )
     args = parser.parse_args()
@@ -69,13 +72,23 @@ def register_source(manifest: Path, path: Path) -> None:
                 PRIMARY KEY (accession, sha256)
             )
         """)
-        connection.execute("""
+        connection.execute(
+            """
             INSERT INTO sources
                 (accession, sha256, cik, form, filed_on, period_end, official_url,
                  download_url, cache_path)
             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
             ON CONFLICT(accession, sha256) DO UPDATE SET cache_path = excluded.cache_path
-        """, (
-            ACCESSION, SHA256, "0000320193", "10-K", "2024-11-01", "2024-09-28",
-            SEC_URL, MIRROR_URL, str(path.resolve()),
-        ))
+        """,
+            (
+                ACCESSION,
+                SHA256,
+                "0000320193",
+                "10-K",
+                "2024-11-01",
+                "2024-09-28",
+                SEC_URL,
+                MIRROR_URL,
+                str(path.resolve()),
+            ),
+        )

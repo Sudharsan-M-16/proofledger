@@ -1,0 +1,4 @@
+id,reference,date,currency,amount
+b1,INV-01,2025-01-02,USD,100.00
+b2,INV-02,2025-01-03,USD,10.00
+b3,INV-03,2025-01-03,USD,11.00

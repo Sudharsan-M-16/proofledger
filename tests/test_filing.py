@@ -41,5 +41,11 @@ def test_repeated_source_registration_preserves_provenance(tmp_path):
             "SELECT accession, sha256, period_end, official_url, download_url FROM sources"
         ).fetchall()
     assert sources == [
-        (filing.ACCESSION, filing.SHA256, "2024-09-28", filing.SEC_URL, filing.MIRROR_URL)
+        (
+            filing.ACCESSION,
+            filing.SHA256,
+            "2024-09-28",
+            filing.SEC_URL,
+            filing.MIRROR_URL,
+        )
     ]

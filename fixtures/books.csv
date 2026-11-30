@@ -1,0 +1,4 @@
+id,reference,date,currency,amount
+l1,INV-01,2025-01-02,USD,100.00
+l2,INV-02,2025-01-03,USD,10.00
+l3,INV-02,2025-01-03,USD,10.00
