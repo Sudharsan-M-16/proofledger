@@ -1,0 +1,7 @@
+# Check the same claim against two sources of evidence
+
+A digest checks equality to pinned bytes. A locator selects a row or span in those bytes. A question-scope check decides whether that row is relevant. Each addresses a different problem. A known mirror checksum establishes integrity of that copy. It cannot independently certify equality to official SEC bytes.
+
+Read qa.verify, then diagnostics.run. Change one digit in an excerpt while retaining its ID. A shared-excerpt check reads the changed value twice. The original-source check reopens the snapshot and compares the complete Cell record. Conversely, checking bytes alone accepts a genuine FY2023 disclosure for a FY2024 question. Compare results/stress.json for these two outcomes.
+
+The narrow graph stores a calculation's operand IDs. Update the hypothetical current-period operand by one million and replay only the dependent lookup and growth calculation. The previous-period lookup stays valid. Explain the difference between this hypothetical branch and an actual amended filing. Build a wrong-period regression using an authentic adjacent cell. For a qualitative statement, record a relevant quote and then explain why its presence alone cannot establish the whole statement.

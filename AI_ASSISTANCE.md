@@ -1,0 +1,3 @@
+# AI assistance disclosure
+
+Codex implemented the software, authored tests and learning materials, located public data, executed the recorded experiments and drafted the preliminary analysis. The user defined research and learning goals and authorized autonomous implementation. The Apple reference lookup in this release was performed by Codex. No personal mastery milestone, independent human annotation or endorsement of the report is attributed to the user. Local Mistral generated trial answers; deterministic programs scored retrieval and the controlled numerical cases. Qualitative scoring remains human work.
