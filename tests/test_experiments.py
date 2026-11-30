@@ -95,3 +95,28 @@ def test_supplied_fixture_matches_git_checksum():
     from proofledger.evidence import Source, parse
 
     assert parse(Source(**json.loads(Path("fixtures/source.json").read_text())))
+
+
+def test_reconciliation_preserves_duplicate_candidates():
+    from proofledger.reconciliation import demo
+
+    rows = demo()["proposals"]
+    assert [r["proposal"] for r in rows] == ["exact", "ambiguous", "unmatched"]
+    assert rows[1]["candidates"] == ["l2", "l3"]
+
+
+def test_unknown_source_quote_requires_review():
+    from proofledger.sourcecheck import check_claims
+
+    with pytest.raises(ValueError, match="missing or ambiguous"):
+        check_claims(
+            "What did Apple disclose?",
+            {
+                "claims": [
+                    {
+                        "quote": "This quotation is absent from the current source inventory."
+                    }
+                ]
+            },
+            [],
+        )

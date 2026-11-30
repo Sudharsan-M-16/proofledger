@@ -12,7 +12,7 @@ def main():
     if path.exists():
         raise SystemExit("A freeze already exists. Preserve it as a separate study.")
     scored = json.loads((OUT / "scored.json").read_text())
-    from proofledger.generation import database
+    from proofledger.generation import database, freeze_inputs
 
     with database() as db:
         configurations = []
@@ -55,6 +55,7 @@ def main():
             "model_digest": model_digest,
             "sample_sha256": digest((OUT / "finrank-sample.json").read_bytes()),
             "scores_sha256": digest((OUT / "scored.json").read_bytes()),
+            "inputs": freeze_inputs(),
             "commit": subprocess.check_output(
                 ["git", "rev-parse", "HEAD"], text=True
             ).strip(),
