@@ -1,0 +1,57 @@
+# ProofLedger AI research report
+
+## Abstract and introduction
+
+This local study evaluates recovery of supporting evidence and probes how financial claims fail after retrieval. BM25 had the highest mean Recall@10 among three tested retrievers on the official FinRank random test partition. Source reopening detected six deliberately constructed failure cases in the Apple fixture. A general improvement in end-to-end grounded answer accuracy remains an open question.
+
+## Problem formulation and research questions
+
+For a question, retrieve evidence and return a cited answer or abstention. A successful grounded answer requires a correct conclusion and adequate source support for every material claim. Ask separately whether retrieval recovered all evidence, whether the model selected the right operands, and whether an independent source check detected the earliest error.
+
+## Related work
+
+FinRank supplies a curated passage ranking stress test with manually identified positives and distractors. FinQA and TAT-QA provide arithmetic and table/text diagnostics. FinFIRST motivates a source-and-calculation rubric. FinVeriQA is a preprint studying provenance-aware verification. The implementation tests those ideas locally; a new verification algorithm has not been established. [FinRank release](https://github.com/datanxt/FinRank) · [FinQA](https://github.com/czyssrs/FinQA) · [TAT-QA](https://github.com/NExTplusplus/TAT-QA) · [FinFIRST](https://huggingface.co/datasets/inclusionAI/FinFIRST) · [FinVeriQA preprint](https://arxiv.org/abs/2611.25071)
+
+## Methodology, architecture and experimental setup
+
+Use the original random partition, 5,230 unique nonempty texts in release order, all 119 retrieval test questions, a separate 20-question development sample and 60 prospectively selected generation IDs. Score against all gold texts for a question. BM25 uses upstream-style word tokenization and Okapi scoring. MiniLM uses mean-pooled 256-token encodings and exact cosine similarity. Hybrid uses reciprocal rank fusion with constant 60. Stable corpus order breaks ties. A separate audit using the authors' NumPy default tie convention gives BM25 Recall@10 of 32.56%. Corpus preparation and ranking are pinned. The release description and exact implementation are in RESEARCH_PROTOCOL.md and ARCHITECTURE.md.
+
+The corpus and generation experiments use different evidence settings. The source corpus includes Apple FY2024 and two JNJ filings (annual and quarterly). Its three indexes contain 1,337, 12,027 and 6,968 row/passage records respectively; these counts include presentation-oriented HTML rows. Of 2,322 benchmark passage assignments, conservative alignment produced 16 unique candidate locations, five ambiguous assignments and 2,301 unresolved assignments. Of the total, 2,047 lack a matching issuer/form in this catalog. These counts measure mapping coverage; they cannot support a broad full-filing accuracy claim.
+
+## Metrics and retrieval results
+
+The primary future endpoint is grounded answer accuracy over all evaluated questions. The completed held-out endpoint here is macro evidence Recall@K. Median and p95 search latency exclude initial index construction. Dense queries use CPU; the GPU serves Mistral.
+
+| Method | Test Recall@3 | Recall@5 | Recall@10 | MRR | In-record nDCG@5 |
+|---|---:|---:|---:|---:|---:|
+| BM25 | .186 | .258 | .324 | .206 | .765 |
+| MiniLM | .112 | .160 | .269 | .163 | .717 |
+| Hybrid | .188 | .239 | .314 | .191 | .772 |
+
+In-record ranking uses only a question's curated candidates and a corpus-ID tie break. Compare methods within the same setting. The 95% paired question-bootstrap interval for dense minus BM25 Recall@10 was −12.54 to +1.47 percentage points; for hybrid minus BM25 it was −6.86 to +4.62. Both include zero. [Per-question results](results/retrieval-rows.json) · [Timing table](results/retrieval.md) · [Paired intervals](results/paired-recall.json)
+
+## Generation, ablations and failure analysis
+
+- **Full filing.** On six Apple development lookups spanning two years, both K=3 and K=10 retrieved the intended statement row on all six, and the rule selector answered all six. These questions target the implemented grammar. The retrieved prompt can contain fewer rows than K due to the context budget.
+- **Live failure and development change.** On the growth question, unconstrained Mistral emitted invalid aliases, then reversed authentic year columns. The verifier abstained. On a separate lookup, the older prompt proposed growth. The development change supplies the parsed operation and requested year order and constrains alias output to a schema. A live lookup then selected the correct cell. The rule calculation on the growth example is 12.87%. These individual examples do not quantify a population improvement.
+- **Numeric diagnostics.** On three explicitly selected FinQA/TAT-QA development items with correct operands and operations supplied, Decimal replay matched all three references. The model scored 0/3 on the requested top-level numeric JSON field. Examining its nested result showed one correct numeric answer, one incorrect value (688.8 versus 688), and one unevaluated expression with the denominator reversed. Reporting only strict format accuracy would overstate arithmetic failure.
+- **Verification.** On six controlled corruptions and one clean control, original-source checks rejected all six and accepted the clean control. Excerpt-only checks rejected three and accepted the clean control. Genuine wrong-period and wrong-metric cells failed semantic scope tests. An altered value, changed scale and invented ID survived shared-excerpt checks. Stress frequencies are constructed.
+- **Resource measurements.** Local server 0.20.2, Mistral 7.2B Q4_K_M, 4,096 configured tokens and 384 predicted-token limit. Probes consumed 101 and 2,421 prompt tokens. The sampled device-wide maximum was 4,903 MiB while research work was active. This is an observed device measurement, not isolated model peak memory.
+- **Matched text generation.** Completed the 20 × 7 model-only and retrieved development conditions. The model-only output set had 20 explicit abstentions. One top-10 hybrid call ended with the local connection closing. Its runtime failure remains in the denominator. The generated-progress artifact records per-configuration statuses, timing and tokens. Reviewable output is not automatically a correct answer.
+- **Dependency replay.** A hypothetical increase of one USD million in 2024 Services sales changed the growth result from 12.8744% to 12.8756% at four decimal places. The 2023 lookup stayed valid. These are scenario outputs only.
+
+## Limitations, discussion and future work
+
+The provisional BM25 calculator condition produced 11 reviewable drafts and nine abstentions. Gold-evidence generation produced 12 reviewable drafts and eight abstentions. A matched replay sent each identical calculator draft to the excerpt and source-check paths. All 11 drafts failed the verbatim-quote gate before source lookup; the nine initial abstentions remained abstentions. This development experiment therefore has **zero final coverage** under both strict checkers. It cannot estimate an independent-source advantage. This negative result and the controlled corruption test measure different failure modes. [Matched transitions](results/verifier-replay.json)
+
+An additional exploratory metadata diagnostic recognized explicitly written ticker symbols or a filing-year phrase in 29 of the 119 test questions. Using only those query-derived restrictions with BM25 produced macro Recall@10 of 0.400 on the same pool. The remaining questions used unrestricted ranking. This analysis uses curated corpus metadata and was run after the main comparison. Validate it on fresh issuer-held-out data before treating it as a selected improvement.
+
+Five inspected model-only development cases illustrate the difference between an incorrect claim and abstention. The CTRA response declined to identify commodity indices; the GM revenue response offered broad segment categories without grounding the amortization treatment; the Merck response substituted a general discussion for issuer-specific tax details; the Ford draft guessed ISO 27001 where the reference identified NIST; the GM legal-officer response declined to name the individual. All five carried the model's missing-evidence flag. These are Codex inspections, separate from blinded human scoring.
+
+The main scientific bottleneck is original-source coverage and independently scored answers. A checksum detects byte drift but cannot authenticate a mirror relative to the regulator. The parser and verifier share extraction logic and can share a failure. Authentic wrong-period evidence is distinct from edited text. Correcting retrieval, operand order and abstention policy requires separate measurements. See LIMITATIONS.md for scope and parser constraints.
+
+Complete blinded binary labels, audit mappings across issuers, freeze the development-selected retrieval configuration and run held-out generation. Seek a second reviewer on a subset. A workshop claim should await those results and a comparison against a meaningful independent baseline. The optional graphical interface follows the research deliverables.
+
+## Reproducibility, references and assistance
+
+Use REPRODUCIBILITY.md for installation, raw-data manifests, live experiments and offline report regeneration. Exact derived artifacts are under results/. DATA_SOURCES.md lists primary references and terms. AI_ASSISTANCE.md explains what Codex authored and measured. Human-reviewed qualitative results and a final end-to-end effect estimate are pending.

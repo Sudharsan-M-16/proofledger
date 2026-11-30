@@ -1,0 +1,44 @@
+{
+  "sources": [
+    {
+      "ticker": "AAPL",
+      "accession": "0000320193-24-000123",
+      "index": "data/work/0000320193-24-000123.json",
+      "sha256": "e8fc9ecabfa4ab91e05eab06dac16302afc4253d9164207815b3a75ac7d39c1a",
+      "documents": 1337,
+      "cells": 741,
+      "official_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm",
+      "download_url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000320193/1e7e3da9-526f-477e-add2-b6ea6deb3d81.html"
+    },
+    {
+      "ticker": "JNJ",
+      "accession": "0000200406-25-000038",
+      "index": "data/work/0000200406-25-000038.json",
+      "sha256": "934dafd2621f1b8f5f2006588151bc0adbf0f23526666bfa9cb1b5e0c0599971",
+      "documents": 12027,
+      "cells": 2424,
+      "official_url": "https://www.sec.gov/Archives/edgar/data/200406/000020040625000038/jnj-20241229.htm",
+      "download_url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000200406/c1bb3875-0ff0-4a8c-be97-916f16f63963.html"
+    },
+    {
+      "ticker": "JNJ",
+      "accession": "0000200406-25-000178",
+      "index": "data/work/0000200406-25-000178.json",
+      "sha256": "29d9a079d464698709ba8e652e18706929ebf472d3f09d781e27a75092b0e5e4",
+      "documents": 6968,
+      "cells": 1640,
+      "official_url": "https://www.sec.gov/Archives/edgar/data/200406/000020040625000178/jnj-20250629.htm",
+      "download_url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000200406/22540c7d-5c67-4f87-a831-64196e2c5c3d.html"
+    }
+  ],
+  "passage_assignments": 2322,
+  "outcomes": {
+    "unresolved": 2301,
+    "mapped": 16,
+    "ambiguous": 5
+  },
+  "details": {
+    "normalized span search": 275,
+    "no issuer/form source": 2047
+  }
+}

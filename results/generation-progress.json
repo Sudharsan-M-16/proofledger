@@ -1,0 +1,106 @@
+{
+  "development/memory/3": {
+    "questions": 20,
+    "statuses": {
+      "abstained": 20
+    },
+    "median_seconds": 1.299532850000105,
+    "p95_seconds": 7.01211988499781,
+    "prompt_tokens": 2422,
+    "output_tokens": 2043
+  },
+  "development/bm25/3": {
+    "questions": 20,
+    "statuses": {
+      "needs_review": 6,
+      "abstained": 11,
+      "invalid_output": 3
+    },
+    "median_seconds": 5.600835900000675,
+    "p95_seconds": 19.136674329997913,
+    "prompt_tokens": 22549,
+    "output_tokens": 5721
+  },
+  "development/dense/3": {
+    "questions": 20,
+    "statuses": {
+      "needs_review": 11,
+      "abstained": 8,
+      "invalid_output": 1
+    },
+    "median_seconds": 6.315518549999979,
+    "p95_seconds": 18.995723324995925,
+    "prompt_tokens": 24986,
+    "output_tokens": 6570
+  },
+  "development/hybrid/3": {
+    "questions": 20,
+    "statuses": {
+      "needs_review": 11,
+      "abstained": 8,
+      "invalid_output": 1
+    },
+    "median_seconds": 5.437546249999286,
+    "p95_seconds": 9.670651579995328,
+    "prompt_tokens": 21007,
+    "output_tokens": 4699
+  },
+  "development/bm25/10": {
+    "questions": 20,
+    "statuses": {
+      "needs_review": 8,
+      "abstained": 12
+    },
+    "median_seconds": 5.084275150002213,
+    "p95_seconds": 19.293257669997548,
+    "prompt_tokens": 22614,
+    "output_tokens": 5517
+  },
+  "development/dense/10": {
+    "questions": 20,
+    "statuses": {
+      "abstained": 9,
+      "needs_review": 9,
+      "invalid_output": 2
+    },
+    "median_seconds": 6.505313000001479,
+    "p95_seconds": 19.637915435003745,
+    "prompt_tokens": 25657,
+    "output_tokens": 6385
+  },
+  "development/hybrid/10": {
+    "questions": 20,
+    "statuses": {
+      "needs_review": 11,
+      "abstained": 6,
+      "invalid_output": 2,
+      "runtime_failure": 1
+    },
+    "median_seconds": 5.11351950000244,
+    "p95_seconds": 19.926708630002032,
+    "prompt_tokens": 21929,
+    "output_tokens": 5520
+  },
+  "development/calculator/3": {
+    "questions": 20,
+    "statuses": {
+      "needs_review": 11,
+      "abstained": 9
+    },
+    "median_seconds": 6.219489449998946,
+    "p95_seconds": 19.576517774997775,
+    "prompt_tokens": 26073,
+    "output_tokens": 5947
+  },
+  "development/gold/3": {
+    "questions": 20,
+    "statuses": {
+      "needs_review": 12,
+      "abstained": 8
+    },
+    "median_seconds": 6.890351050002209,
+    "p95_seconds": 19.4536406250023,
+    "prompt_tokens": 28921,
+    "output_tokens": 7478
+  }
+}

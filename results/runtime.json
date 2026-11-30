@@ -1,0 +1,39 @@
+{
+  "server": {
+    "version": "0.20.2"
+  },
+  "runs": [
+    {
+      "raw": "{\"message\": \"READY\"}",
+      "model": "mistral:latest",
+      "seconds": 4.063959700004489,
+      "prompt_tokens": 101,
+      "output_tokens": 8,
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 4096,
+        "num_predict": 384
+      },
+      "done_reason": "stop"
+    },
+    {
+      "raw": "{\"status\": \"READY\"}",
+      "model": "mistral:latest",
+      "seconds": 2.1333650999949896,
+      "prompt_tokens": 2421,
+      "output_tokens": 8,
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 4096,
+        "num_predict": 384
+      },
+      "done_reason": "stop"
+    }
+  ],
+  "peak_device_mib_sampled": 4903,
+  "samples": 15,
+  "timestamp_unix": 1796050588.2759233,
+  "note": "Device-wide sampled maximum. Concurrent study may affect timing."
+}

@@ -1,0 +1,378 @@
+{
+  "models": [
+    {
+      "name": "mistral:latest",
+      "model": "mistral:latest",
+      "modified_at": "2026-02-19T15:15:32.397007079+05:30",
+      "size": 4372824384,
+      "digest": "6577803aa9a036369e481d648a2baebb381ebc6e897f2bb9a766a2aa7bfbc1cf",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "llama",
+        "families": [
+          "llama"
+        ],
+        "parameter_size": "7.2B",
+        "quantization_level": "Q4_K_M"
+      }
+    }
+  ],
+  "runs": [
+    {
+      "question": "What was Apple's Services net sales growth from FY2023 to FY2024?",
+      "model": "mistral:latest",
+      "engine": "ollama",
+      "verifier": "source",
+      "source": {
+        "company": "Apple Inc.",
+        "cik": "0000320193",
+        "accession": "0000320193-24-000123",
+        "form": "10-K",
+        "end": "2024-09-28",
+        "file": "aapl-20240928.html",
+        "sha256": "e8fc9ecabfa4ab91e05eab06dac16302afc4253d9164207815b3a75ac7d39c1a",
+        "origin": "pinned filing mirror"
+      },
+      "ranked": [
+        "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r5",
+        "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r6",
+        "0000320193-24-000123/e8fc9ecabfa4ab91/p401"
+      ],
+      "shown": [
+        "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r5",
+        "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r6",
+        "0000320193-24-000123/e8fc9ecabfa4ab91/p401"
+      ],
+      "context": [
+        {
+          "id": "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r5",
+          "text": "Apple Inc. | CONSOLIDATED STATEMENTS OF OPERATIONS | Net sales | Services | 96,169 | 85,200 | 78,129 | September 28, 2024 Years ended: 96,169 USD millions | September 30, 2023 Years ended: 85,200 USD millions | September 24, 2022 Years ended: 78,129 USD millions",
+          "cells": {
+            "e1": {
+              "metric": "Net sales Services",
+              "period": "September 28, 2024",
+              "value": "96,169",
+              "currency": "USD",
+              "scale": "millions"
+            },
+            "e2": {
+              "metric": "Net sales Services",
+              "period": "September 30, 2023",
+              "value": "85,200",
+              "currency": "USD",
+              "scale": "millions"
+            },
+            "e3": {
+              "metric": "Net sales Services",
+              "period": "September 24, 2022",
+              "value": "78,129",
+              "currency": "USD",
+              "scale": "millions"
+            }
+          }
+        },
+        {
+          "id": "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r6",
+          "text": "Apple Inc. | CONSOLIDATED STATEMENTS OF OPERATIONS | Net sales | Total net sales | 391,035 | 383,285 | 394,328 | September 28, 2024 Years ended: 391,035 USD millions | September 30, 2023 Years ended: 383,285 USD millions | September 24, 2022 Years ended: 394,328 USD millions",
+          "cells": {
+            "e4": {
+              "metric": "Net sales Total net sales",
+              "period": "September 28, 2024",
+              "value": "391,035",
+              "currency": "USD",
+              "scale": "millions"
+            },
+            "e5": {
+              "metric": "Net sales Total net sales",
+              "period": "September 30, 2023",
+              "value": "383,285",
+              "currency": "USD",
+              "scale": "millions"
+            },
+            "e6": {
+              "metric": "Net sales Total net sales",
+              "period": "September 24, 2022",
+              "value": "394,328",
+              "currency": "USD",
+              "scale": "millions"
+            }
+          }
+        },
+        {
+          "id": "0000320193-24-000123/e8fc9ecabfa4ab91/p401",
+          "text": "Services net sales increased during 2024 compared to 2023 due primarily to higher net sales from advertising, the App Store ® and cloud services.",
+          "cells": {}
+        }
+      ],
+      "attempts": [
+        {
+          "generation": {
+            "raw": "{\"operation\": \"growth\", \"operands\": [\"Net sales Services (e1)\", \"Net sales Services (e2)\"]}",
+            "model": "mistral:latest",
+            "seconds": 6.884422499999346,
+            "prompt_tokens": 874,
+            "output_tokens": 30,
+            "options": {
+              "temperature": 0,
+              "seed": 42,
+              "num_ctx": 4096,
+              "num_predict": 384
+            },
+            "done_reason": "stop"
+          },
+          "proposal": {
+            "operation": "growth",
+            "operands": [
+              "Net sales Services (e1)",
+              "Net sales Services (e2)"
+            ]
+          },
+          "finding": "'Net sales Services (e1)'"
+        },
+        {
+          "generation": {
+            "raw": "{\"operation\": \"growth\", \"operands\": [\"e1\", \"e2\"]}",
+            "model": "mistral:latest",
+            "seconds": 0.5621893000061391,
+            "prompt_tokens": 889,
+            "output_tokens": 21,
+            "options": {
+              "temperature": 0,
+              "seed": 42,
+              "num_ctx": 4096,
+              "num_predict": 384
+            },
+            "done_reason": "stop"
+          },
+          "proposal": {
+            "operation": "growth",
+            "operands": [
+              "e1",
+              "e2"
+            ]
+          },
+          "finding": "Company, statement, row, period or unit mismatch"
+        }
+      ],
+      "status": "abstained",
+      "reason": "Company, statement, row, period or unit mismatch"
+    },
+    {
+      "question": "What were Apple's FY2024 Services net sales?",
+      "model": null,
+      "engine": "rules",
+      "verifier": "source",
+      "source": {
+        "company": "Apple Inc.",
+        "cik": "0000320193",
+        "accession": "0000320193-24-000123",
+        "form": "10-K",
+        "end": "2024-09-28",
+        "file": "aapl-20240928.html",
+        "sha256": "e8fc9ecabfa4ab91e05eab06dac16302afc4253d9164207815b3a75ac7d39c1a",
+        "origin": "pinned filing mirror"
+      },
+      "ranked": [
+        "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r5",
+        "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r6",
+        "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r10"
+      ],
+      "shown": [
+        "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r5",
+        "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r6",
+        "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r10"
+      ],
+      "context": [
+        {
+          "id": "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r5",
+          "text": "Apple Inc. | CONSOLIDATED STATEMENTS OF OPERATIONS | Net sales | Services | 96,169 | 85,200 | 78,129 | September 28, 2024 Years ended: 96,169 USD millions | September 30, 2023 Years ended: 85,200 USD millions | September 24, 2022 Years ended: 78,129 USD millions",
+          "cells": {
+            "e1": {
+              "metric": "Net sales Services",
+              "period": "September 28, 2024",
+              "value": "96,169",
+              "currency": "USD",
+              "scale": "millions"
+            },
+            "e2": {
+              "metric": "Net sales Services",
+              "period": "September 30, 2023",
+              "value": "85,200",
+              "currency": "USD",
+              "scale": "millions"
+            },
+            "e3": {
+              "metric": "Net sales Services",
+              "period": "September 24, 2022",
+              "value": "78,129",
+              "currency": "USD",
+              "scale": "millions"
+            }
+          }
+        },
+        {
+          "id": "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r6",
+          "text": "Apple Inc. | CONSOLIDATED STATEMENTS OF OPERATIONS | Net sales | Total net sales | 391,035 | 383,285 | 394,328 | September 28, 2024 Years ended: 391,035 USD millions | September 30, 2023 Years ended: 383,285 USD millions | September 24, 2022 Years ended: 394,328 USD millions",
+          "cells": {
+            "e4": {
+              "metric": "Net sales Total net sales",
+              "period": "September 28, 2024",
+              "value": "391,035",
+              "currency": "USD",
+              "scale": "millions"
+            },
+            "e5": {
+              "metric": "Net sales Total net sales",
+              "period": "September 30, 2023",
+              "value": "383,285",
+              "currency": "USD",
+              "scale": "millions"
+            },
+            "e6": {
+              "metric": "Net sales Total net sales",
+              "period": "September 24, 2022",
+              "value": "394,328",
+              "currency": "USD",
+              "scale": "millions"
+            }
+          }
+        },
+        {
+          "id": "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r10",
+          "text": "Apple Inc. | CONSOLIDATED STATEMENTS OF OPERATIONS | Cost of sales | Services | 25,119 | 24,855 | 22,075 | September 28, 2024 Years ended: 25,119 USD millions | September 30, 2023 Years ended: 24,855 USD millions | September 24, 2022 Years ended: 22,075 USD millions",
+          "cells": {
+            "e7": {
+              "metric": "Cost of sales Services",
+              "period": "September 28, 2024",
+              "value": "25,119",
+              "currency": "USD",
+              "scale": "millions"
+            },
+            "e8": {
+              "metric": "Cost of sales Services",
+              "period": "September 30, 2023",
+              "value": "24,855",
+              "currency": "USD",
+              "scale": "millions"
+            },
+            "e9": {
+              "metric": "Cost of sales Services",
+              "period": "September 24, 2022",
+              "value": "22,075",
+              "currency": "USD",
+              "scale": "millions"
+            }
+          }
+        }
+      ],
+      "attempts": [
+        {
+          "proposal": {
+            "operation": "lookup",
+            "operands": [
+              "e1"
+            ]
+          }
+        }
+      ],
+      "status": "answered",
+      "answer": "96169000000.00 USD",
+      "claims": [
+        {
+          "company": "Apple Inc.",
+          "metric": "Net Sales Services",
+          "years": [
+            "2024"
+          ],
+          "citations": [
+            "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r5/c3"
+          ]
+        }
+      ],
+      "calculation": {
+        "operation": "lookup",
+        "operands": [
+          {
+            "id": "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r5/c3",
+            "company": "Apple Inc.",
+            "statement": "CONSOLIDATED STATEMENTS OF OPERATIONS",
+            "group": "Net sales",
+            "row": "Services",
+            "period": "September 28, 2024",
+            "duration": "Years ended",
+            "value": "96,169",
+            "currency": "USD",
+            "scale": "millions",
+            "table": 22,
+            "tr": 5,
+            "col": 3
+          }
+        ],
+        "normalized": [
+          "96169000000"
+        ],
+        "value": "96169000000.00",
+        "unit": "USD",
+        "rounding": {
+          "places": 2,
+          "mode": "half_even"
+        }
+      }
+    },
+    {
+      "question": "What were Apple's Q4 FY2024 Services net sales?",
+      "model": null,
+      "engine": "rules",
+      "verifier": "source",
+      "source": {
+        "company": "Apple Inc.",
+        "cik": "0000320193",
+        "accession": "0000320193-24-000123",
+        "form": "10-K",
+        "end": "2024-09-28",
+        "file": "aapl-20240928.html",
+        "sha256": "e8fc9ecabfa4ab91e05eab06dac16302afc4253d9164207815b3a75ac7d39c1a",
+        "origin": "pinned filing mirror"
+      },
+      "ranked": [
+        "0000320193-24-000123/e8fc9ecabfa4ab91/p560",
+        "0000320193-24-000123/e8fc9ecabfa4ab91/p401",
+        "0000320193-24-000123/e8fc9ecabfa4ab91/p368"
+      ],
+      "shown": [
+        "0000320193-24-000123/e8fc9ecabfa4ab91/p560",
+        "0000320193-24-000123/e8fc9ecabfa4ab91/p401",
+        "0000320193-24-000123/e8fc9ecabfa4ab91/p368"
+      ],
+      "context": [
+        {
+          "id": "0000320193-24-000123/e8fc9ecabfa4ab91/p560",
+          "text": "Net sales disaggregated by significant products and services for 2024, 2023 and 2022 were as follows (in millions):",
+          "cells": {}
+        },
+        {
+          "id": "0000320193-24-000123/e8fc9ecabfa4ab91/p401",
+          "text": "Services net sales increased during 2024 compared to 2023 due primarily to higher net sales from advertising, the App Store ® and cloud services.",
+          "cells": {}
+        },
+        {
+          "id": "0000320193-24-000123/e8fc9ecabfa4ab91/p368",
+          "text": "Americas net sales increased during 2024 compared to 2023 due primarily to higher net sales of Services.",
+          "cells": {}
+        }
+      ],
+      "attempts": [
+        {
+          "proposal": {
+            "operation": "missing",
+            "operands": []
+          },
+          "finding": "Question scope requires human review"
+        }
+      ],
+      "status": "abstained",
+      "reason": "Question scope requires human review"
+    }
+  ]
+}

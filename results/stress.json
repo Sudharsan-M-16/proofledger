@@ -1,0 +1,65 @@
+{
+  "source_sha256": "e8fc9ecabfa4ab91e05eab06dac16302afc4253d9164207815b3a75ac7d39c1a",
+  "challenges": {
+    "clean": {
+      "excerpt": null,
+      "independent": null
+    },
+    "wrong_period": {
+      "excerpt": "Company, statement, row, period or unit mismatch",
+      "independent": "Company, statement, row, period or unit mismatch"
+    },
+    "wrong_metric": {
+      "excerpt": "Company, statement, row, period or unit mismatch",
+      "independent": "Company, statement, row, period or unit mismatch"
+    },
+    "wrong_unit": {
+      "excerpt": null,
+      "independent": "Source cell differs from excerpt"
+    },
+    "altered_value": {
+      "excerpt": null,
+      "independent": "Source cell differs from excerpt"
+    },
+    "wrong_company": {
+      "excerpt": "Company, statement, row, period or unit mismatch",
+      "independent": "Source cell differs from excerpt"
+    },
+    "fabricated": {
+      "excerpt": null,
+      "independent": "Citation missing from source"
+    }
+  },
+  "hypothetical_cell": "hypothetical/0000320193-24-000123/e8fc9ecabfa4ab91/t22/r5/c3",
+  "scenario": "Synthetic increase of one USD million; original filing is immutable.",
+  "graph": {
+    "growth": {
+      "dependency_ids": [
+        "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r5/c9",
+        "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r5/c3"
+      ],
+      "original": "12.8744",
+      "hypothetical": "12.8756",
+      "recomputed": true,
+      "unit": "%"
+    },
+    "current": {
+      "dependency_ids": [
+        "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r5/c3"
+      ],
+      "original": "96169000000.0000",
+      "hypothetical": "96170000000.0000",
+      "recomputed": true,
+      "unit": "USD"
+    },
+    "previous": {
+      "dependency_ids": [
+        "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r5/c9"
+      ],
+      "original": "85200000000.0000",
+      "hypothetical": "85200000000.0000",
+      "recomputed": false,
+      "unit": "USD"
+    }
+  }
+}

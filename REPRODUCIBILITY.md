@@ -1,0 +1,58 @@
+# Reproduce and resume
+
+Run from the checkout root using Python 3.12, uv and Git. Dependency versions are locked in uv.lock. Raw data, downloaded models, indexes, trial databases and private review files live in ignored directories.
+
+~~~powershell
+uv sync --locked
+uv run --offline ruff check .
+uv run --offline pytest -q
+uv run --offline proofledger index --source fixtures/source.json --output data/work/offline.json
+uv run --offline proofledger ask "What were Apple's FY2024 Services net sales?" --index data/work/offline.json --engine rules
+uv run --offline proofledger report
+~~~
+
+For a live filing run, use the existing Mistral Q4_K_M in Ollama on localhost:11434. Configured context is 4,096, prediction cap 384, seed 42 and temperature zero. The measured digest is in results/apple-demo.json. A changed model tag can resolve to a different digest. On the research machine, the server reported 0.20.2.
+
+~~~powershell
+uv run proofledger ingest
+uv run proofledger index
+uv run proofledger ask "What were Apple's FY2024 Services net sales?"
+uv run proofledger reconcile-demo
+~~~
+
+The ask and reconciliation commands return a local run ID. Inspect it with `uv run proofledger trace ID`. Append a decision using `uv run proofledger review ID approve "my reason"`.
+
+### Research assets and retrieval
+
+~~~powershell
+uv run python scripts/prepare_research.py
+uv run python scripts/filing_corpus.py
+uv run proofledger evaluate
+uv run python scripts/ranking_audit.py
+uv run python scripts/research_summary.py
+uv run python scripts/plot_retrieval.py
+uv run python -m proofledger.diagnostics
+uv run python scripts/numeric_pilot.py
+~~~
+
+The preparer downloads revision-pinned data and one approximately 90 MB encoder. Encoded corpus blocks and per-question retrieval scores are cached under data/work. The report command reads committed retrieval rows without a network call. Local timing may change. The three mirrors can be rebuilt without supplying an email. For another official accession set SEC_USER_AGENT to your real organization/project and contact, then use `uv run python -m proofledger.acquire CIK ACCESSION` and pass its returned JSON to `proofledger index --source`.
+
+### Development generation and human scoring
+
+~~~powershell
+uv run python -m proofledger.generation --methods memory bm25 dense hybrid --k 3
+uv run python -m proofledger.generation --methods bm25 dense hybrid --k 10
+uv run python -m proofledger.generation --methods calculator gold --base bm25 --k 3
+uv run python scripts/audit_development.py
+uv run python scripts/replay_verifiers.py
+uv run python -m proofledger.generation --blind data/work/review-new
+~~~
+
+Every completed trial commits immediately in data/work/generation.sqlite3. Repeating the exact configuration skips recorded trials, including recorded runtime failures. Use a new output directory for each blind export. The reviewer edits only correct and fully_supported in review.csv, using 0 or 1. Hide private-key.json during review. Source and candidate text are research data and stay local. Follow RESEARCH_PROTOCOL.md for the rubric.
+
+~~~powershell
+uv run python -m proofledger.scoring data/work/review-new
+uv run python scripts/freeze_generation.py
+~~~
+
+Read results/generation-freeze.json, then substitute the selected retriever and K into `uv run python -m proofledger.generation --split generation --base RETRIEVER --k K --methods memory bm25 dense hybrid calculator excerpt independent gold`. Run the matched top-3/top-10 development comparison before the freeze. Full-filing source verification requires an adequate catalog and evidence coverage. Preserve the freeze and the original artifacts when proposing a changed protocol.

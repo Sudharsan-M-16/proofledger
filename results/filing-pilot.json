@@ -1,0 +1,280 @@
+[
+  {
+    "question": "What were Apple's FY2023 Services net sales?",
+    "k": 3,
+    "gold_row": "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r5",
+    "ranked": [
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r5",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r6",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r10"
+    ],
+    "shown": [
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r5",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r6",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r10"
+    ],
+    "hit": true,
+    "status": "answered",
+    "answer": "85200000000.00 USD",
+    "finding": null
+  },
+  {
+    "question": "What were Apple's FY2023 Services net sales?",
+    "k": 10,
+    "gold_row": "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r5",
+    "ranked": [
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r5",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r6",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r10",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r4",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/p386",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/p561",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/p368",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/p371",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/p560",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/p401"
+    ],
+    "shown": [
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r5",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r6",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r10",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r4"
+    ],
+    "hit": true,
+    "status": "answered",
+    "answer": "85200000000.00 USD",
+    "finding": null
+  },
+  {
+    "question": "What were Apple's FY2023 Products net sales?",
+    "k": 3,
+    "gold_row": "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r4",
+    "ranked": [
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r4",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r6",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r9"
+    ],
+    "shown": [
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r4",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r6",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r9"
+    ],
+    "hit": true,
+    "status": "answered",
+    "answer": "298085000000.00 USD",
+    "finding": null
+  },
+  {
+    "question": "What were Apple's FY2023 Products net sales?",
+    "k": 10,
+    "gold_row": "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r4",
+    "ranked": [
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r4",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r6",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r9",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r5",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/p560",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/p386",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/p561",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r11",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/p554",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r10"
+    ],
+    "shown": [
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r4",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r6",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r9",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r5"
+    ],
+    "hit": true,
+    "status": "answered",
+    "answer": "298085000000.00 USD",
+    "finding": null
+  },
+  {
+    "question": "What were Apple's FY2023 Services cost of sales?",
+    "k": 3,
+    "gold_row": "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r10",
+    "ranked": [
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r10",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r11",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r9"
+    ],
+    "shown": [
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r10",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r11",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r9"
+    ],
+    "hit": true,
+    "status": "answered",
+    "answer": "24855000000.00 USD",
+    "finding": null
+  },
+  {
+    "question": "What were Apple's FY2023 Services cost of sales?",
+    "k": 10,
+    "gold_row": "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r10",
+    "ranked": [
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r10",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r11",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r9",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r12",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r5",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r6",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/p386",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/p561",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r4",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t26/r24"
+    ],
+    "shown": [
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r10",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r11",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r9",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/p386",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/p561"
+    ],
+    "hit": true,
+    "status": "answered",
+    "answer": "24855000000.00 USD",
+    "finding": null
+  },
+  {
+    "question": "What were Apple's FY2024 Services net sales?",
+    "k": 3,
+    "gold_row": "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r5",
+    "ranked": [
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r5",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r6",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r10"
+    ],
+    "shown": [
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r5",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r6",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r10"
+    ],
+    "hit": true,
+    "status": "answered",
+    "answer": "96169000000.00 USD",
+    "finding": null
+  },
+  {
+    "question": "What were Apple's FY2024 Services net sales?",
+    "k": 10,
+    "gold_row": "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r5",
+    "ranked": [
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r5",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r6",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r10",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r4",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/p386",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/p561",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/p368",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/p371",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/p560",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/p401"
+    ],
+    "shown": [
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r5",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r6",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r10",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r4"
+    ],
+    "hit": true,
+    "status": "answered",
+    "answer": "96169000000.00 USD",
+    "finding": null
+  },
+  {
+    "question": "What were Apple's FY2024 Products net sales?",
+    "k": 3,
+    "gold_row": "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r4",
+    "ranked": [
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r4",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r6",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r9"
+    ],
+    "shown": [
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r4",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r6",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r9"
+    ],
+    "hit": true,
+    "status": "answered",
+    "answer": "294866000000.00 USD",
+    "finding": null
+  },
+  {
+    "question": "What were Apple's FY2024 Products net sales?",
+    "k": 10,
+    "gold_row": "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r4",
+    "ranked": [
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r4",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r6",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r9",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r5",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/p560",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/p386",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/p561",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r11",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/p554",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r10"
+    ],
+    "shown": [
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r4",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r6",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r9",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r5"
+    ],
+    "hit": true,
+    "status": "answered",
+    "answer": "294866000000.00 USD",
+    "finding": null
+  },
+  {
+    "question": "What were Apple's FY2024 Services cost of sales?",
+    "k": 3,
+    "gold_row": "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r10",
+    "ranked": [
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r10",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r11",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r9"
+    ],
+    "shown": [
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r10",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r11",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r9"
+    ],
+    "hit": true,
+    "status": "answered",
+    "answer": "25119000000.00 USD",
+    "finding": null
+  },
+  {
+    "question": "What were Apple's FY2024 Services cost of sales?",
+    "k": 10,
+    "gold_row": "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r10",
+    "ranked": [
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r10",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r11",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r9",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r12",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r5",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r6",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/p386",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/p561",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r4",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t26/r24"
+    ],
+    "shown": [
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r10",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r11",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/t22/r9",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/p386",
+      "0000320193-24-000123/e8fc9ecabfa4ab91/p561"
+    ],
+    "hit": true,
+    "status": "answered",
+    "answer": "25119000000.00 USD",
+    "finding": null
+  }
+]

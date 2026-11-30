@@ -1,0 +1,80 @@
+[
+  {
+    "id": "PM/2017/page_38.pdf-1",
+    "operation": "subtract",
+    "expected": "688.0",
+    "calculator_value": "688.00",
+    "calculator_correct": true,
+    "model": {
+      "raw": "{\"result\": {\n  \"value\": \"688.8\",\n  \"unit\": \"USD millions\",\n  \"period_1\": \"2017\",\n  \"period_2\": \"2016\"\n}}",
+      "model": "mistral:latest",
+      "seconds": 8.340204100000847,
+      "prompt_tokens": 116,
+      "output_tokens": 55,
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 4096,
+        "num_predict": 384
+      },
+      "done_reason": "stop"
+    },
+    "model_correct": false,
+    "operand_ids": [
+      "PM/2017/page_38.pdf-1/r3/c1",
+      "PM/2017/page_38.pdf-1/r3/c2"
+    ]
+  },
+  {
+    "id": "eb787966-fa02-401f-bfaf-ccabf3828b23",
+    "operation": "subtract",
+    "expected": "-12.6",
+    "calculator_value": "-12.60",
+    "calculator_correct": true,
+    "model": {
+      "raw": "{\"result\": {\n  \"value\": \"-12.6\",\n  \"unit\": \"USD millions\",\n  \"period_comparison\": \"change from 2018 to 2019\"\n}}",
+      "model": "mistral:latest",
+      "seconds": 10.6815002000003,
+      "prompt_tokens": 111,
+      "output_tokens": 51,
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 4096,
+        "num_predict": 384
+      },
+      "done_reason": "stop"
+    },
+    "model_correct": false,
+    "operand_ids": [
+      "eb787966-fa02-401f-bfaf-ccabf3828b23/r3/c1",
+      "eb787966-fa02-401f-bfaf-ccabf3828b23/r3/c2"
+    ]
+  },
+  {
+    "id": "05b670d3-5b19-438c-873f-9bf6de29c69e",
+    "operation": "growth",
+    "expected": "-22.22",
+    "calculator_value": "-22.22",
+    "calculator_correct": true,
+    "model": {
+      "raw": "{\"result\": {\n  \"value\": \"(56.7 - 44.1) / 44.1 * 100\",\n  \"unit\": \"%\"\n}}",
+      "model": "mistral:latest",
+      "seconds": 10.53452699999616,
+      "prompt_tokens": 112,
+      "output_tokens": 43,
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 4096,
+        "num_predict": 384
+      },
+      "done_reason": "stop"
+    },
+    "model_correct": false,
+    "operand_ids": [
+      "05b670d3-5b19-438c-873f-9bf6de29c69e/r3/c2",
+      "05b670d3-5b19-438c-873f-9bf6de29c69e/r3/c1"
+    ]
+  }
+]

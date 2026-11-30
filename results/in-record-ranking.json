@@ -1,0 +1,3215 @@
+[
+  {
+    "id": "e7fb97ec-59a4-4bc9-9ff8-d07a80e2573b",
+    "method": "bm25",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "e7fb97ec-59a4-4bc9-9ff8-d07a80e2573b",
+    "method": "dense",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "e7fb97ec-59a4-4bc9-9ff8-d07a80e2573b",
+    "method": "hybrid",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "d66c0c97-4728-4d5b-8600-27daeda99181",
+    "method": "bm25",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.6309297535714575,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "d66c0c97-4728-4d5b-8600-27daeda99181",
+    "method": "dense",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.5,
+    "mrr": 0.3333333333333333,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "d66c0c97-4728-4d5b-8600-27daeda99181",
+    "method": "hybrid",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.5,
+    "mrr": 0.3333333333333333,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "298087b6-c2cc-4f19-8ed2-9947b2f924ce",
+    "method": "bm25",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.6309297535714575,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "298087b6-c2cc-4f19-8ed2-9947b2f924ce",
+    "method": "dense",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "298087b6-c2cc-4f19-8ed2-9947b2f924ce",
+    "method": "hybrid",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "836e109f-2b05-48b0-a3e7-f01c5235f132",
+    "method": "bm25",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.8772153153380493,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "836e109f-2b05-48b0-a3e7-f01c5235f132",
+    "method": "dense",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.8772153153380493,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "836e109f-2b05-48b0-a3e7-f01c5235f132",
+    "method": "hybrid",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.8772153153380493,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "6bece4e7-8956-46d7-b61b-79cae8147558",
+    "method": "bm25",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.5706417189553201,
+    "mrr": 0.3333333333333333,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "6bece4e7-8956-46d7-b61b-79cae8147558",
+    "method": "dense",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.6131471927654584,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "6bece4e7-8956-46d7-b61b-79cae8147558",
+    "method": "hybrid",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.8503449055347546,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "c495c954-4975-485f-b0b9-592a9809a281",
+    "method": "bm25",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.6309297535714575,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "c495c954-4975-485f-b0b9-592a9809a281",
+    "method": "dense",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "c495c954-4975-485f-b0b9-592a9809a281",
+    "method": "hybrid",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "854c4959-dc43-4b36-9ef4-8c88b1102dea",
+    "method": "bm25",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "854c4959-dc43-4b36-9ef4-8c88b1102dea",
+    "method": "dense",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "854c4959-dc43-4b36-9ef4-8c88b1102dea",
+    "method": "hybrid",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "1912fb95-0ebc-46e6-8238-e6baa393d37e",
+    "method": "bm25",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.5,
+    "mrr": 0.3333333333333333,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "1912fb95-0ebc-46e6-8238-e6baa393d37e",
+    "method": "dense",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.6309297535714575,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "1912fb95-0ebc-46e6-8238-e6baa393d37e",
+    "method": "hybrid",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.6309297535714575,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "386027ae-352b-4f8d-984c-56c54f83fea4",
+    "method": "bm25",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.6309297535714575,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "386027ae-352b-4f8d-984c-56c54f83fea4",
+    "method": "dense",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.43067655807339306,
+    "mrr": 0.25,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "386027ae-352b-4f8d-984c-56c54f83fea4",
+    "method": "hybrid",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "d99e7bd8-ff17-4869-aa35-08538ef2a582",
+    "method": "bm25",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "d99e7bd8-ff17-4869-aa35-08538ef2a582",
+    "method": "dense",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "d99e7bd8-ff17-4869-aa35-08538ef2a582",
+    "method": "hybrid",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "3d4c260b-21b1-407d-bf25-38746877619b",
+    "method": "bm25",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.5,
+    "mrr": 0.3333333333333333,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "3d4c260b-21b1-407d-bf25-38746877619b",
+    "method": "dense",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "3d4c260b-21b1-407d-bf25-38746877619b",
+    "method": "hybrid",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.6309297535714575,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "fd902870-31bd-4c6a-9e97-a8b6115ee3aa",
+    "method": "bm25",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.43067655807339306,
+    "mrr": 0.25,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "fd902870-31bd-4c6a-9e97-a8b6115ee3aa",
+    "method": "dense",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.38685280723454163,
+    "mrr": 0.2,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "fd902870-31bd-4c6a-9e97-a8b6115ee3aa",
+    "method": "hybrid",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.38685280723454163,
+    "mrr": 0.2,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "0afdfcd7-1e4c-4e99-9cd5-3e56b9df412f",
+    "method": "bm25",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "0afdfcd7-1e4c-4e99-9cd5-3e56b9df412f",
+    "method": "dense",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.43067655807339306,
+    "mrr": 0.25,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "0afdfcd7-1e4c-4e99-9cd5-3e56b9df412f",
+    "method": "hybrid",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "7694dfb7-f3a3-4744-a12c-557839399736",
+    "method": "bm25",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.9197207891481876,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.5
+  },
+  {
+    "id": "7694dfb7-f3a3-4744-a12c-557839399736",
+    "method": "dense",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.5
+  },
+  {
+    "id": "7694dfb7-f3a3-4744-a12c-557839399736",
+    "method": "hybrid",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.5
+  },
+  {
+    "id": "d339da23-f186-4514-88e3-46aa17dc89eb",
+    "method": "bm25",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.9674679834891693,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.6666666666666666
+  },
+  {
+    "id": "d339da23-f186-4514-88e3-46aa17dc89eb",
+    "method": "dense",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.6666666666666666
+  },
+  {
+    "id": "d339da23-f186-4514-88e3-46aa17dc89eb",
+    "method": "hybrid",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.6666666666666666
+  },
+  {
+    "id": "8624efe8-011c-4f4a-8ea3-dceb769aa862",
+    "method": "bm25",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.6131471927654584,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "8624efe8-011c-4f4a-8ea3-dceb769aa862",
+    "method": "dense",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.6131471927654584,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "8624efe8-011c-4f4a-8ea3-dceb769aa862",
+    "method": "hybrid",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.6131471927654584,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "c7592b8e-05ef-4146-96df-d3ef3d701014",
+    "method": "bm25",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.8529278650606567,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "c7592b8e-05ef-4146-96df-d3ef3d701014",
+    "method": "dense",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "c7592b8e-05ef-4146-96df-d3ef3d701014",
+    "method": "hybrid",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.9674679834891693,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "77a81c72-6722-4327-b415-d7ccab6265d4",
+    "method": "bm25",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.7365896932159578,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "77a81c72-6722-4327-b415-d7ccab6265d4",
+    "method": "dense",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.5855700749881525,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "77a81c72-6722-4327-b415-d7ccab6265d4",
+    "method": "hybrid",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.7095272044910244,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "6a3be79d-cd79-47a9-9bfd-9885967bdb96",
+    "method": "bm25",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.7039180890341347,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.6666666666666666
+  },
+  {
+    "id": "6a3be79d-cd79-47a9-9bfd-9885967bdb96",
+    "method": "dense",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.7039180890341347,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.6666666666666666
+  },
+  {
+    "id": "6a3be79d-cd79-47a9-9bfd-9885967bdb96",
+    "method": "hybrid",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.8529278650606567,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.6666666666666666
+  },
+  {
+    "id": "f9ba58fc-4288-4f54-a726-e525bbd15a0b",
+    "method": "bm25",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.3333333333333333
+  },
+  {
+    "id": "f9ba58fc-4288-4f54-a726-e525bbd15a0b",
+    "method": "dense",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.7653606369886217,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.3333333333333333
+  },
+  {
+    "id": "f9ba58fc-4288-4f54-a726-e525bbd15a0b",
+    "method": "hybrid",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.9674679834891693,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.3333333333333333
+  },
+  {
+    "id": "264762f5-9245-4b93-8048-006757196d2e",
+    "method": "bm25",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "264762f5-9245-4b93-8048-006757196d2e",
+    "method": "dense",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "264762f5-9245-4b93-8048-006757196d2e",
+    "method": "hybrid",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "e48b2abd-7940-4cbd-bbd0-65f6e32aaefa",
+    "method": "bm25",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.6240505200038379,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "e48b2abd-7940-4cbd-bbd0-65f6e32aaefa",
+    "method": "dense",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.38685280723454163,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "e48b2abd-7940-4cbd-bbd0-65f6e32aaefa",
+    "method": "hybrid",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.6240505200038379,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "4faef379-ba9b-4473-953b-cd7058ef7df7",
+    "method": "bm25",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.4367467095119258,
+    "mrr": 0.3333333333333333,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "4faef379-ba9b-4473-953b-cd7058ef7df7",
+    "method": "dense",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.6508205185601091,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "4faef379-ba9b-4473-953b-cd7058ef7df7",
+    "method": "hybrid",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.49818925746641285,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "5b00767c-b05b-4972-a7f1-9ffb5a1f32a3",
+    "method": "bm25",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.5706417189553201,
+    "mrr": 0.3333333333333333,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "5b00767c-b05b-4972-a7f1-9ffb5a1f32a3",
+    "method": "dense",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.6934264036172708,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "5b00767c-b05b-4972-a7f1-9ffb5a1f32a3",
+    "method": "hybrid",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.5706417189553201,
+    "mrr": 0.3333333333333333,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "84ebcf72-0c59-4c0b-a746-776c79aa70b2",
+    "method": "bm25",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "84ebcf72-0c59-4c0b-a746-776c79aa70b2",
+    "method": "dense",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "84ebcf72-0c59-4c0b-a746-776c79aa70b2",
+    "method": "hybrid",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "1c15068b-f764-4267-accb-bf9af1bcd1fa",
+    "method": "bm25",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "1c15068b-f764-4267-accb-bf9af1bcd1fa",
+    "method": "dense",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "1c15068b-f764-4267-accb-bf9af1bcd1fa",
+    "method": "hybrid",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "db6b622c-e7c5-4e52-85eb-3f9eddb1d754",
+    "method": "bm25",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "db6b622c-e7c5-4e52-85eb-3f9eddb1d754",
+    "method": "dense",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "db6b622c-e7c5-4e52-85eb-3f9eddb1d754",
+    "method": "hybrid",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "be684f52-2d17-4792-ae17-31bb59ad1d71",
+    "method": "bm25",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 0.8503449055347546,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "be684f52-2d17-4792-ae17-31bb59ad1d71",
+    "method": "dense",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 0.38685280723454163,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "be684f52-2d17-4792-ae17-31bb59ad1d71",
+    "method": "hybrid",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 0.8503449055347546,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "9bfbd56d-ee55-45c7-959c-ca77f57e0802",
+    "method": "bm25",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "9bfbd56d-ee55-45c7-959c-ca77f57e0802",
+    "method": "dense",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "9bfbd56d-ee55-45c7-959c-ca77f57e0802",
+    "method": "hybrid",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "28372d6a-6749-43f8-b6f9-0b906f2c5b22",
+    "method": "bm25",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "28372d6a-6749-43f8-b6f9-0b906f2c5b22",
+    "method": "dense",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 0.8854598815714874,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "28372d6a-6749-43f8-b6f9-0b906f2c5b22",
+    "method": "hybrid",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 0.9674679834891693,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "179b644b-92b2-43bd-a425-447d577d9101",
+    "method": "bm25",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 0.9197207891481876,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.5
+  },
+  {
+    "id": "179b644b-92b2-43bd-a425-447d577d9101",
+    "method": "dense",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 0.8772153153380493,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.5
+  },
+  {
+    "id": "179b644b-92b2-43bd-a425-447d577d9101",
+    "method": "hybrid",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 0.9197207891481876,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.5
+  },
+  {
+    "id": "6a12eeaf-cf8a-4377-a143-a12e05c812b7",
+    "method": "bm25",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.6666666666666666
+  },
+  {
+    "id": "6a12eeaf-cf8a-4377-a143-a12e05c812b7",
+    "method": "dense",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 0.7653606369886217,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.6666666666666666
+  },
+  {
+    "id": "6a12eeaf-cf8a-4377-a143-a12e05c812b7",
+    "method": "hybrid",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 0.9674679834891693,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.6666666666666666
+  },
+  {
+    "id": "9198aada-6569-4a9e-8ecd-5abd783dadfa",
+    "method": "bm25",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 0.8503449055347546,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.5
+  },
+  {
+    "id": "9198aada-6569-4a9e-8ecd-5abd783dadfa",
+    "method": "dense",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 0.38685280723454163,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 0.5
+  },
+  {
+    "id": "9198aada-6569-4a9e-8ecd-5abd783dadfa",
+    "method": "hybrid",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 0.5706417189553201,
+    "mrr": 0.3333333333333333,
+    "published_harness_pool_recall@10": 0.5
+  },
+  {
+    "id": "7e98a7be-7bdf-4bfc-88ff-d6abc21aabc7",
+    "method": "bm25",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 0.43067655807339306,
+    "mrr": 0.25,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "7e98a7be-7bdf-4bfc-88ff-d6abc21aabc7",
+    "method": "dense",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "7e98a7be-7bdf-4bfc-88ff-d6abc21aabc7",
+    "method": "hybrid",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "6142d843-3df6-41c2-8ae4-0155bb41ab69",
+    "method": "bm25",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 0.9197207891481876,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "6142d843-3df6-41c2-8ae4-0155bb41ab69",
+    "method": "dense",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 0.9197207891481876,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "6142d843-3df6-41c2-8ae4-0155bb41ab69",
+    "method": "hybrid",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "cf35e2a7-b551-4822-8d1c-c4b1f3fe48a4",
+    "method": "bm25",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 0.9674679834891693,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.3333333333333333
+  },
+  {
+    "id": "cf35e2a7-b551-4822-8d1c-c4b1f3fe48a4",
+    "method": "dense",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 0.7039180890341347,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.3333333333333333
+  },
+  {
+    "id": "cf35e2a7-b551-4822-8d1c-c4b1f3fe48a4",
+    "method": "hybrid",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 0.9060254355346823,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.3333333333333333
+  },
+  {
+    "id": "7513bf2b-bf22-4137-a486-4a448c75a618",
+    "method": "bm25",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "7513bf2b-bf22-4137-a486-4a448c75a618",
+    "method": "dense",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "7513bf2b-bf22-4137-a486-4a448c75a618",
+    "method": "hybrid",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "782ea9ab-6f71-42b0-b0d3-89fdbe64bfb2",
+    "method": "bm25",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "782ea9ab-6f71-42b0-b0d3-89fdbe64bfb2",
+    "method": "dense",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "782ea9ab-6f71-42b0-b0d3-89fdbe64bfb2",
+    "method": "hybrid",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "535c53e1-74e0-4d0d-9401-2aba1bd0c64c",
+    "method": "bm25",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 0.8772153153380493,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "535c53e1-74e0-4d0d-9401-2aba1bd0c64c",
+    "method": "dense",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 0.9197207891481876,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "535c53e1-74e0-4d0d-9401-2aba1bd0c64c",
+    "method": "hybrid",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 0.9197207891481876,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "7093a7c3-aef3-4dc0-a974-4ca2d177c50d",
+    "method": "bm25",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 0.9060254355346823,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "7093a7c3-aef3-4dc0-a974-4ca2d177c50d",
+    "method": "dense",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 0.38364913903790027,
+    "mrr": 0.25,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "7093a7c3-aef3-4dc0-a974-4ca2d177c50d",
+    "method": "hybrid",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 0.49818925746641285,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "c620e482-bbf5-4101-a763-f3c6d88e2192",
+    "method": "bm25",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 0.8772153153380493,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.5
+  },
+  {
+    "id": "c620e482-bbf5-4101-a763-f3c6d88e2192",
+    "method": "dense",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 0.6240505200038379,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 0.5
+  },
+  {
+    "id": "c620e482-bbf5-4101-a763-f3c6d88e2192",
+    "method": "hybrid",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 0.6934264036172708,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 0.5
+  },
+  {
+    "id": "a13a45ff-bbda-4592-831f-35e97c251494",
+    "method": "bm25",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "a13a45ff-bbda-4592-831f-35e97c251494",
+    "method": "dense",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "a13a45ff-bbda-4592-831f-35e97c251494",
+    "method": "hybrid",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "94fec2b9-0f7e-441f-9f02-38b968b99c63",
+    "method": "bm25",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 0.5307212739772434,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "94fec2b9-0f7e-441f-9f02-38b968b99c63",
+    "method": "dense",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 0.7653606369886217,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "94fec2b9-0f7e-441f-9f02-38b968b99c63",
+    "method": "hybrid",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 0.7039180890341347,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "dab9b31b-6e9d-43af-90ff-a3b3dea6e1e1",
+    "method": "bm25",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 0.6309297535714575,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "dab9b31b-6e9d-43af-90ff-a3b3dea6e1e1",
+    "method": "dense",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 0.43067655807339306,
+    "mrr": 0.25,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "dab9b31b-6e9d-43af-90ff-a3b3dea6e1e1",
+    "method": "hybrid",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 0.43067655807339306,
+    "mrr": 0.25,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "673bc5e7-e36c-4ba0-b3ef-080c38e7d7a9",
+    "method": "bm25",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.5
+  },
+  {
+    "id": "673bc5e7-e36c-4ba0-b3ef-080c38e7d7a9",
+    "method": "dense",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 0.6131471927654584,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.5
+  },
+  {
+    "id": "673bc5e7-e36c-4ba0-b3ef-080c38e7d7a9",
+    "method": "hybrid",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.5
+  },
+  {
+    "id": "4d7f825b-9e41-4f95-8086-b7ce15e50e6f",
+    "method": "bm25",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 0.6366824387328317,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "4d7f825b-9e41-4f95-8086-b7ce15e50e6f",
+    "method": "dense",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 0.8318724637288826,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "4d7f825b-9e41-4f95-8086-b7ce15e50e6f",
+    "method": "hybrid",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 0.8318724637288826,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "f73bb4d2-2a9b-4662-8319-833b508086d7",
+    "method": "bm25",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "f73bb4d2-2a9b-4662-8319-833b508086d7",
+    "method": "dense",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 0.6131471927654584,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "f73bb4d2-2a9b-4662-8319-833b508086d7",
+    "method": "hybrid",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 0.8772153153380493,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "6457f408-8ca7-44da-87e3-2d7bc9f85edc",
+    "method": "bm25",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 0.9828920819566879,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.25
+  },
+  {
+    "id": "6457f408-8ca7-44da-87e3-2d7bc9f85edc",
+    "method": "dense",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 0.5585075862632192,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.25
+  },
+  {
+    "id": "6457f408-8ca7-44da-87e3-2d7bc9f85edc",
+    "method": "hybrid",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 0.787702056960637,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.25
+  },
+  {
+    "id": "c3577103-93f0-4662-b6d6-9feb7dfc0e33",
+    "method": "bm25",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "c3577103-93f0-4662-b6d6-9feb7dfc0e33",
+    "method": "dense",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "c3577103-93f0-4662-b6d6-9feb7dfc0e33",
+    "method": "hybrid",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "5e3e9c25-6d26-4e0f-8631-9ea39495035b",
+    "method": "bm25",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.5
+  },
+  {
+    "id": "5e3e9c25-6d26-4e0f-8631-9ea39495035b",
+    "method": "dense",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 0.5706417189553201,
+    "mrr": 0.3333333333333333,
+    "published_harness_pool_recall@10": 0.5
+  },
+  {
+    "id": "5e3e9c25-6d26-4e0f-8631-9ea39495035b",
+    "method": "hybrid",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 0.6934264036172708,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 0.5
+  },
+  {
+    "id": "aa6ea649-f67b-4f93-aebf-bda91b6b54eb",
+    "method": "bm25",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "aa6ea649-f67b-4f93-aebf-bda91b6b54eb",
+    "method": "dense",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 0.43067655807339306,
+    "mrr": 0.25,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "aa6ea649-f67b-4f93-aebf-bda91b6b54eb",
+    "method": "hybrid",
+    "sector": "Automotive",
+    "form": "10-K",
+    "ndcg@5": 0.6309297535714575,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "8138db38-6ca3-4e42-89e1-16908732bf98",
+    "method": "bm25",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 0.6309297535714575,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "8138db38-6ca3-4e42-89e1-16908732bf98",
+    "method": "dense",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 0.5,
+    "mrr": 0.3333333333333333,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "8138db38-6ca3-4e42-89e1-16908732bf98",
+    "method": "hybrid",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 0.6309297535714575,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "fe7ebe8b-6707-4394-8784-31e2ea3e0f1a",
+    "method": "bm25",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "fe7ebe8b-6707-4394-8784-31e2ea3e0f1a",
+    "method": "dense",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 0.6131471927654584,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "fe7ebe8b-6707-4394-8784-31e2ea3e0f1a",
+    "method": "hybrid",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 0.9197207891481876,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "21776144-3edd-4efb-899a-ff4d8d13fb9c",
+    "method": "bm25",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "21776144-3edd-4efb-899a-ff4d8d13fb9c",
+    "method": "dense",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "21776144-3edd-4efb-899a-ff4d8d13fb9c",
+    "method": "hybrid",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "cefbd19b-680d-4991-a3ae-a6c573166e9f",
+    "method": "bm25",
+    "sector": "Oil & Gas",
+    "form": "10-Q",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.5
+  },
+  {
+    "id": "cefbd19b-680d-4991-a3ae-a6c573166e9f",
+    "method": "dense",
+    "sector": "Oil & Gas",
+    "form": "10-Q",
+    "ndcg@5": 0.9197207891481876,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.5
+  },
+  {
+    "id": "cefbd19b-680d-4991-a3ae-a6c573166e9f",
+    "method": "hybrid",
+    "sector": "Oil & Gas",
+    "form": "10-Q",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.5
+  },
+  {
+    "id": "4f810c4c-9b53-4e3a-8f00-af6a606306cf",
+    "method": "bm25",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "4f810c4c-9b53-4e3a-8f00-af6a606306cf",
+    "method": "dense",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 0.8503449055347546,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "4f810c4c-9b53-4e3a-8f00-af6a606306cf",
+    "method": "hybrid",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "38853887-1af8-4c42-881e-a60a955f41f6",
+    "method": "bm25",
+    "sector": "Oil & Gas",
+    "form": "10-Q",
+    "ndcg@5": 0.6309297535714575,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "38853887-1af8-4c42-881e-a60a955f41f6",
+    "method": "dense",
+    "sector": "Oil & Gas",
+    "form": "10-Q",
+    "ndcg@5": 0.6309297535714575,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "38853887-1af8-4c42-881e-a60a955f41f6",
+    "method": "hybrid",
+    "sector": "Oil & Gas",
+    "form": "10-Q",
+    "ndcg@5": 0.6309297535714575,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "a0f687d7-2eba-4222-8a2b-d62ba2823fa8",
+    "method": "bm25",
+    "sector": "Oil & Gas",
+    "form": "10-Q",
+    "ndcg@5": 0.9197207891481876,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.5
+  },
+  {
+    "id": "a0f687d7-2eba-4222-8a2b-d62ba2823fa8",
+    "method": "dense",
+    "sector": "Oil & Gas",
+    "form": "10-Q",
+    "ndcg@5": 0.9197207891481876,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.5
+  },
+  {
+    "id": "a0f687d7-2eba-4222-8a2b-d62ba2823fa8",
+    "method": "hybrid",
+    "sector": "Oil & Gas",
+    "form": "10-Q",
+    "ndcg@5": 0.9197207891481876,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.5
+  },
+  {
+    "id": "01cbd1bc-6596-4bf2-8ff1-d59776019192",
+    "method": "bm25",
+    "sector": "Oil & Gas",
+    "form": "10-Q",
+    "ndcg@5": 0.8503449055347546,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.5
+  },
+  {
+    "id": "01cbd1bc-6596-4bf2-8ff1-d59776019192",
+    "method": "dense",
+    "sector": "Oil & Gas",
+    "form": "10-Q",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.5
+  },
+  {
+    "id": "01cbd1bc-6596-4bf2-8ff1-d59776019192",
+    "method": "hybrid",
+    "sector": "Oil & Gas",
+    "form": "10-Q",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.5
+  },
+  {
+    "id": "b49fe2ec-9755-4713-9b06-2b8eab64f4ef",
+    "method": "bm25",
+    "sector": "Oil & Gas",
+    "form": "10-Q",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "b49fe2ec-9755-4713-9b06-2b8eab64f4ef",
+    "method": "dense",
+    "sector": "Oil & Gas",
+    "form": "10-Q",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "b49fe2ec-9755-4713-9b06-2b8eab64f4ef",
+    "method": "hybrid",
+    "sector": "Oil & Gas",
+    "form": "10-Q",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "14a39995-3fce-4e99-bf49-3ad571b4f2bd",
+    "method": "bm25",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 0.5,
+    "mrr": 0.3333333333333333,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "14a39995-3fce-4e99-bf49-3ad571b4f2bd",
+    "method": "dense",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 0.0,
+    "mrr": 0.16666666666666666,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "14a39995-3fce-4e99-bf49-3ad571b4f2bd",
+    "method": "hybrid",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 0.43067655807339306,
+    "mrr": 0.25,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "e807f56f-2421-4b3d-a3c6-adbc7e2c2c31",
+    "method": "bm25",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "e807f56f-2421-4b3d-a3c6-adbc7e2c2c31",
+    "method": "dense",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 0.8503449055347546,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "e807f56f-2421-4b3d-a3c6-adbc7e2c2c31",
+    "method": "hybrid",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "9888e2db-b03f-4378-948a-aaf1854c1287",
+    "method": "bm25",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 0.6934264036172708,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "9888e2db-b03f-4378-948a-aaf1854c1287",
+    "method": "dense",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "9888e2db-b03f-4378-948a-aaf1854c1287",
+    "method": "hybrid",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "56d0c36f-4a9f-4e44-81d9-b1b9eb474ba4",
+    "method": "bm25",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "56d0c36f-4a9f-4e44-81d9-b1b9eb474ba4",
+    "method": "dense",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 0.6934264036172708,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "56d0c36f-4a9f-4e44-81d9-b1b9eb474ba4",
+    "method": "hybrid",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 0.9197207891481876,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "b446d1c7-9573-413f-a09d-75209748e6d4",
+    "method": "bm25",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.75
+  },
+  {
+    "id": "b446d1c7-9573-413f-a09d-75209748e6d4",
+    "method": "dense",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.75
+  },
+  {
+    "id": "b446d1c7-9573-413f-a09d-75209748e6d4",
+    "method": "hybrid",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.75
+  },
+  {
+    "id": "61a64258-3be8-4b1b-ac05-2d0c45860cf3",
+    "method": "bm25",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "61a64258-3be8-4b1b-ac05-2d0c45860cf3",
+    "method": "dense",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "61a64258-3be8-4b1b-ac05-2d0c45860cf3",
+    "method": "hybrid",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "426a1a12-8c62-4c83-ab89-c8e65dd029e7",
+    "method": "bm25",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "426a1a12-8c62-4c83-ab89-c8e65dd029e7",
+    "method": "dense",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 0.6309297535714575,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "426a1a12-8c62-4c83-ab89-c8e65dd029e7",
+    "method": "hybrid",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "6c81c3e2-2bde-4ae2-8ea8-039efa3fec78",
+    "method": "bm25",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "6c81c3e2-2bde-4ae2-8ea8-039efa3fec78",
+    "method": "dense",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 0.6309297535714575,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "6c81c3e2-2bde-4ae2-8ea8-039efa3fec78",
+    "method": "hybrid",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 0.6309297535714575,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "b4c2f8a6-76ef-458d-8055-b31034e1790c",
+    "method": "bm25",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 0.5012658353418871,
+    "mrr": 0.25,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "b4c2f8a6-76ef-458d-8055-b31034e1790c",
+    "method": "dense",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 0.8772153153380493,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "b4c2f8a6-76ef-458d-8055-b31034e1790c",
+    "method": "hybrid",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 0.5437713091520254,
+    "mrr": 0.3333333333333333,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "1f0e5c70-cca2-4f8d-a3dc-bd171121e971",
+    "method": "bm25",
+    "sector": "Oil & Gas",
+    "form": "10-Q",
+    "ndcg@5": 0.0,
+    "mrr": 0.16666666666666666,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "1f0e5c70-cca2-4f8d-a3dc-bd171121e971",
+    "method": "dense",
+    "sector": "Oil & Gas",
+    "form": "10-Q",
+    "ndcg@5": 0.4776237035032179,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "1f0e5c70-cca2-4f8d-a3dc-bd171121e971",
+    "method": "hybrid",
+    "sector": "Oil & Gas",
+    "form": "10-Q",
+    "ndcg@5": 0.20210734650054757,
+    "mrr": 0.25,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "0c0adc85-42af-4160-9e07-5ee54719e202",
+    "method": "bm25",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "0c0adc85-42af-4160-9e07-5ee54719e202",
+    "method": "dense",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 0.38685280723454163,
+    "mrr": 0.2,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "0c0adc85-42af-4160-9e07-5ee54719e202",
+    "method": "hybrid",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 0.6309297535714575,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "899e22f7-42fa-408a-9ebe-db3f6762ebb3",
+    "method": "bm25",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 0.6934264036172708,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "899e22f7-42fa-408a-9ebe-db3f6762ebb3",
+    "method": "dense",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 0.8772153153380493,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "899e22f7-42fa-408a-9ebe-db3f6762ebb3",
+    "method": "hybrid",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "bfdf09d7-09b0-4f7a-80b4-c6120b84ae81",
+    "method": "bm25",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 0.38364913903790027,
+    "mrr": 0.25,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "bfdf09d7-09b0-4f7a-80b4-c6120b84ae81",
+    "method": "dense",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 0.46927872602275644,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "bfdf09d7-09b0-4f7a-80b4-c6120b84ae81",
+    "method": "hybrid",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 0.4776237035032179,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "d10d6fec-2481-45ed-990f-4571b0ac0b8e",
+    "method": "bm25",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "d10d6fec-2481-45ed-990f-4571b0ac0b8e",
+    "method": "dense",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "d10d6fec-2481-45ed-990f-4571b0ac0b8e",
+    "method": "hybrid",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "aa2cb7d8-cac5-4f65-bc4a-ec5a405f2fb1",
+    "method": "bm25",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 0.6309297535714575,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "aa2cb7d8-cac5-4f65-bc4a-ec5a405f2fb1",
+    "method": "dense",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 0.38685280723454163,
+    "mrr": 0.2,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "aa2cb7d8-cac5-4f65-bc4a-ec5a405f2fb1",
+    "method": "hybrid",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 0.5,
+    "mrr": 0.3333333333333333,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "a201b023-9c75-4242-a096-678fb313c3c4",
+    "method": "bm25",
+    "sector": "Oil & Gas",
+    "form": "10-Q",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "a201b023-9c75-4242-a096-678fb313c3c4",
+    "method": "dense",
+    "sector": "Oil & Gas",
+    "form": "10-Q",
+    "ndcg@5": 0.9197207891481876,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "a201b023-9c75-4242-a096-678fb313c3c4",
+    "method": "hybrid",
+    "sector": "Oil & Gas",
+    "form": "10-Q",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "0fb6d24c-a06c-4f2c-8a12-3868a7d149ce",
+    "method": "bm25",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 0.6797310500037655,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 0.3333333333333333
+  },
+  {
+    "id": "0fb6d24c-a06c-4f2c-8a12-3868a7d149ce",
+    "method": "dense",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 0.7122630665145961,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 0.3333333333333333
+  },
+  {
+    "id": "0fb6d24c-a06c-4f2c-8a12-3868a7d149ce",
+    "method": "hybrid",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 0.7328286204777911,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 0.3333333333333333
+  },
+  {
+    "id": "ea31469c-30ea-45ec-b884-dc3c8d4b963a",
+    "method": "bm25",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 0.38685280723454163,
+    "mrr": 0.2,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "ea31469c-30ea-45ec-b884-dc3c8d4b963a",
+    "method": "dense",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 0.43067655807339306,
+    "mrr": 0.25,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "ea31469c-30ea-45ec-b884-dc3c8d4b963a",
+    "method": "hybrid",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 0.0,
+    "mrr": 0.16666666666666666,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "9273af8a-bb65-4bee-8207-389b4b991a17",
+    "method": "bm25",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 0.8503449055347546,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "9273af8a-bb65-4bee-8207-389b4b991a17",
+    "method": "dense",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 0.8772153153380493,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "9273af8a-bb65-4bee-8207-389b4b991a17",
+    "method": "hybrid",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 0.8503449055347546,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "3abf26a4-bb14-4319-af0d-8dbd81959b8d",
+    "method": "bm25",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 0.6934264036172708,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "3abf26a4-bb14-4319-af0d-8dbd81959b8d",
+    "method": "dense",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 0.6131471927654584,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "3abf26a4-bb14-4319-af0d-8dbd81959b8d",
+    "method": "hybrid",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 0.9197207891481876,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "0dab2855-30cc-4ad7-b3b0-4c430f2f86d6",
+    "method": "bm25",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 0.5437713091520254,
+    "mrr": 0.3333333333333333,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "0dab2855-30cc-4ad7-b3b0-4c430f2f86d6",
+    "method": "dense",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 0.6509209298071326,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "0dab2855-30cc-4ad7-b3b0-4c430f2f86d6",
+    "method": "hybrid",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 0.6240505200038379,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "ddb37d75-96b4-4d2e-a77c-bed35e8e0b3f",
+    "method": "bm25",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "ddb37d75-96b4-4d2e-a77c-bed35e8e0b3f",
+    "method": "dense",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "ddb37d75-96b4-4d2e-a77c-bed35e8e0b3f",
+    "method": "hybrid",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "e5b24e94-1fb9-469a-adf7-620596050694",
+    "method": "bm25",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 0.6309297535714575,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "e5b24e94-1fb9-469a-adf7-620596050694",
+    "method": "dense",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 0.6309297535714575,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "e5b24e94-1fb9-469a-adf7-620596050694",
+    "method": "hybrid",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 0.6309297535714575,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "7eca3d02-7a62-4445-880a-a06a64a27f96",
+    "method": "bm25",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 0.38685280723454163,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "7eca3d02-7a62-4445-880a-a06a64a27f96",
+    "method": "dense",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 0.6509209298071326,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "7eca3d02-7a62-4445-880a-a06a64a27f96",
+    "method": "hybrid",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 0.6509209298071326,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "a63ad4b0-8e13-46b0-b02a-36c9880c0935",
+    "method": "bm25",
+    "sector": "Oil & Gas",
+    "form": "10-Q",
+    "ndcg@5": 0.23719771276929622,
+    "mrr": 0.2,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "a63ad4b0-8e13-46b0-b02a-36c9880c0935",
+    "method": "dense",
+    "sector": "Oil & Gas",
+    "form": "10-Q",
+    "ndcg@5": 0.8503449055347546,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "a63ad4b0-8e13-46b0-b02a-36c9880c0935",
+    "method": "hybrid",
+    "sector": "Oil & Gas",
+    "form": "10-Q",
+    "ndcg@5": 0.38685280723454163,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "9cbdd6d1-ada6-4219-bf4b-a34a3941d9bd",
+    "method": "bm25",
+    "sector": "Oil & Gas",
+    "form": "10-Q",
+    "ndcg@5": 0.6131471927654584,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "9cbdd6d1-ada6-4219-bf4b-a34a3941d9bd",
+    "method": "dense",
+    "sector": "Oil & Gas",
+    "form": "10-Q",
+    "ndcg@5": 0.6131471927654584,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "9cbdd6d1-ada6-4219-bf4b-a34a3941d9bd",
+    "method": "hybrid",
+    "sector": "Oil & Gas",
+    "form": "10-Q",
+    "ndcg@5": 0.6131471927654584,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "b4d4f05b-6f8d-4da0-9ae1-d9ee153ab67d",
+    "method": "bm25",
+    "sector": "Oil & Gas",
+    "form": "10-Q",
+    "ndcg@5": 0.23463936301137822,
+    "mrr": 0.3333333333333333,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "b4d4f05b-6f8d-4da0-9ae1-d9ee153ab67d",
+    "method": "dense",
+    "sector": "Oil & Gas",
+    "form": "10-Q",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "b4d4f05b-6f8d-4da0-9ae1-d9ee153ab67d",
+    "method": "hybrid",
+    "sector": "Oil & Gas",
+    "form": "10-Q",
+    "ndcg@5": 0.6713860725233041,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "1d30c6cd-8bc0-4670-ba66-f6999583ac34",
+    "method": "bm25",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 0.7039180890341347,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "1d30c6cd-8bc0-4670-ba66-f6999583ac34",
+    "method": "dense",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 0.38364913903790027,
+    "mrr": 0.25,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "1d30c6cd-8bc0-4670-ba66-f6999583ac34",
+    "method": "hybrid",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 0.6508205185601091,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "624809fa-fe33-4ef2-8db1-dd1387bee01c",
+    "method": "bm25",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "624809fa-fe33-4ef2-8db1-dd1387bee01c",
+    "method": "dense",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 0.38685280723454163,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "624809fa-fe33-4ef2-8db1-dd1387bee01c",
+    "method": "hybrid",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 0.9197207891481876,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "8fa14efd-4e27-4af9-9378-75190a01aef6",
+    "method": "bm25",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "8fa14efd-4e27-4af9-9378-75190a01aef6",
+    "method": "dense",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 0.0,
+    "mrr": 0.16666666666666666,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "8fa14efd-4e27-4af9-9378-75190a01aef6",
+    "method": "hybrid",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 0.6309297535714575,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "32195974-8692-4041-8fa6-fa21d0adce6b",
+    "method": "bm25",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 0.38685280723454163,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "32195974-8692-4041-8fa6-fa21d0adce6b",
+    "method": "dense",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 0.3065735963827292,
+    "mrr": 0.3333333333333333,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "32195974-8692-4041-8fa6-fa21d0adce6b",
+    "method": "hybrid",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 0.38685280723454163,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "a06cdf55-3ba7-40ca-8ca1-1b99b73c12ce",
+    "method": "bm25",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 0.0,
+    "mrr": 0.16666666666666666,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "a06cdf55-3ba7-40ca-8ca1-1b99b73c12ce",
+    "method": "dense",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 0.6843515475204855,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "a06cdf55-3ba7-40ca-8ca1-1b99b73c12ce",
+    "method": "hybrid",
+    "sector": "Oil & Gas",
+    "form": "10-K",
+    "ndcg@5": 0.3156484524795145,
+    "mrr": 0.3333333333333333,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "8ebca3fa-b404-4233-9a38-29f5087f221f",
+    "method": "bm25",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.8772153153380493,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.5
+  },
+  {
+    "id": "8ebca3fa-b404-4233-9a38-29f5087f221f",
+    "method": "dense",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.5
+  },
+  {
+    "id": "8ebca3fa-b404-4233-9a38-29f5087f221f",
+    "method": "hybrid",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.9197207891481876,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.5
+  },
+  {
+    "id": "1e5c2bd0-0c85-47a1-95a2-58795681c84b",
+    "method": "bm25",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "1e5c2bd0-0c85-47a1-95a2-58795681c84b",
+    "method": "dense",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.5,
+    "mrr": 0.3333333333333333,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "1e5c2bd0-0c85-47a1-95a2-58795681c84b",
+    "method": "hybrid",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.6309297535714575,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "b5fe4edc-d186-4838-9096-dd9402d4de25",
+    "method": "bm25",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "b5fe4edc-d186-4838-9096-dd9402d4de25",
+    "method": "dense",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.6309297535714575,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "b5fe4edc-d186-4838-9096-dd9402d4de25",
+    "method": "hybrid",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "4e4a5247-a6eb-471c-bc71-a94c6e9476a4",
+    "method": "bm25",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.8772153153380493,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "4e4a5247-a6eb-471c-bc71-a94c6e9476a4",
+    "method": "dense",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.6509209298071326,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "4e4a5247-a6eb-471c-bc71-a94c6e9476a4",
+    "method": "hybrid",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.8772153153380493,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "189f7ea0-ad3b-4021-9687-be1bff11c36b",
+    "method": "bm25",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.5307212739772434,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "189f7ea0-ad3b-4021-9687-be1bff11c36b",
+    "method": "dense",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.7122630665145961,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "189f7ea0-ad3b-4021-9687-be1bff11c36b",
+    "method": "hybrid",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.7328286204777911,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "04bfdac5-bf68-4964-ae43-9e3e60294059",
+    "method": "bm25",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.18154179253735267,
+    "mrr": 0.2,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "04bfdac5-bf68-4964-ae43-9e3e60294059",
+    "method": "dense",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.9469024295259745,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "04bfdac5-bf68-4964-ae43-9e3e60294059",
+    "method": "hybrid",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.49818925746641285,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "c0282395-9ab5-4031-9412-3aff178408c0",
+    "method": "bm25",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.5,
+    "mrr": 0.3333333333333333,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "c0282395-9ab5-4031-9412-3aff178408c0",
+    "method": "dense",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.5,
+    "mrr": 0.3333333333333333,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "c0282395-9ab5-4031-9412-3aff178408c0",
+    "method": "hybrid",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.6309297535714575,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "0af35f7e-66ee-4a36-872b-47bd648cd8e0",
+    "method": "bm25",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.6131471927654584,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.5
+  },
+  {
+    "id": "0af35f7e-66ee-4a36-872b-47bd648cd8e0",
+    "method": "dense",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.5
+  },
+  {
+    "id": "0af35f7e-66ee-4a36-872b-47bd648cd8e0",
+    "method": "hybrid",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.8772153153380493,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.5
+  },
+  {
+    "id": "a05da53e-516e-4d05-87f1-172469625ad0",
+    "method": "bm25",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.38685280723454163,
+    "mrr": 0.2,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "a05da53e-516e-4d05-87f1-172469625ad0",
+    "method": "dense",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.6309297535714575,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "a05da53e-516e-4d05-87f1-172469625ad0",
+    "method": "hybrid",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.43067655807339306,
+    "mrr": 0.25,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "8daef9dd-b03b-4d44-a2d4-bbf84d8916f8",
+    "method": "bm25",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.3065735963827292,
+    "mrr": 0.3333333333333333,
+    "published_harness_pool_recall@10": 0.5
+  },
+  {
+    "id": "8daef9dd-b03b-4d44-a2d4-bbf84d8916f8",
+    "method": "dense",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.5437713091520254,
+    "mrr": 0.3333333333333333,
+    "published_harness_pool_recall@10": 0.5
+  },
+  {
+    "id": "8daef9dd-b03b-4d44-a2d4-bbf84d8916f8",
+    "method": "hybrid",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.2640681225725909,
+    "mrr": 0.25,
+    "published_harness_pool_recall@10": 0.5
+  },
+  {
+    "id": "bff2daa9-fdd1-43bc-a021-9c57a939145c",
+    "method": "bm25",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.6309297535714575,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "bff2daa9-fdd1-43bc-a021-9c57a939145c",
+    "method": "dense",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.38685280723454163,
+    "mrr": 0.2,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "bff2daa9-fdd1-43bc-a021-9c57a939145c",
+    "method": "hybrid",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.43067655807339306,
+    "mrr": 0.25,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "12089400-446d-4280-8d48-437dea565d72",
+    "method": "bm25",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.49818925746641285,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "12089400-446d-4280-8d48-437dea565d72",
+    "method": "dense",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.4367467095119258,
+    "mrr": 0.3333333333333333,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "12089400-446d-4280-8d48-437dea565d72",
+    "method": "hybrid",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.38364913903790027,
+    "mrr": 0.25,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "e0000633-f141-4794-b122-5060c384436b",
+    "method": "bm25",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.6131471927654584,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.5
+  },
+  {
+    "id": "e0000633-f141-4794-b122-5060c384436b",
+    "method": "dense",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.23719771276929622,
+    "mrr": 0.2,
+    "published_harness_pool_recall@10": 0.5
+  },
+  {
+    "id": "e0000633-f141-4794-b122-5060c384436b",
+    "method": "hybrid",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.3065735963827292,
+    "mrr": 0.3333333333333333,
+    "published_harness_pool_recall@10": 0.5
+  },
+  {
+    "id": "83e4eeb9-04f5-4a36-bd6c-1ec710de2028",
+    "method": "bm25",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "83e4eeb9-04f5-4a36-bd6c-1ec710de2028",
+    "method": "dense",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "83e4eeb9-04f5-4a36-bd6c-1ec710de2028",
+    "method": "hybrid",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "c62cf253-6e6c-43f4-b91b-88000aa65b5e",
+    "method": "bm25",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "c62cf253-6e6c-43f4-b91b-88000aa65b5e",
+    "method": "dense",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "c62cf253-6e6c-43f4-b91b-88000aa65b5e",
+    "method": "hybrid",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "6e59cfc8-cb3d-4f01-b013-ed4b3ed54f1e",
+    "method": "bm25",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.6131471927654584,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.5
+  },
+  {
+    "id": "6e59cfc8-cb3d-4f01-b013-ed4b3ed54f1e",
+    "method": "dense",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.6131471927654584,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.5
+  },
+  {
+    "id": "6e59cfc8-cb3d-4f01-b013-ed4b3ed54f1e",
+    "method": "hybrid",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.6131471927654584,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.5
+  },
+  {
+    "id": "d4f07d82-0a0f-471f-8e14-afc6f83a5b32",
+    "method": "bm25",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "d4f07d82-0a0f-471f-8e14-afc6f83a5b32",
+    "method": "dense",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "d4f07d82-0a0f-471f-8e14-afc6f83a5b32",
+    "method": "hybrid",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "9e91330c-3c60-4930-a9ad-6420902a9e62",
+    "method": "bm25",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.8318724637288826,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.25
+  },
+  {
+    "id": "9e91330c-3c60-4930-a9ad-6420902a9e62",
+    "method": "dense",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.25
+  },
+  {
+    "id": "9e91330c-3c60-4930-a9ad-6420902a9e62",
+    "method": "hybrid",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.25
+  },
+  {
+    "id": "1a58df78-65bf-48d1-8462-0a9d35442dc9",
+    "method": "bm25",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.6666666666666666
+  },
+  {
+    "id": "1a58df78-65bf-48d1-8462-0a9d35442dc9",
+    "method": "dense",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.4776237035032179,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 0.6666666666666666
+  },
+  {
+    "id": "1a58df78-65bf-48d1-8462-0a9d35442dc9",
+    "method": "hybrid",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.7653606369886217,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.6666666666666666
+  },
+  {
+    "id": "85572f58-52d9-48af-b59c-b9a9114fc189",
+    "method": "bm25",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "85572f58-52d9-48af-b59c-b9a9114fc189",
+    "method": "dense",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.38685280723454163,
+    "mrr": 0.2,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "85572f58-52d9-48af-b59c-b9a9114fc189",
+    "method": "hybrid",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.6309297535714575,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 1.0
+  },
+  {
+    "id": "34da8896-513d-4c95-8651-c2fc098e965e",
+    "method": "bm25",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.8772153153380493,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "34da8896-513d-4c95-8651-c2fc098e965e",
+    "method": "dense",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.6131471927654584,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "34da8896-513d-4c95-8651-c2fc098e965e",
+    "method": "hybrid",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.9197207891481876,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "884771fd-807a-490e-b910-c1c32fc6ddf3",
+    "method": "bm25",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.38364913903790027,
+    "mrr": 0.25,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "884771fd-807a-490e-b910-c1c32fc6ddf3",
+    "method": "dense",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.7653606369886217,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "884771fd-807a-490e-b910-c1c32fc6ddf3",
+    "method": "hybrid",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.6713860725233041,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "98d53ae3-a2df-4e08-994c-699bf64aba6c",
+    "method": "bm25",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.8503449055347546,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.5
+  },
+  {
+    "id": "98d53ae3-a2df-4e08-994c-699bf64aba6c",
+    "method": "dense",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.38685280723454163,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 0.5
+  },
+  {
+    "id": "98d53ae3-a2df-4e08-994c-699bf64aba6c",
+    "method": "hybrid",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.38685280723454163,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 0.5
+  },
+  {
+    "id": "f0be80be-fa4d-450e-b485-24564b9af22f",
+    "method": "bm25",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.49818925746641285,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 0.3333333333333333
+  },
+  {
+    "id": "f0be80be-fa4d-450e-b485-24564b9af22f",
+    "method": "dense",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.6508205185601091,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.3333333333333333
+  },
+  {
+    "id": "f0be80be-fa4d-450e-b485-24564b9af22f",
+    "method": "hybrid",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.49818925746641285,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 0.3333333333333333
+  },
+  {
+    "id": "7edef9d4-99cc-427d-807d-bc47f081cf69",
+    "method": "bm25",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 1.0,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "7edef9d4-99cc-427d-807d-bc47f081cf69",
+    "method": "dense",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.5,
+    "mrr": 0.3333333333333333,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "7edef9d4-99cc-427d-807d-bc47f081cf69",
+    "method": "hybrid",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.6309297535714575,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "24e31010-8e65-4295-b6a3-1e1721a251f8",
+    "method": "bm25",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.7039180890341347,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "24e31010-8e65-4295-b6a3-1e1721a251f8",
+    "method": "dense",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.7653606369886217,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "24e31010-8e65-4295-b6a3-1e1721a251f8",
+    "method": "hybrid",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.9060254355346823,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "d54201fe-8f09-4250-9b7e-726eeadad982",
+    "method": "bm25",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.2960819109658652,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "d54201fe-8f09-4250-9b7e-726eeadad982",
+    "method": "dense",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.6508205185601091,
+    "mrr": 1.0,
+    "published_harness_pool_recall@10": 0.0
+  },
+  {
+    "id": "d54201fe-8f09-4250-9b7e-726eeadad982",
+    "method": "hybrid",
+    "sector": "Pharmaceuticals",
+    "form": "10-K",
+    "ndcg@5": 0.4776237035032179,
+    "mrr": 0.5,
+    "published_harness_pool_recall@10": 0.0
+  }
+]

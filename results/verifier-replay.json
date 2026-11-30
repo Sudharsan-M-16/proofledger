@@ -1,0 +1,295 @@
+{
+  "n": 20,
+  "rows": [
+    {
+      "id": "0ade9b87-1092-4c88-a040-09253cc72cc8",
+      "initial": "needs_review",
+      "excerpt": {
+        "outcome": "abstained",
+        "finding": "Claim quote missing from cited excerpt",
+        "seconds": 1.3299999409355223e-05
+      },
+      "source": {
+        "outcome": "abstained",
+        "finding": "Claim quote missing from cited excerpt",
+        "seconds": 6.799993570894003e-06
+      }
+    },
+    {
+      "id": "0c949d32-754f-4b1d-8357-db7e30797efb",
+      "initial": "abstained",
+      "excerpt": {
+        "outcome": "abstained",
+        "finding": null,
+        "seconds": 1.00000761449337e-07
+      },
+      "source": {
+        "outcome": "abstained",
+        "finding": null,
+        "seconds": 0.0
+      }
+    },
+    {
+      "id": "0e0a054d-7a1a-44b4-bee9-802dfe39e98b",
+      "initial": "needs_review",
+      "excerpt": {
+        "outcome": "abstained",
+        "finding": "Claim quote missing from cited excerpt",
+        "seconds": 5.30000397702679e-06
+      },
+      "source": {
+        "outcome": "abstained",
+        "finding": "Claim quote missing from cited excerpt",
+        "seconds": 3.9000005926936865e-06
+      }
+    },
+    {
+      "id": "104d090c-3f57-4531-bff2-0312a20e3b1b",
+      "initial": "needs_review",
+      "excerpt": {
+        "outcome": "abstained",
+        "finding": "Claim quote missing from cited excerpt",
+        "seconds": 4.29999636253342e-06
+      },
+      "source": {
+        "outcome": "abstained",
+        "finding": "Claim quote missing from cited excerpt",
+        "seconds": 3.6000055843032897e-06
+      }
+    },
+    {
+      "id": "234d1231-2012-4b17-b084-e5597994fe51",
+      "initial": "abstained",
+      "excerpt": {
+        "outcome": "abstained",
+        "finding": null,
+        "seconds": 1.00000761449337e-07
+      },
+      "source": {
+        "outcome": "abstained",
+        "finding": null,
+        "seconds": 1.00000761449337e-07
+      }
+    },
+    {
+      "id": "2c541547-aa2d-4f81-9198-aceca0808e1b",
+      "initial": "needs_review",
+      "excerpt": {
+        "outcome": "abstained",
+        "finding": "Claim quote missing from cited excerpt",
+        "seconds": 3.5000048228539526e-06
+      },
+      "source": {
+        "outcome": "abstained",
+        "finding": "Claim quote missing from cited excerpt",
+        "seconds": 3.2000025385059416e-06
+      }
+    },
+    {
+      "id": "2e0fc810-93af-4f76-951e-55119ef4abc2",
+      "initial": "needs_review",
+      "excerpt": {
+        "outcome": "abstained",
+        "finding": "Claim quote missing from cited excerpt",
+        "seconds": 3.7999998312443495e-06
+      },
+      "source": {
+        "outcome": "abstained",
+        "finding": "Claim quote missing from cited excerpt",
+        "seconds": 3.4999975468963385e-06
+      }
+    },
+    {
+      "id": "2f4522f4-b038-44f2-a4c8-c6d2da8a1469",
+      "initial": "needs_review",
+      "excerpt": {
+        "outcome": "abstained",
+        "finding": "Claim quote missing from cited excerpt",
+        "seconds": 3.7999998312443495e-06
+      },
+      "source": {
+        "outcome": "abstained",
+        "finding": "Claim quote missing from cited excerpt",
+        "seconds": 3.4000040614046156e-06
+      }
+    },
+    {
+      "id": "331ecf54-4d2b-4f65-9a78-f7f19d99df28",
+      "initial": "needs_review",
+      "excerpt": {
+        "outcome": "abstained",
+        "finding": "Claim quote missing from cited excerpt",
+        "seconds": 3.7999998312443495e-06
+      },
+      "source": {
+        "outcome": "abstained",
+        "finding": "Claim quote missing from cited excerpt",
+        "seconds": 3.5999983083456755e-06
+      }
+    },
+    {
+      "id": "3ee9b9f5-cac8-4272-af23-edcb0596a1d2",
+      "initial": "abstained",
+      "excerpt": {
+        "outcome": "abstained",
+        "finding": null,
+        "seconds": 1.00000761449337e-07
+      },
+      "source": {
+        "outcome": "abstained",
+        "finding": null,
+        "seconds": 1.00000761449337e-07
+      }
+    },
+    {
+      "id": "44015ead-c638-4d9d-b3a0-8b925d4fe539",
+      "initial": "needs_review",
+      "excerpt": {
+        "outcome": "abstained",
+        "finding": "Claim quote missing from cited excerpt",
+        "seconds": 6.199996278155595e-06
+      },
+      "source": {
+        "outcome": "abstained",
+        "finding": "Claim quote missing from cited excerpt",
+        "seconds": 3.1000017770566046e-06
+      }
+    },
+    {
+      "id": "4d730210-509a-472d-a108-6916d25a1823",
+      "initial": "abstained",
+      "excerpt": {
+        "outcome": "abstained",
+        "finding": null,
+        "seconds": 9.999348549172282e-08
+      },
+      "source": {
+        "outcome": "abstained",
+        "finding": null,
+        "seconds": 1.00000761449337e-07
+      }
+    },
+    {
+      "id": "64e47dd8-1fd5-4619-8a25-96df9903d995",
+      "initial": "abstained",
+      "excerpt": {
+        "outcome": "abstained",
+        "finding": null,
+        "seconds": 0.0
+      },
+      "source": {
+        "outcome": "abstained",
+        "finding": null,
+        "seconds": 1.00000761449337e-07
+      }
+    },
+    {
+      "id": "6780ff0e-7014-47b3-b1ba-ac24d194daea",
+      "initial": "abstained",
+      "excerpt": {
+        "outcome": "abstained",
+        "finding": null,
+        "seconds": 1.00000761449337e-07
+      },
+      "source": {
+        "outcome": "abstained",
+        "finding": null,
+        "seconds": 1.00000761449337e-07
+      }
+    },
+    {
+      "id": "823607e7-ac61-42c2-972e-a023a01dbc2c",
+      "initial": "abstained",
+      "excerpt": {
+        "outcome": "abstained",
+        "finding": null,
+        "seconds": 1.00000761449337e-07
+      },
+      "source": {
+        "outcome": "abstained",
+        "finding": null,
+        "seconds": 9.999348549172282e-08
+      }
+    },
+    {
+      "id": "8da30463-bbef-4afd-b350-47bf32880d8d",
+      "initial": "abstained",
+      "excerpt": {
+        "outcome": "abstained",
+        "finding": null,
+        "seconds": 0.0
+      },
+      "source": {
+        "outcome": "abstained",
+        "finding": null,
+        "seconds": 9.999348549172282e-08
+      }
+    },
+    {
+      "id": "afc8ba65-7cf6-4d75-b3ca-7ba70ccd50b6",
+      "initial": "abstained",
+      "excerpt": {
+        "outcome": "abstained",
+        "finding": null,
+        "seconds": 0.0
+      },
+      "source": {
+        "outcome": "abstained",
+        "finding": null,
+        "seconds": 0.0
+      }
+    },
+    {
+      "id": "d7c960a1-2894-4d8c-80ce-d27541d625a4",
+      "initial": "needs_review",
+      "excerpt": {
+        "outcome": "abstained",
+        "finding": "Claim quote missing from cited excerpt",
+        "seconds": 5.199995939619839e-06
+      },
+      "source": {
+        "outcome": "abstained",
+        "finding": "Claim quote missing from cited excerpt",
+        "seconds": 4.800000169780105e-06
+      }
+    },
+    {
+      "id": "de6a1d02-15fa-42cb-b381-5de52ccc5827",
+      "initial": "needs_review",
+      "excerpt": {
+        "outcome": "abstained",
+        "finding": "Claim quote missing from cited excerpt",
+        "seconds": 4.199995601084083e-06
+      },
+      "source": {
+        "outcome": "abstained",
+        "finding": "Claim quote missing from cited excerpt",
+        "seconds": 4.0000013541430235e-06
+      }
+    },
+    {
+      "id": "fbb39ef4-7360-48ae-9174-d4ca833f8bb9",
+      "initial": "needs_review",
+      "excerpt": {
+        "outcome": "abstained",
+        "finding": "Claim quote missing from cited excerpt",
+        "seconds": 2.9999937396496534e-06
+      },
+      "source": {
+        "outcome": "abstained",
+        "finding": "Claim quote missing from cited excerpt",
+        "seconds": 2.5000044843181968e-06
+      }
+    }
+  ],
+  "transitions": {
+    "excerpt": {
+      "needs_review to abstained": 11,
+      "abstained to abstained": 9
+    },
+    "source": {
+      "needs_review to abstained": 11,
+      "abstained to abstained": 9
+    }
+  }
+}

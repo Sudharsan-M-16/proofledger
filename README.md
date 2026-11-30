@@ -1,39 +1,33 @@
 # ProofLedger AI
 
-ProofLedger studies whether checking a financial claim against its original filing improves grounded answer accuracy. The first milestone is a hand-checked evidence record that will become a parser test. Follow the [master research plan](docs/research-plan.md) and record your first lookup in the [research notebook](docs/notebook.md). The original project brief is in `proofledger.txt`.
+ProofLedger answers financial questions with a trace from each operand to its filing, statement, row and reporting period. Its local model proposes evidence. Python checks the proposal against a checksum-pinned disclosure, performs decimal arithmetic and records the result or reason for abstaining.
 
-## Reproduce the first session
+**Worked example.** Apple's FY2024 Services net sales were **96,169 million USD**. The row immediately beside that period reports 85,200 million USD for FY2023. In one live run the model selected the two genuine cells in reverse order for a growth calculation. The source check rejected that answer. A schema-constrained live lookup subsequently selected the correct FY2024 cell. [Source](https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm) · [Failed growth trace](results/apple-demo.json) · [Successful lookup](results/schema-lookup.json)
 
-From the repository root with Python 3.12 and uv installed, run these commands in PowerShell.
+## Run the offline example
 
-```powershell
+Install Python 3.12 and uv. The first dependency installation requires network access. After installation these commands use the transcription packaged with the repository.
+
+~~~powershell
 uv sync --locked
-uv run proofledger ingest
-uv run pytest
-uv run ruff check .
-```
+uv run --offline proofledger index --source fixtures/source.json --output data/work/offline.json
+uv run --offline proofledger ask "What was Apple's Services net sales growth from FY2023 to FY2024?" --index data/work/offline.json --engine rules
+uv run --offline pytest -q
+~~~
 
-The ingestion command downloads the pinned HTML mirror of Apple’s FY2024 Form 10-K and verifies its SHA-256. On subsequent runs it verifies the cached file offline. The SEC accession is `0000320193-24-000123`. The SEC primary document and the mirror are identified in the loader. [SEC filing index](https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/0000320193-24-000123-index.html)
+The result is 12.87%. The JSON includes stable citations, normalized operands, rounding and a run ID for `proofledger trace ID`. Run `proofledger ingest`, then `proofledger index`, to use the complete Apple filing. Omit `--engine rules` to use local Ollama. General questions can produce reviewable drafts; fully automatic acceptance covers a narrow set of annual Apple lookups and growth questions.
 
-For the local inference check, run `ollama run qwen2.5:3b "Reply with the word READY."` with Ollama running. The first session used Ollama 0.24.0, model ID `357c53fb659c`, Q4_K_M, temperature 0, seed 42, and a 4,096-token context through the local generate API. It returned READY. Ollama reported 100% GPU placement. This is a smoke check only. Peak VRAM, context limits, and benchmark performance still need measurement.
+## Research results
 
-## Exercise 1 — trace a table cell
+Across 119 held-out FinRank questions on the 5,230-passage curated pool, mean Recall@10 was 32.42% for BM25, 26.89% for MiniLM and 31.44% for hybrid ranking. Paired intervals for both differences from BM25 include zero. End-to-end held-out grounded accuracy awaits development scoring, configuration freeze and a separate generation run. [Research report](EXPERIMENTS.md) · [Measured tables](results/retrieval.md)
 
-Each successful ingestion also registers the filing in `data/raw/sources.sqlite3`, keyed by accession and checksum. The source record distinguishes the official URL from the downloaded mirror and records the fiscal period separately from the filing date.
+![Mean evidence recall on the FinRank pooled corpus](results/retrieval.png)
 
-**What were Apple’s Services net sales for fiscal 2024, in the units used by its consolidated statement of operations?**
+## Navigate the repository
 
-Open `data/raw/aapl-20240928.html` and search for “Consolidated Statements of Operations.” The table of contents may appear first. Find the statement with the fiscal-year column headings and the Products and Services rows.
-
-Record the following in your own words.
-
-- Filing accession and statement title
-- Exact row label and column heading, including the period end
-- Value, currency, and scale as printed
-- One plausible wrong answer from the adjacent year and the evidence that rules it out
-
-Complete this lookup by hand before implementing the parser. We will use your evidence record to specify its first regression test.
-
-## Research workflow
-
-Proceed from the manual lookup to retrieval, a model-only baseline, cited RAG, grounded calculation, original-source verification, frozen evaluation, and a reproducible report. For each comparison, record your prediction before running it, then record the observation, question IDs, and explanation afterward. Implementation and measured results for those phases are pending.
+- [Implementation and current checkpoint](IMPLEMENTATION_STATUS.md)
+- [Architecture and trace walkthrough](ARCHITECTURE.md)
+- [Reproduction and resume commands](REPRODUCIBILITY.md)
+- [Research protocol](RESEARCH_PROTOCOL.md) and [original master plan](docs/research-plan.md)
+- [Learning path](learning/00_START_HERE.md) and [independent exercises](learning/exercises/README.md)
+- [Portfolio demonstration](PORTFOLIO.md), [source terms](DATA_SOURCES.md), and [limitations](LIMITATIONS.md)
