@@ -10,8 +10,12 @@ SURFACE = re.compile(r"[+-]?\d+(?:,\d{3})*(?:\.\d+)?%?|[^\W\d_]+|[$€£]", re.U
 BLOCK = re.compile(r"/(?:p(\d+)|(t\d+)/r(\d+))$")
 
 
+def normalize_unicode(text):
+    return unicodedata.normalize("NFKC", text).casefold().replace("−", "-")
+
+
 def tokens(text):
-    normalized = unicodedata.normalize("NFKC", text).casefold().replace("−", "-")
+    normalized = normalize_unicode(text)
     normalized = re.sub(r"\(\s*([$€£]?)\s*(\d[\d,.]*%?)\s*\)", r"\1-\2", normalized)
     normalized = re.sub(r"([+-])\s*([$€£])\s*(?=\d)", r"\2\1", normalized)
     return tuple(

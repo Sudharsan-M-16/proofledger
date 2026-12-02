@@ -7,12 +7,14 @@ import json
 import random
 import sqlite3
 import time
+from contextlib import closing
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from urllib.request import urlopen
 
 from .qa import MODEL, generate
 from .benchcalc import INSTRUCTION, apply_tools
-from .sourcecheck import inventory, check_claims
+from .sourcecheck import SourceCheckFailure, check_claims, inventory
 from .study import OUT, VENDOR, WORK, records, save, digest
 
 SYSTEM = (
@@ -71,11 +73,17 @@ def freeze_inputs(catalog_file=None):
         catalog_file,
         Path("uv.lock"),
         Path("RESEARCH_PROTOCOL.md"),
+        Path("scripts/freeze_generation.py"),
+        Path("scripts/run_after_review.ps1"),
         VENDOR / "FinRank.jsonl",
         VENDOR / "baselines/splits.json",
     ]
     catalog = json.loads(catalog_file.read_text())
-    paths.extend(sorted({Path(entry["index"]) for entry in catalog}))
+    for index in sorted({Path(entry["index"]) for entry in catalog}):
+        paths.append(index)
+        snapshot = json.loads(index.read_text(encoding="utf8"))["source"]["file"]
+        if Path(snapshot).exists():
+            paths.append(Path(snapshot))
     paths.extend(sorted(Path(__file__).parent.glob("*.py")))
     return {
         p.as_posix() if not p.is_absolute() else p.name: digest(p.read_bytes())
@@ -94,7 +102,13 @@ def replay_verifier(question, original, available=None):
             answer = apply_tools(proposal, original["shown"], True)
             if available is not None:
                 answer["source_locations"] = check_claims(question, answer, available)
+                result["source_verification"] = "located_pending_semantics"
             result["output"] = answer
+        except SourceCheckFailure as exc:
+            result.pop("output", None)
+            result.update(
+                status="abstained", error=str(exc), source_verification=exc.code
+            )
         except (ValueError, KeyError, TypeError, ArithmeticError) as exc:
             result.pop("output", None)
             result.update(status="abstained", error=str(exc))
@@ -139,6 +153,12 @@ def generate_study(split, methods, k, base="bm25"):
     model_digest = next(m["digest"] for m in tags["models"] if m["name"] == MODEL)
     if freeze_key and model_digest != freeze["model_digest"]:
         raise ValueError("Model digest differs from frozen revision")
+    if freeze_key and "runtime_version" in freeze:
+        runtime = json.load(urlopen("http://127.0.0.1:11434/api/version", timeout=10))[
+            "version"
+        ]
+        if runtime != freeze["runtime_version"]:
+            raise ValueError("Ollama runtime differs from frozen revision")
     with database() as db:
         independent_sources = (
             inventory(catalog_file) if "independent" in methods else []
@@ -207,6 +227,8 @@ def generate_study(split, methods, k, base="bm25"):
                     "model_digest": model_digest,
                     "attempts": [],
                 }
+                if freeze_key:
+                    record["freeze_sha256"] = freeze_key
                 for attempt in range(2):
                     try:
                         repair = (
@@ -263,8 +285,90 @@ def generate_study(split, methods, k, base="bm25"):
                 db.commit()
 
 
+def heldout_progress():
+    manifest = json.loads((OUT / "finrank-sample.json").read_bytes())
+    raw_freeze = (OUT / "generation-freeze.json").read_bytes()
+    freeze = json.loads(raw_freeze)
+    signature = digest(raw_freeze)
+    ids = manifest["generation"]
+    if (
+        len(ids) != 60
+        or len(set(ids)) != 60
+        or freeze["sample_sha256"] != digest((OUT / "finrank-sample.json").read_bytes())
+    ):
+        raise ValueError("Held-out roster differs from the frozen 60-question manifest")
+    expected = {(qid, method, freeze["k"]) for qid in ids for method in VARIANTS}
+    terminal = {"needs_review", "abstained", "invalid_output", "runtime_failure"}
+    from collections import Counter
+
+    complete = set()
+    statuses = Counter()
+    with closing(database()) as db:
+        for qid, method, k, payload in db.execute(
+            "SELECT qid,method,k,payload FROM trials WHERE split='generation'"
+        ):
+            record = json.loads(payload)
+            slot = (qid, method, k)
+            if (
+                record.get("freeze_sha256") != signature
+                or record.get("model_digest") != freeze["model_digest"]
+                or record.get("status") not in terminal
+                or slot not in expected
+                or slot in complete
+            ):
+                raise ValueError("Unexpected, duplicate or stale held-out trial")
+            complete.add(slot)
+            statuses[record["status"]] += 1
+    return {
+        "freeze_sha256": signature,
+        "expected": len(expected),
+        "completed": len(complete),
+        "complete": expected == complete,
+        "statuses": dict(statuses),
+    }
+
+
+def validate_heldout_review(directory):
+    if not heldout_progress()["complete"]:
+        raise ValueError("The held-out batch requires all 480 frozen trial slots")
+    assignment = json.loads((directory / "private-key.json").read_bytes())
+    with closing(database()) as db:
+        trials = dict(
+            db.execute(
+                "SELECT key,json_extract(payload,'$.status') FROM trials WHERE split='generation'"
+            )
+        )
+    if len(assignment) != len(trials) or set(assignment.values()) != trials.keys():
+        raise ValueError(
+            "Held-out review key differs from the completed frozen trial slots"
+        )
+    with (directory / "review.csv").open(encoding="utf-8-sig", newline="") as csvfile:
+        rows = [row["blind_id"] for row in csv.DictReader(csvfile)]
+    needs_review = {
+        blind_id
+        for blind_id, key in assignment.items()
+        if trials[key] == "needs_review"
+    }
+    if len(rows) != len(set(rows)) or set(rows) not in (needs_review, set(assignment)):
+        raise ValueError(
+            "Held-out worksheet omits reviewable drafts or contains invalid IDs"
+        )
+
+
 def blind_export(directory, answered_only=False, split=None):
-    directory.mkdir(parents=True, exist_ok=False)
+    if split == "generation" and not heldout_progress()["complete"]:
+        raise ValueError("The held-out batch requires all 480 frozen trial slots")
+    if directory.exists():
+        raise FileExistsError(f"Preserving existing review directory: {directory}")
+    directory.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=directory.parent) as temporary:
+        staged = Path(temporary) / "review"
+        staged.mkdir()
+        write_blind(staged, answered_only, split)
+        staged.rename(directory.resolve())
+
+
+def write_blind(directory, answered_only, split):
     reference = {r["id"]: r for r in records()}
     with database() as db:
         runs = [
@@ -320,6 +424,12 @@ if __name__ == "__main__":
     p.add_argument("--methods", nargs="+", choices=VARIANTS, default=VARIANTS[:4])
     p.add_argument("--k", type=int, choices=[3, 10], default=3)
     p.add_argument("--blind", type=Path)
+    p.add_argument("--validate-review", type=Path)
+    p.add_argument(
+        "--progress",
+        action="store_true",
+        help="Validate and report all frozen trial slots",
+    )
     p.add_argument(
         "--answered-only",
         action="store_true",
@@ -330,7 +440,15 @@ if __name__ == "__main__":
     )
     p.add_argument("--base", choices=VARIANTS[1:4], default="bm25")
     a = p.parse_args()
-    if a.blind:
+    if a.progress:
+        progress = heldout_progress()
+        save(OUT / "heldout-progress.json", progress)
+        print(json.dumps(progress, indent=2))
+        if not progress["complete"]:
+            raise SystemExit("Held-out study is incomplete")
+    elif a.validate_review:
+        validate_heldout_review(a.validate_review)
+    elif a.blind:
         blind_export(a.blind, a.answered_only, a.split)
     else:
         generate_study(a.split, a.methods, a.k, a.base)

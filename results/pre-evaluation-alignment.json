@@ -1,0 +1,647 @@
+{
+  "catalog_size": 22,
+  "development_questions": 20,
+  "assignments": 38,
+  "counts": {
+    "still_unresolved": 28,
+    "unique_dom": 6,
+    "unique_indexed": 2,
+    "ambiguous_indexed": 1,
+    "ambiguous_fuzzy_review_only": 1
+  },
+  "all_gold_automatically_located": 3,
+  "manually_validated": 0,
+  "semantic_replay": {
+    "located_pending_semantics": 2
+  },
+  "rows": [
+    {
+      "question": "fbb39ef4-7360-48ae-9174-d4ca833f8bb9",
+      "assignment": "fbb39ef4-7360-48ae-9174-d4ca833f8bb9:p0",
+      "issuer": "CTRA",
+      "status": "still_unresolved",
+      "prior_status": "representation_or_extraction_unresolved",
+      "prior_diagnostics": [
+        "table_anchor_only_reconstruction_needs_review",
+        "prose_anchor_only_transcription_or_boundaries_need_review"
+      ],
+      "hits": []
+    },
+    {
+      "question": "fbb39ef4-7360-48ae-9174-d4ca833f8bb9",
+      "assignment": "fbb39ef4-7360-48ae-9174-d4ca833f8bb9:p1",
+      "issuer": "CTRA",
+      "status": "still_unresolved",
+      "prior_status": "representation_or_extraction_unresolved",
+      "prior_diagnostics": [
+        "table_anchor_only_reconstruction_needs_review",
+        "prose_anchor_only_transcription_or_boundaries_need_review"
+      ],
+      "hits": []
+    },
+    {
+      "question": "fbb39ef4-7360-48ae-9174-d4ca833f8bb9",
+      "assignment": "fbb39ef4-7360-48ae-9174-d4ca833f8bb9:p2",
+      "issuer": "CTRA",
+      "status": "unique_dom",
+      "prior_status": "representation_or_extraction_unresolved",
+      "prior_diagnostics": [
+        "literal_raw_html_span_missing_from_index"
+      ],
+      "hits": [
+        {
+          "accession": "0000858470-25-000075",
+          "id": "0000858470-25-000075/123f818194d99291/dom/47341-47609",
+          "tokens": 268,
+          "start": {
+            "xpath": "/html/body/div[837]/span",
+            "slot": "text",
+            "normalized_offset": 0
+          },
+          "end_inclusive": {
+            "xpath": "/html/body/ix:nonnumeric[3]/ix:continuation/div[4]/table/tr[25]/td[19]/span",
+            "slot": "text",
+            "normalized_offset": 0
+          },
+          "structure": {
+            "text_nodes": 267,
+            "structural_blocks": 30,
+            "table_rows": 24,
+            "table_cells": 182,
+            "heading_elements": 0,
+            "inline_xbrl_wrappers": true
+          }
+        }
+      ]
+    },
+    {
+      "question": "2e0fc810-93af-4f76-951e-55119ef4abc2",
+      "assignment": "2e0fc810-93af-4f76-951e-55119ef4abc2:p0",
+      "issuer": "GM",
+      "status": "unique_dom",
+      "prior_status": "representation_or_extraction_unresolved",
+      "prior_diagnostics": [
+        "literal_raw_html_span_missing_from_index"
+      ],
+      "hits": [
+        {
+          "accession": "0001467858-25-000032",
+          "id": "0001467858-25-000032/02e4fe68843b5e08/dom/46871-47597",
+          "tokens": 726,
+          "start": {
+            "xpath": "/html/body/div[1020]/div[4]/span",
+            "slot": "text",
+            "normalized_offset": 0
+          },
+          "end_inclusive": {
+            "xpath": "/html/body/ix:continuation[3]/ix:nonnumeric/div[3]/span[2]",
+            "slot": "text",
+            "normalized_offset": 1357
+          },
+          "structure": {
+            "text_nodes": 18,
+            "structural_blocks": 11,
+            "table_rows": 0,
+            "table_cells": 0,
+            "heading_elements": 0,
+            "inline_xbrl_wrappers": true
+          }
+        }
+      ]
+    },
+    {
+      "question": "2e0fc810-93af-4f76-951e-55119ef4abc2",
+      "assignment": "2e0fc810-93af-4f76-951e-55119ef4abc2:p1",
+      "issuer": "GM",
+      "status": "unique_dom",
+      "prior_status": "representation_or_extraction_unresolved",
+      "prior_diagnostics": [
+        "literal_raw_html_span_missing_from_index"
+      ],
+      "hits": [
+        {
+          "accession": "0001467858-25-000032",
+          "id": "0001467858-25-000032/02e4fe68843b5e08/dom/47606-48407",
+          "tokens": 801,
+          "start": {
+            "xpath": "/html/body/div[1029]/div[4]/span",
+            "slot": "text",
+            "normalized_offset": 0
+          },
+          "end_inclusive": {
+            "xpath": "/html/body/ix:continuation[4]/ix:nonnumeric[2]/div/span[2]/ix:nonnumeric",
+            "slot": "tail",
+            "normalized_offset": 478
+          },
+          "structure": {
+            "text_nodes": 42,
+            "structural_blocks": 10,
+            "table_rows": 0,
+            "table_cells": 0,
+            "heading_elements": 0,
+            "inline_xbrl_wrappers": true
+          }
+        }
+      ]
+    },
+    {
+      "question": "2e0fc810-93af-4f76-951e-55119ef4abc2",
+      "assignment": "2e0fc810-93af-4f76-951e-55119ef4abc2:p2",
+      "issuer": "GM",
+      "status": "unique_dom",
+      "prior_status": "representation_or_extraction_unresolved",
+      "prior_diagnostics": [
+        "literal_raw_html_span_missing_from_index"
+      ],
+      "hits": [
+        {
+          "accession": "0001467858-25-000032",
+          "id": "0001467858-25-000032/02e4fe68843b5e08/dom/49318-50128",
+          "tokens": 810,
+          "start": {
+            "xpath": "/html/body/ix:continuation[6]/ix:continuation/div/span",
+            "slot": "text",
+            "normalized_offset": 0
+          },
+          "end_inclusive": {
+            "xpath": "/html/body/ix:continuation[6]/ix:nonnumeric[4]/div/span[2]",
+            "slot": "text",
+            "normalized_offset": 764
+          },
+          "structure": {
+            "text_nodes": 14,
+            "structural_blocks": 7,
+            "table_rows": 0,
+            "table_cells": 0,
+            "heading_elements": 0,
+            "inline_xbrl_wrappers": true
+          }
+        }
+      ]
+    },
+    {
+      "question": "0c949d32-754f-4b1d-8357-db7e30797efb",
+      "assignment": "0c949d32-754f-4b1d-8357-db7e30797efb:p0",
+      "issuer": "MRK",
+      "status": "still_unresolved",
+      "prior_status": "representation_or_extraction_unresolved",
+      "prior_diagnostics": [
+        "prose_anchor_only_transcription_or_boundaries_need_review"
+      ],
+      "hits": []
+    },
+    {
+      "question": "0c949d32-754f-4b1d-8357-db7e30797efb",
+      "assignment": "0c949d32-754f-4b1d-8357-db7e30797efb:p1",
+      "issuer": "MRK",
+      "status": "still_unresolved",
+      "prior_status": "representation_or_extraction_unresolved",
+      "prior_diagnostics": [
+        "prose_anchor_only_transcription_or_boundaries_need_review"
+      ],
+      "hits": []
+    },
+    {
+      "question": "0c949d32-754f-4b1d-8357-db7e30797efb",
+      "assignment": "0c949d32-754f-4b1d-8357-db7e30797efb:p2",
+      "issuer": "MRK",
+      "status": "still_unresolved",
+      "prior_status": "representation_or_extraction_unresolved",
+      "prior_diagnostics": [
+        "prose_anchor_only_transcription_or_boundaries_need_review"
+      ],
+      "hits": []
+    },
+    {
+      "question": "de6a1d02-15fa-42cb-b381-5de52ccc5827",
+      "assignment": "de6a1d02-15fa-42cb-b381-5de52ccc5827:p0",
+      "issuer": "F",
+      "status": "unique_indexed",
+      "prior_status": "unique_multi_prose",
+      "prior_diagnostics": [],
+      "hits": [
+        {
+          "accession": "0000037996-25-000013",
+          "locations": [
+            "0000037996-25-000013/60d84ef734185a99/p581",
+            "0000037996-25-000013/60d84ef734185a99/p583",
+            "0000037996-25-000013/60d84ef734185a99/p585",
+            "0000037996-25-000013/60d84ef734185a99/p587"
+          ],
+          "method": "multi_prose",
+          "similarity": 1.0
+        }
+      ]
+    },
+    {
+      "question": "4d730210-509a-472d-a108-6916d25a1823",
+      "assignment": "4d730210-509a-472d-a108-6916d25a1823:p0",
+      "issuer": "GM",
+      "status": "still_unresolved",
+      "prior_status": "representation_or_extraction_unresolved",
+      "prior_diagnostics": [
+        "table_anchor_only_reconstruction_needs_review",
+        "prose_anchor_only_transcription_or_boundaries_need_review"
+      ],
+      "hits": []
+    },
+    {
+      "question": "44015ead-c638-4d9d-b3a0-8b925d4fe539",
+      "assignment": "44015ead-c638-4d9d-b3a0-8b925d4fe539:p0",
+      "issuer": "MRNA",
+      "status": "still_unresolved",
+      "prior_status": "representation_or_extraction_unresolved",
+      "prior_diagnostics": [
+        "prose_anchor_only_transcription_or_boundaries_need_review"
+      ],
+      "hits": []
+    },
+    {
+      "question": "3ee9b9f5-cac8-4272-af23-edcb0596a1d2",
+      "assignment": "3ee9b9f5-cac8-4272-af23-edcb0596a1d2:p0",
+      "issuer": "WMB",
+      "status": "still_unresolved",
+      "prior_status": "representation_or_extraction_unresolved",
+      "prior_diagnostics": [
+        "table_anchor_only_reconstruction_needs_review",
+        "prose_anchor_only_transcription_or_boundaries_need_review"
+      ],
+      "hits": []
+    },
+    {
+      "question": "234d1231-2012-4b17-b084-e5597994fe51",
+      "assignment": "234d1231-2012-4b17-b084-e5597994fe51:p0",
+      "issuer": "DVN",
+      "status": "unique_dom",
+      "prior_status": "unique_near_review_only",
+      "prior_diagnostics": [],
+      "hits": [
+        {
+          "accession": "0000950170-25-022844",
+          "id": "0000950170-25-022844/b5d5f0b32cdf11ae/dom/9732-9866",
+          "tokens": 134,
+          "start": {
+            "xpath": "/html/body/p[177]/span",
+            "slot": "text",
+            "normalized_offset": 0
+          },
+          "end_inclusive": {
+            "xpath": "/html/body/p[179]/span",
+            "slot": "text",
+            "normalized_offset": 486
+          },
+          "structure": {
+            "text_nodes": 5,
+            "structural_blocks": 3,
+            "table_rows": 0,
+            "table_cells": 0,
+            "heading_elements": 0,
+            "inline_xbrl_wrappers": false
+          }
+        }
+      ]
+    },
+    {
+      "question": "331ecf54-4d2b-4f65-9a78-f7f19d99df28",
+      "assignment": "331ecf54-4d2b-4f65-9a78-f7f19d99df28:p0",
+      "issuer": "CTRA",
+      "status": "still_unresolved",
+      "prior_status": "representation_or_extraction_unresolved",
+      "prior_diagnostics": [
+        "prose_anchor_only_transcription_or_boundaries_need_review"
+      ],
+      "hits": []
+    },
+    {
+      "question": "331ecf54-4d2b-4f65-9a78-f7f19d99df28",
+      "assignment": "331ecf54-4d2b-4f65-9a78-f7f19d99df28:p1",
+      "issuer": "CTRA",
+      "status": "still_unresolved",
+      "prior_status": "representation_or_extraction_unresolved",
+      "prior_diagnostics": [
+        "table_anchor_only_reconstruction_needs_review",
+        "prose_anchor_only_transcription_or_boundaries_need_review"
+      ],
+      "hits": []
+    },
+    {
+      "question": "2c541547-aa2d-4f81-9198-aceca0808e1b",
+      "assignment": "2c541547-aa2d-4f81-9198-aceca0808e1b:p0",
+      "issuer": "DVN",
+      "status": "still_unresolved",
+      "prior_status": "representation_or_extraction_unresolved",
+      "prior_diagnostics": [
+        "prose_anchor_only_transcription_or_boundaries_need_review"
+      ],
+      "hits": []
+    },
+    {
+      "question": "2c541547-aa2d-4f81-9198-aceca0808e1b",
+      "assignment": "2c541547-aa2d-4f81-9198-aceca0808e1b:p1",
+      "issuer": "DVN",
+      "status": "unique_indexed",
+      "prior_status": "unique_multi_prose",
+      "prior_diagnostics": [],
+      "hits": [
+        {
+          "accession": "0000950170-25-022844",
+          "locations": [
+            "0000950170-25-022844/b5d5f0b32cdf11ae/p569",
+            "0000950170-25-022844/b5d5f0b32cdf11ae/p570"
+          ],
+          "method": "multi_prose",
+          "similarity": 1.0
+        }
+      ]
+    },
+    {
+      "question": "d7c960a1-2894-4d8c-80ce-d27541d625a4",
+      "assignment": "d7c960a1-2894-4d8c-80ce-d27541d625a4:p0",
+      "issuer": "LNG",
+      "status": "still_unresolved",
+      "prior_status": "representation_or_extraction_unresolved",
+      "prior_diagnostics": [
+        "table_anchor_only_reconstruction_needs_review"
+      ],
+      "hits": []
+    },
+    {
+      "question": "d7c960a1-2894-4d8c-80ce-d27541d625a4",
+      "assignment": "d7c960a1-2894-4d8c-80ce-d27541d625a4:p1",
+      "issuer": "LNG",
+      "status": "still_unresolved",
+      "prior_status": "representation_or_extraction_unresolved",
+      "prior_diagnostics": [
+        "table_anchor_only_reconstruction_needs_review"
+      ],
+      "hits": []
+    },
+    {
+      "question": "104d090c-3f57-4531-bff2-0312a20e3b1b",
+      "assignment": "104d090c-3f57-4531-bff2-0312a20e3b1b:p0",
+      "issuer": "DVN",
+      "status": "still_unresolved",
+      "prior_status": "representation_or_extraction_unresolved",
+      "prior_diagnostics": [
+        "table_anchor_only_reconstruction_needs_review",
+        "prose_anchor_only_transcription_or_boundaries_need_review"
+      ],
+      "hits": []
+    },
+    {
+      "question": "104d090c-3f57-4531-bff2-0312a20e3b1b",
+      "assignment": "104d090c-3f57-4531-bff2-0312a20e3b1b:p1",
+      "issuer": "DVN",
+      "status": "ambiguous_indexed",
+      "prior_status": "ambiguous_text_match",
+      "prior_diagnostics": [],
+      "hits": [
+        {
+          "accession": "0000950170-25-022844",
+          "locations": [
+            "0000950170-25-022844/b5d5f0b32cdf11ae/p1169"
+          ],
+          "method": "single_prose",
+          "similarity": 1.0
+        },
+        {
+          "accession": "0000950170-25-022844",
+          "locations": [
+            "0000950170-25-022844/b5d5f0b32cdf11ae/p1170"
+          ],
+          "method": "single_prose",
+          "similarity": 1.0
+        }
+      ]
+    },
+    {
+      "question": "0e0a054d-7a1a-44b4-bee9-802dfe39e98b",
+      "assignment": "0e0a054d-7a1a-44b4-bee9-802dfe39e98b:p0",
+      "issuer": "EOG",
+      "status": "ambiguous_fuzzy_review_only",
+      "prior_status": "ambiguous_text_match",
+      "prior_diagnostics": [],
+      "hits": [
+        {
+          "accession": "0000821189-25-000131",
+          "locations": [
+            "0000821189-25-000131/39ebede07663f554/p245"
+          ],
+          "method": "near_review_only",
+          "similarity": 0.9808
+        },
+        {
+          "accession": "0000821189-25-000022",
+          "locations": [
+            "0000821189-25-000022/91376bc9d758e42d/p215"
+          ],
+          "method": "near_review_only",
+          "similarity": 0.9808
+        },
+        {
+          "accession": "0000821189-25-000070",
+          "locations": [
+            "0000821189-25-000070/d33a32800036f8b6/p243"
+          ],
+          "method": "near_review_only",
+          "similarity": 0.9808
+        }
+      ]
+    },
+    {
+      "question": "0e0a054d-7a1a-44b4-bee9-802dfe39e98b",
+      "assignment": "0e0a054d-7a1a-44b4-bee9-802dfe39e98b:p1",
+      "issuer": "EOG",
+      "status": "unique_dom",
+      "prior_status": "unique_near_review_only",
+      "prior_diagnostics": [],
+      "hits": [
+        {
+          "accession": "0000821189-25-000022",
+          "id": "0000821189-25-000022/91376bc9d758e42d/dom/16109-16275",
+          "tokens": 166,
+          "start": {
+            "xpath": "/html/body/div[439]/span[3]",
+            "slot": "text",
+            "normalized_offset": 0
+          },
+          "end_inclusive": {
+            "xpath": "/html/body/div[443]/span",
+            "slot": "text",
+            "normalized_offset": 951
+          },
+          "structure": {
+            "text_nodes": 3,
+            "structural_blocks": 3,
+            "table_rows": 0,
+            "table_cells": 0,
+            "heading_elements": 0,
+            "inline_xbrl_wrappers": false
+          }
+        }
+      ]
+    },
+    {
+      "question": "2f4522f4-b038-44f2-a4c8-c6d2da8a1469",
+      "assignment": "2f4522f4-b038-44f2-a4c8-c6d2da8a1469:p0",
+      "issuer": "ABBV",
+      "status": "still_unresolved",
+      "prior_status": "representation_or_extraction_unresolved",
+      "prior_diagnostics": [
+        "table_anchor_only_reconstruction_needs_review",
+        "prose_anchor_only_transcription_or_boundaries_need_review"
+      ],
+      "hits": []
+    },
+    {
+      "question": "2f4522f4-b038-44f2-a4c8-c6d2da8a1469",
+      "assignment": "2f4522f4-b038-44f2-a4c8-c6d2da8a1469:p1",
+      "issuer": "ABBV",
+      "status": "still_unresolved",
+      "prior_status": "representation_or_extraction_unresolved",
+      "prior_diagnostics": [
+        "table_anchor_only_reconstruction_needs_review",
+        "prose_anchor_only_transcription_or_boundaries_need_review"
+      ],
+      "hits": []
+    },
+    {
+      "question": "64e47dd8-1fd5-4619-8a25-96df9903d995",
+      "assignment": "64e47dd8-1fd5-4619-8a25-96df9903d995:p0",
+      "issuer": "ABBV",
+      "status": "still_unresolved",
+      "prior_status": "representation_or_extraction_unresolved",
+      "prior_diagnostics": [
+        "table_anchor_only_reconstruction_needs_review",
+        "prose_anchor_only_transcription_or_boundaries_need_review"
+      ],
+      "hits": []
+    },
+    {
+      "question": "64e47dd8-1fd5-4619-8a25-96df9903d995",
+      "assignment": "64e47dd8-1fd5-4619-8a25-96df9903d995:p1",
+      "issuer": "ABBV",
+      "status": "still_unresolved",
+      "prior_status": "representation_or_extraction_unresolved",
+      "prior_diagnostics": [
+        "prose_anchor_only_transcription_or_boundaries_need_review"
+      ],
+      "hits": []
+    },
+    {
+      "question": "64e47dd8-1fd5-4619-8a25-96df9903d995",
+      "assignment": "64e47dd8-1fd5-4619-8a25-96df9903d995:p2",
+      "issuer": "ABBV",
+      "status": "still_unresolved",
+      "prior_status": "representation_or_extraction_unresolved",
+      "prior_diagnostics": [
+        "prose_anchor_only_transcription_or_boundaries_need_review"
+      ],
+      "hits": []
+    },
+    {
+      "question": "6780ff0e-7014-47b3-b1ba-ac24d194daea",
+      "assignment": "6780ff0e-7014-47b3-b1ba-ac24d194daea:p0",
+      "issuer": "JNJ",
+      "status": "still_unresolved",
+      "prior_status": "representation_or_extraction_unresolved",
+      "prior_diagnostics": [
+        "table_anchor_only_reconstruction_needs_review"
+      ],
+      "hits": []
+    },
+    {
+      "question": "6780ff0e-7014-47b3-b1ba-ac24d194daea",
+      "assignment": "6780ff0e-7014-47b3-b1ba-ac24d194daea:p1",
+      "issuer": "JNJ",
+      "status": "still_unresolved",
+      "prior_status": "representation_or_extraction_unresolved",
+      "prior_diagnostics": [
+        "table_anchor_only_reconstruction_needs_review"
+      ],
+      "hits": []
+    },
+    {
+      "question": "6780ff0e-7014-47b3-b1ba-ac24d194daea",
+      "assignment": "6780ff0e-7014-47b3-b1ba-ac24d194daea:p2",
+      "issuer": "JNJ",
+      "status": "still_unresolved",
+      "prior_status": "representation_or_extraction_unresolved",
+      "prior_diagnostics": [
+        "table_anchor_only_reconstruction_needs_review"
+      ],
+      "hits": []
+    },
+    {
+      "question": "8da30463-bbef-4afd-b350-47bf32880d8d",
+      "assignment": "8da30463-bbef-4afd-b350-47bf32880d8d:p0",
+      "issuer": "JNJ",
+      "status": "still_unresolved",
+      "prior_status": "representation_or_extraction_unresolved",
+      "prior_diagnostics": [
+        "table_anchor_only_reconstruction_needs_review"
+      ],
+      "hits": []
+    },
+    {
+      "question": "afc8ba65-7cf6-4d75-b3ca-7ba70ccd50b6",
+      "assignment": "afc8ba65-7cf6-4d75-b3ca-7ba70ccd50b6:p0",
+      "issuer": "MPC",
+      "status": "still_unresolved",
+      "prior_status": "representation_or_extraction_unresolved",
+      "prior_diagnostics": [
+        "table_anchor_only_reconstruction_needs_review",
+        "prose_anchor_only_transcription_or_boundaries_need_review"
+      ],
+      "hits": []
+    },
+    {
+      "question": "0ade9b87-1092-4c88-a040-09253cc72cc8",
+      "assignment": "0ade9b87-1092-4c88-a040-09253cc72cc8:p0",
+      "issuer": "CTRA",
+      "status": "still_unresolved",
+      "prior_status": "representation_or_extraction_unresolved",
+      "prior_diagnostics": [
+        "table_anchor_only_reconstruction_needs_review",
+        "prose_anchor_only_transcription_or_boundaries_need_review"
+      ],
+      "hits": []
+    },
+    {
+      "question": "0ade9b87-1092-4c88-a040-09253cc72cc8",
+      "assignment": "0ade9b87-1092-4c88-a040-09253cc72cc8:p1",
+      "issuer": "CTRA",
+      "status": "still_unresolved",
+      "prior_status": "representation_or_extraction_unresolved",
+      "prior_diagnostics": [
+        "table_anchor_only_reconstruction_needs_review",
+        "prose_anchor_only_transcription_or_boundaries_need_review"
+      ],
+      "hits": []
+    },
+    {
+      "question": "823607e7-ac61-42c2-972e-a023a01dbc2c",
+      "assignment": "823607e7-ac61-42c2-972e-a023a01dbc2c:p0",
+      "issuer": "TSLA",
+      "status": "still_unresolved",
+      "prior_status": "representation_or_extraction_unresolved",
+      "prior_diagnostics": [
+        "table_anchor_only_reconstruction_needs_review",
+        "prose_anchor_only_transcription_or_boundaries_need_review"
+      ],
+      "hits": []
+    },
+    {
+      "question": "823607e7-ac61-42c2-972e-a023a01dbc2c",
+      "assignment": "823607e7-ac61-42c2-972e-a023a01dbc2c:p1",
+      "issuer": "TSLA",
+      "status": "still_unresolved",
+      "prior_status": "representation_or_extraction_unresolved",
+      "prior_diagnostics": [
+        "table_anchor_only_reconstruction_needs_review",
+        "prose_anchor_only_transcription_or_boundaries_need_review"
+      ],
+      "hits": []
+    }
+  ]
+}

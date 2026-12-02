@@ -6,6 +6,7 @@ import argparse
 from pathlib import Path
 from urllib.request import urlopen
 from proofledger.qa import MODEL
+from proofledger.scoring import preflight, review_receipt, score
 from proofledger.study import OUT, save, digest
 
 
@@ -14,10 +15,25 @@ def freeze(catalog):
     if path.exists():
         raise SystemExit("A freeze already exists. Preserve it as a separate study.")
     scored = json.loads((OUT / "scored.json").read_text())
+    receipt = scored.pop("review_receipt", None)
+    if not receipt:
+        raise ValueError(
+            "Score the completed 180-trial development review before freezing"
+        )
+    directory, worksheet = Path(receipt["directory"]), Path(receipt["worksheet"])
+    if (
+        not preflight(directory, worksheet)["ready_to_freeze"]
+        or receipt != review_receipt(directory, worksheet)
+        or scored != score(directory, worksheet, 180, "development")
+    ):
+        raise ValueError("Development scores or review inputs changed")
     from proofledger.generation import database, freeze_inputs
 
     tags = json.load(urlopen("http://127.0.0.1:11434/api/tags", timeout=10))
     model_digest = next(m["digest"] for m in tags["models"] if m["name"] == MODEL)
+    runtime_version = json.load(
+        urlopen("http://127.0.0.1:11434/api/version", timeout=10)
+    )["version"]
     with database() as db:
         configurations = []
         expected = set(
@@ -57,6 +73,7 @@ def freeze(catalog):
             "k": k,
             "latency": latency,
             "model_digest": model_digest,
+            "runtime_version": runtime_version,
             "sample_sha256": digest((OUT / "finrank-sample.json").read_bytes()),
             "scores_sha256": digest((OUT / "scored.json").read_bytes()),
             "inputs": freeze_inputs(catalog),

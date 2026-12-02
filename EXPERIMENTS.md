@@ -42,6 +42,20 @@ In-record ranking uses only a question's curated candidates and a corpus-ID tie 
 
 ## Limitations, discussion and future work
 
+### Pre-evaluation evidence audit
+
+On the same 20 development questions and 38 evidence assignments, the secondary locator searched checksummed filing HTML in document order and recorded endpoint XPaths, text slots, normalized offsets and token ranges. It recovered all four excerpts previously seen in flattened HTML. The Coterra excerpt crosses 24 table rows and 182 cells, including header text that the financial row index stores as metadata or omits. The three GM excerpts span 7–11 structural prose blocks. All four contain Inline XBRL wrappers. The earlier matcher only joined up to four blocks within one structural stream. The secondary locator preserved the original DOM order and existing retrieval IDs. It applied exact normalized token matching and kept signs, decimal magnitudes and currency symbols.
+
+| Development outcome | Previous structured audit | With DOM locator |
+|---|---:|---:|
+| Unique exact locations | 2/38 | 8/38 |
+| Questions with unique locations for every gold passage | 1/20 | 3/20 |
+| Independently validated gold locations | 0/38 | 0/38 |
+
+The six new locations include the four known failures and two previous fuzzy candidates. The final breakdown is eight unique exact proposals, one ambiguous exact result, one assignment with three fuzzy-only candidates and 28 unresolved assignments. Candidate filing coverage remains 38/38. For the unresolved assignments, the prior audit's table and prose anchors provide leads on representation and extraction, without establishing genuine absence or semantic equivalence. The six DOM locations sit outside the retrieval index and require a separate coverage rule before they can serve as retrieval labels.
+
+Both previously located drafts still resolve in their pinned filing snapshots after the verifier checks for uniquely scoped structured spans. One comes from a Moderna annual filing and one from a Marathon Petroleum quarterly filing. The separate local packet includes candidate claims, source periods, accession numbers, excerpts and blank semantic labels. Location and source integrity are checked locally. Metric identity, units, number interpretation and claim entailment still require review. These two drafts contain no calculator output. Unavailable sources have their own outcome, separate from absent or ambiguous spans. No new model answers were generated. [Versioned audit](results/pre-evaluation-alignment.json)
+
 ### Span selection follow-up
 
 #### Matched source-coverage replay

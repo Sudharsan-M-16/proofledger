@@ -14,6 +14,12 @@
 
 ## Resume
 
+December 3 pre-evaluation checkpoint. The catalog is still 22 filings, and the development audit now records 8/38 unique exact proposals, including 6 stable DOM spans, and 3/20 questions with every passage located. Mapping precision and full-filing Recall@10 await validated human annotations. The two cached drafts are packaged for separate source-semantic review. The original 79-draft worksheet and 180-trial roster were verified against saved records. The 60 held-out IDs are unchanged and the actual database has zero held-out trials.
+
+All 38 tests passed with Ruff clean. The offline Apple example returned 12.87%. A synthetic 479-slot study was blocked from review export and scoring, and a 480-slot study passed the completion checks. The PowerShell workflow also passed an interruption and resume simulation. The live workflow is waiting for completed human labels.
+
+The highest-value next action is human review in `data/work/review-answers-only/review.html`. Export labels to `review.completed.csv`, check `./scripts/run_after_review.ps1 -Preflight` and run the same script without the preflight switch to score, freeze and start the held-out workflow. Its export and aggregation require all 480 frozen slots.
+
 December 2 research-readiness checkpoint. All 17 accession-specific additions are cached with SHA-256 receipts. The active development audit compares the 22-filing catalog against the historical five-filing catalog. Cached proposals were replayed on the same 20 development questions. Two selected drafts were located in original filing snapshots and still require semantic scoring. Two of 38 gold assignments have unique exact multi-block proposals and two have unique fuzzy proposals awaiting review. Full-filing Recall@10 and held-out grounded accuracy are still pending.
 
 Verification at this checkpoint passed all 32 tests, including a simulated frozen run where an identical calculator proposal fed both verifiers and resumed without repeating inference. The offline Apple calculation returned 12.87%. The held-out manifest still contains the same 60 distinct IDs and the actual trial database contains only the 180 original development trials.

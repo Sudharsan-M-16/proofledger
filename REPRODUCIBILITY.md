@@ -65,7 +65,13 @@ Read results/generation-freeze.json, then substitute the selected retriever and 
 
 ### Current review and held-out sequence
 
-The prepared browser page is `data/work/review-answers-only/review.html`. Rebuild it with `uv run python -m proofledger.review_workbench data/work/review-answers-only`. Open it locally, review the 79 drafts, and export `review.completed.csv` into the same directory. Keep the private key outside the review view. If you review using the original CSV instead, save the completed copy under the same new name. Resolve blank binary labels after adjudication. Notes survive export.
+The prepared browser page is `data/work/review-answers-only/review.html`. Rebuild it with `uv run python -m proofledger.review_workbench data/work/review-answers-only`. Open it locally, review the 79 drafts, and export `review.completed.csv` into the same directory. Keep the private key outside the review view. If you review using the original CSV instead, save the completed copy under the same new name. Resolve blank binary labels after adjudication. Notes survive export. The [scoring practice cases](learning/exercises/README.md) use independent examples.
+
+To check the worksheet, recall the number of outstanding labels, and validate the 180-trial assignment without starting Ollama or freezing anything, run:
+
+~~~powershell
+./scripts/run_after_review.ps1 -Preflight
+~~~
 
 With Ollama running and the expanded catalog built, execute the following from the repository root after review:
 
@@ -73,10 +79,12 @@ With Ollama running and the expanded catalog built, execute the following from t
 ./scripts/run_after_review.ps1
 ~~~
 
-The script scores the complete 180-trial assignment, freezes the selected development configuration, resumes the 60 held-out questions and exports a new blinded batch under `data/work/review-heldout`. For a completed development CSV saved elsewhere use `-Worksheet PATH`. The verifier conditions replay each saved calculator proposal. After reviewing the separate held-out batch, aggregate those outcomes with:
+Prerequisites are the expanded filing catalog, original development trial database, FinRank release, pinned retrieval results, completed review and the matching local Ollama model. The script scores development, freezes the selected configuration, and resumes the 60 held-out questions. For a completed development CSV saved elsewhere use `-Worksheet PATH`. The verifier conditions replay each saved calculator proposal. Failures and abstentions occupy trial slots. Rerun the same command after interruption to reuse finished slots. Inspect the validated count at any time with `uv run python -m proofledger.generation --progress`. The 480-slot completion gate writes `results/heldout-progress.json` and enables export under `data/work/review-heldout`. Existing review files are preserved. After reviewing the separate held-out batch, aggregate those outcomes with:
 
 ~~~powershell
-uv run python -m proofledger.scoring data/work/review-heldout --worksheet data/work/review-heldout/review.completed.csv --expected-trials 480 --output results/heldout-scored.json
+uv run python -m proofledger.scoring data/work/review-heldout --worksheet data/work/review-heldout/review.completed.csv --split generation --expected-trials 480 --output results/heldout-scored.json
 ~~~
 
 The additional source manifest has a per-file receipt and expected SHA-256. `uv run python -m proofledger.corpus --offline` checks and indexes previously downloaded files without contacting the network. The development audit uses cached model proposals and writes the separate alignment review packet to `data/work/development-alignment-review.json`. Each entry contains candidate source locations and text, with a blank human decision. This packet is distinct from answer review.
+
+Run `uv run python scripts/pre_evaluation_alignment.py` to reproduce the DOM audit and build the local `dom-alignment-review.json` and `source-semantic-review.json` packets. Existing review packets are kept as the durable labels. These exploratory cases are separate from the 79-draft development freeze.

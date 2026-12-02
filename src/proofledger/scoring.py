@@ -8,11 +8,85 @@ from itertools import combinations
 import numpy as np
 from pathlib import Path
 
-from .generation import database
-from .study import OUT, save
+from .generation import database, validate_heldout_review
+from .study import OUT, digest, records, save
 
 
-def score(review_dir, worksheet=None, expected_trials=None):
+def read_review(path):
+    with path.open(encoding="utf-8-sig", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def preflight(review_dir, worksheet):
+    mapping = json.loads((review_dir / "private-key.json").read_text())
+    original = read_review(review_dir / "review.csv")
+    labeled = read_review(worksheet) if worksheet.exists() else original
+    assessed = {row["blind_id"]: row for row in labeled}
+    with database() as db:
+        trials = {
+            key: (qid, json.loads(payload))
+            for key, qid, payload in db.execute(
+                "SELECT key,qid,payload FROM trials WHERE split='development'"
+            )
+        }
+    if (
+        len(mapping) != 180
+        or len(set(mapping.values())) != 180
+        or set(mapping.values()) != set(trials)
+    ):
+        raise ValueError(
+            "Review key must cover exactly the 180 saved development trials"
+        )
+    reference = {row["id"]: row for row in records()}
+    answers = {
+        blind_id
+        for blind_id, key in mapping.items()
+        if trials[key][1]["status"] == "needs_review"
+    }
+    if (
+        len(original) != len(answers)
+        or {row["blind_id"] for row in original} != answers
+    ):
+        raise ValueError(
+            "Original worksheet must cover all reviewable development drafts"
+        )
+    if len(labeled) != len(assessed) or assessed.keys() != answers:
+        raise ValueError("Completed review must preserve all blinded row IDs")
+    pending = set()
+    for row in original:
+        blind_id = row["blind_id"]
+        qid, trial = trials[mapping[blind_id]]
+        item = reference[qid]
+        if (
+            row["question"] != item["question"]
+            or row["reference"] != item["answer"]
+            or json.loads(row["candidate"]) != trial["output"]
+            or json.loads(row["excerpts"]) != trial["shown"]
+        ):
+            raise ValueError("Original blinded row differs from its saved trial")
+        submitted = assessed[blind_id]
+        if any(
+            row[field] != submitted[field]
+            for field in ("question", "reference", "candidate", "excerpts")
+        ):
+            raise ValueError(
+                "Submitted answers or evidence differ from the original review"
+            )
+        if any(
+            submitted.get(field) not in {"0", "1"}
+            for field in ("correct", "fully_supported")
+        ):
+            pending.add(blind_id)
+    return {
+        "trials": len(mapping),
+        "reviewable": len(answers),
+        "pending": len(pending),
+        "worksheet_exists": worksheet.exists(),
+        "ready_to_freeze": worksheet.exists() and not pending,
+    }
+
+
+def score(review_dir, worksheet=None, expected_trials=None, expected_split=None):
     mapping = json.loads((review_dir / "private-key.json").read_text())
     if expected_trials is not None and (
         len(mapping) != expected_trials or len(set(mapping.values())) != expected_trials
@@ -20,13 +94,22 @@ def score(review_dir, worksheet=None, expected_trials=None):
         raise ValueError(
             f"Expected {expected_trials} distinct trials in the private assignment"
         )
-    with (worksheet or review_dir / "review.csv").open(
-        encoding="utf-8-sig", newline=""
-    ) as f:
-        reviews = list(csv.DictReader(f))
+    original = review_dir / "review.csv"
+    reviews = read_review(worksheet or original)
     review_by_id = {r["blind_id"]: r for r in reviews}
     if len(reviews) != len(review_by_id) or not review_by_id.keys() <= mapping.keys():
         raise ValueError("Review IDs differ from exported assignment")
+    if worksheet is not None and worksheet.resolve() != original.resolve():
+        fields = ("question", "reference", "candidate", "excerpts")
+        originals = {r["blind_id"]: r for r in read_review(original)}
+        if review_by_id.keys() != originals.keys() or any(
+            row.get(field) != originals[blind_id].get(field)
+            for blind_id, row in review_by_id.items()
+            for field in fields
+        ):
+            raise ValueError(
+                "Completed labels must preserve the original blinded rows and evidence"
+            )
     with database() as db:
         runs = {
             key: (split, qid, method, k, json.loads(payload))
@@ -35,6 +118,13 @@ def score(review_dir, worksheet=None, expected_trials=None):
             )
         }
     groups = {}
+    assessed_splits = {runs[key][0] for key in mapping.values()}
+    if expected_split and assessed_splits != {expected_split}:
+        raise ValueError("Review assignment has the wrong split")
+    if "generation" in assessed_splits:
+        if assessed_splits != {"generation"}:
+            raise ValueError("Score only a complete isolated held-out batch")
+        validate_heldout_review(review_dir)
     for blind_id, key in mapping.items():
         row = review_by_id.get(blind_id, {})
         split, qid, method, k, run = runs[key]
@@ -131,11 +221,45 @@ def paired_grounded(groups):
     return results
 
 
+def review_receipt(directory, worksheet):
+    paths = [directory / "review.csv", directory / "private-key.json", worksheet]
+    return {
+        "directory": directory.resolve().as_posix(),
+        "worksheet": worksheet.resolve().as_posix(),
+        "sha256": {
+            path.resolve().as_posix(): digest(path.read_bytes()) for path in paths
+        },
+    }
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("review", type=Path)
     p.add_argument("--worksheet", type=Path)
     p.add_argument("--expected-trials", type=int)
+    p.add_argument("--split", choices=["development", "generation"])
+    p.add_argument("--preflight", action="store_true")
     p.add_argument("--output", type=Path, default=OUT / "scored.json")
     args = p.parse_args()
-    save(args.output, score(args.review, args.worksheet, args.expected_trials))
+    if args.preflight:
+        print(
+            json.dumps(
+                preflight(
+                    args.review, args.worksheet or args.review / "review.completed.csv"
+                ),
+                indent=2,
+            )
+        )
+        raise SystemExit(0)
+    if args.split == "development":
+        readiness = preflight(args.review, args.worksheet or args.review / "review.csv")
+        if not readiness["ready_to_freeze"]:
+            raise ValueError(
+                "Export the completed worksheet after resolving all required labels"
+            )
+    result = score(args.review, args.worksheet, args.expected_trials, args.split)
+    if args.split == "development":
+        result["review_receipt"] = review_receipt(
+            args.review, args.worksheet or args.review / "review.csv"
+        )
+    save(args.output, result)

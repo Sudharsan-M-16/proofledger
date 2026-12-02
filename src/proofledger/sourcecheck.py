@@ -4,12 +4,19 @@ import json
 import re
 from datetime import datetime
 from pathlib import Path
+from .alignment import FilingText
 from .benchcalc import claim_support
 from .evidence import Source, parse
 
 
 def normalize(text):
     return " ".join(text.replace("−", "-").split()).casefold()
+
+
+class SourceCheckFailure(ValueError):
+    def __init__(self, code, message):
+        super().__init__(message)
+        self.code = code
 
 
 ALIASES = {
@@ -78,9 +85,11 @@ def inventory(path):
             raise ValueError("Conflicting source accession")
         if entry.get("sha256", source.sha256) != source.sha256:
             raise ValueError("Conflicting source checksum")
-        available.append(
-            (entry["ticker"], source, {d.id: normalize(d.text) for d in parse(source)})
-        )
+        try:
+            index = FilingText(parse(source))
+        except FileNotFoundError:
+            index = None
+        available.append((entry["ticker"], source, index))
     return available
 
 
@@ -94,7 +103,10 @@ def check_claims(question, answer, available):
         detail = (
             "issuer ambiguous" if names else "no catalog issuer identified in question"
         )
-        raise ValueError(f"Independent source missing or ambiguous: {detail}")
+        raise SourceCheckFailure(
+            "ambiguous_issuer" if names else "source_unavailable",
+            f"Independent source missing or ambiguous: {detail}",
+        )
     form, end = question_scope(question)
     eligible = [
         docs
@@ -104,8 +116,14 @@ def check_claims(question, answer, available):
         and (end is None or source.end == end)
     ]
     if not eligible:
-        raise ValueError(
-            "Independent source missing or ambiguous: requested filing form or period unavailable"
+        raise SourceCheckFailure(
+            "source_unavailable",
+            "Independent source missing or ambiguous: requested filing form or period unavailable",
+        )
+    readable = [docs for docs in eligible if docs is not None]
+    if len(readable) != len(eligible):
+        raise SourceCheckFailure(
+            "source_unavailable", "Requested filing snapshots are unavailable"
         )
     quotes = [
         quote for claim in answer.get("claims", []) for _, quote in claim_support(claim)
@@ -119,13 +137,19 @@ def check_claims(question, answer, available):
             raise ValueError(
                 "Independent source check needs a substantial verbatim span"
             )
-        matches = {
-            key for docs in eligible for key, text in docs.items() if quote in text
-        }
+        matches = set()
+        for docs in readable:
+            if isinstance(docs, FilingText):
+                matches.update(tuple(hit["locations"]) for hit in docs.locate(original))
+            else:
+                matches.update((key,) for key, text in docs.items() if quote in text)
         if len(matches) != 1:
             detail = "quote absent" if not matches else "quote repeats across locations"
-            raise ValueError(f"Independent source missing or ambiguous: {detail}")
-        hits.append(matches.pop())
+            code = "ambiguous_location" if matches else "span_unlocated"
+            raise SourceCheckFailure(
+                code, f"Independent source missing or ambiguous: {detail}"
+            )
+        hits.extend(matches.pop())
     if not hits:
         raise ValueError("No independently located material claims")
-    return hits
+    return list(dict.fromkeys(hits))
