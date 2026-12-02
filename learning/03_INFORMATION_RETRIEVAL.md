@@ -1,5 +1,7 @@
 # Work a ranking by hand
 
+On the 119 FinRank retrieval-test questions, BM25 scored Recall@10 of 32.42% and the tested MiniLM pipeline scored 26.89%. Exact company abbreviations and accounting phrases are plausible reasons that term matching helped. The experiment did not isolate those effects. Compare a paired question where BM25 retrieved an exact ticker or metric and MiniLM missed it, then inspect the 256-token dense truncation. The paired 95% interval for MiniLM minus BM25 includes zero, and the test used one encoder and one curated pool.
+
 A token is a normalized unit used for matching. The sparse baseline lowercases text and extracts word tokens. BM25 weights scarce terms using inverse document frequency, saturates repeated occurrences, and adjusts for document length. A typical term contribution is IDF × tf × (k1 + 1) / (tf + k1 × (1 − b + b × length / average_length)). With tf=2, k1=1.5, b=.75 and average-length text, the multiplier is 5/3.5. Check rank_bm25 for its specific IDF floor.
 
 In retrieval.Encoder, MiniLM converts tokens to vectors. The mask excludes padding from the mean. Dividing a vector by its Euclidean length makes its dot product with another normalized vector equal cosine similarity. For (3,4) and (0,1), cosine is .8. Every corpus vector is searched exactly. Token truncation at 256 can remove a relevant sentence at the end of a long passage.

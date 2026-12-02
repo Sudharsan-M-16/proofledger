@@ -44,6 +44,22 @@ In-record ranking uses only a question's curated candidates and a corpus-ID tie 
 
 ### Span selection follow-up
 
+#### Matched source-coverage replay
+
+The same 20 development questions contained 38 gold-passage assignments. None supplied passage-level accession metadata. All 17 planned additions were downloaded, checked and indexed. This expanded the catalog from 5 to 22 filings and gave all 38 assignments at least one candidate filing by issuer, form and filing year, up from 16 of 38 (42.1%). Those metadata checks establish candidate availability. The filing can still be the wrong one for an individual passage.
+
+| Development comparison | Assignments with candidate filing | Unique exact proposals | Unique fuzzy proposals | Ambiguous proposals | All gold uniquely mapped |
+|---|---:|---:|---:|---:|---:|
+| Five filings, legacy alignment | 16/38 | 0/38 | 0/38 | 1/38 | 0/20 |
+| 22 filings, legacy alignment | 38/38 | 0/38 | 0/38 | 1/38 | 0/20 |
+| 22 filings, normalized multi-block alignment | 38/38 | 2/38 | 2/38 | 2/38 | 1/20 |
+
+Of 32 unresolved assignments in the last condition, four appeared in flattened HTML but failed indexed alignment. The four were long excerpts spanning tables or several paragraphs. Twenty unresolved assignments had table anchor signals, and 22 had prose anchor signals. These signals can overlap and indicate where to inspect extraction, transcription and layout. The audit has no confirmed genuine evidence-absence cases. Candidate precision awaits independent review.
+
+In the original generation, 11 of 20 drafts were reviewable before excerpt verification and zero passed that verification. In the span run, 12 of 20 passed excerpt verification. On the identical 12 span drafts, the old catalog located zero, the expanded catalog with legacy matching located two, and the expanded catalog with the new matcher located two. The last condition left eight selected spans unlocated and two questions without an identifiable issuer. Nine of the 12 drafts had no labeled gold excerpt ID in the prompt. The other three cited all their presented gold IDs. This is a retrieval and selection diagnostic, and it says nothing about whether a cited span entails a claim. The span run did not invoke the calculator. Its cached median generation time remained 9.05 seconds. No grounded-answer accuracy estimate was produced.
+
+The single completely mapped development question is a diagnostic case. It cannot support a general full-filing Recall@10 estimate. The 60 held-out generation questions remain sealed. The protocol describes a prospective complete-filing evaluation with human-validated accession and passage annotations. [Matched audit and individual outcomes](results/development-source-audit.json) · [Evaluation protocol](RESEARCH_PROTOCOL.md)
+
 We reran the same 20 development questions with the same model digest and retrieved text. This exploratory run changed how the model saw evidence and required it to select span IDs through a JSON schema. Python resolved those IDs to source text and preserved the signs of printed numbers. Twelve drafts passed the excerpt check and remained eligible for human review. Five abstained and three produced invalid output. None of the twelve passed the independent source-span check. Ten questions had no identifiable issuer in the local catalog. The selected quotes for the other two were absent from the corresponding snapshots. Median generation time was 9.05 seconds per question, including retries, and the largest prompt used 3,445 tokens. No model output invoked the calculator in this run. [Development trial outcomes](results/span-verification-pilot.json)
 
 The five-filing mapping audit found 18 unique and eight ambiguous automatic alignments among 2,322 assignments. No sampled development or retrieval-test question had every gold passage uniquely mapped, so the full-filing audit has no Recall@10 estimate. The stricter audit applies issuer, form and filing-year restrictions and checks exact accession where supplied. A separate numeric cross-check matched Devon's rendered 2024 net earnings of 2,891 million USD to the Inline XBRL fact for the same annual reporting period. Both representations come from the same pinned filing snapshot. [Filing mapping audit](results/filing-mapping-v2.json) · [Devon XBRL cross-check](results/xbrl-devon-pilot.json)

@@ -14,6 +14,12 @@
 
 ## Resume
 
+December 2 research-readiness checkpoint. All 17 accession-specific additions are cached with SHA-256 receipts. The active development audit compares the 22-filing catalog against the historical five-filing catalog. Cached proposals were replayed on the same 20 development questions. Two selected drafts were located in original filing snapshots and still require semantic scoring. Two of 38 gold assignments have unique exact multi-block proposals and two have unique fuzzy proposals awaiting review. Full-filing Recall@10 and held-out grounded accuracy are still pending.
+
+Verification at this checkpoint passed all 32 tests, including a simulated frozen run where an identical calculator proposal fed both verifiers and resumed without repeating inference. The offline Apple calculation returned 12.87%. The held-out manifest still contains the same 60 distinct IDs and the actual trial database contains only the 180 original development trials.
+
+Open `data/work/review-answers-only/review.html` to score the 79 drafts with system labels hidden. Save its export as `data/work/review-answers-only/review.completed.csv`. Then run `./scripts/run_after_review.ps1` to score the 180-trial assignment, freeze the configuration and resume the held-out study. The local `data/work/development-alignment-review.json` contains the separate mapping review packet. Raw filings and review data remain local.
+
 December 2 follow-up completed 20 development-only span-selection trials and replayed their source checks against five checksummed filings. Twelve proposals passed the excerpt check, while zero passed the independent source-span check. The mapping audit and Devon Inline XBRL cross-check are reproducible using REPRODUCIBILITY.md. The current regression suite has 25 tests. The compact review is at data/work/review-answers-only/review.csv and requires 79 answer reviews while retaining the original denominator of 180 trials. No reviewer labels were entered by Codex.
 
 Release verification on December 1, 2026: 20 offline tests passed with Ruff clean. All 180 development generation trials finished (140 baseline, 20 provisional calculator and 20 gold-evidence trials). The blinded local worksheet has 180 entries and zero human labels. The matched verifier replay retained all 20 initial outcomes, rejecting 11 drafts for insufficient quotation. No final held-out generation score exists.

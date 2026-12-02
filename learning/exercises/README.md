@@ -11,5 +11,7 @@
 9. Explain a fresh trace from the CLI without looking at source code, then verify your interpretation.
 10. Use results/paired-recall.json to write a one-sentence finding and a limitation.
 11. Add an independent test for year-to-date versus quarterly duration. Make one small parser change and explain which existing behavior must stay stable.
+12. In `results/development-source-audit.json`, find a question with a unique multi-block proposal. Locate both blocks in the pinned filing and decide whether the issuer, year, passage and table scope agree. Record your decision in the local alignment packet and explain how an exact text match can still miss the intended fiscal scope.
+13. Practice blind scoring with a synthetic revenue question asking for FY2024. The FY2024 fact is 120 million USD and the FY2023 fact is also 120 million USD. An answer of 120 citing 2023 is correct and unsupported. An answer of 210 citing 2024 is incorrect and unsupported. An answer of 120 citing 2024 is correct and supported. If the excerpt lacks a heading showing the year, leave support blank and record the missing context for adjudication.
 
 Use starter.py as scratch space. Pair factual answers with locators. Label work completed with help separately from independent work.

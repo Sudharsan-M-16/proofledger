@@ -6,6 +6,7 @@ import hashlib
 import json
 import random
 import sqlite3
+import time
 from pathlib import Path
 from urllib.request import urlopen
 
@@ -60,19 +61,20 @@ def database():
     return db
 
 
-def freeze_inputs():
+def freeze_inputs(catalog_file=None):
     """Identify the data, inference, scoring and source inventory used by a freeze."""
+    catalog_file = catalog_file or WORK / "catalog.json"
     paths = [
         OUT / "finrank-sample.json",
         OUT / "scored.json",
         OUT / "retrieval-rows.json",
-        WORK / "catalog.json",
+        catalog_file,
         Path("uv.lock"),
         Path("RESEARCH_PROTOCOL.md"),
         VENDOR / "FinRank.jsonl",
         VENDOR / "baselines/splits.json",
     ]
-    catalog = json.loads((WORK / "catalog.json").read_text())
+    catalog = json.loads(catalog_file.read_text())
     paths.extend(sorted({Path(entry["index"]) for entry in catalog}))
     paths.extend(sorted(Path(__file__).parent.glob("*.py")))
     return {
@@ -81,13 +83,37 @@ def freeze_inputs():
     }
 
 
+def replay_verifier(question, original, available=None):
+    """Apply a verifier to the saved calculator proposal with no new generation."""
+    start = time.perf_counter()
+    result = {**original, "attempts": original["attempts"].copy()}
+    if original["status"] == "needs_review":
+        result["initial_answer"] = original["output"]
+        try:
+            proposal = json.loads(original["attempts"][-1]["raw"])
+            answer = apply_tools(proposal, original["shown"], True)
+            if available is not None:
+                answer["source_locations"] = check_claims(question, answer, available)
+            result["output"] = answer
+        except (ValueError, KeyError, TypeError, ArithmeticError) as exc:
+            result.pop("output", None)
+            result.update(status="abstained", error=str(exc))
+    result["verification_seconds"] = time.perf_counter() - start
+    return result
+
+
 def generate_study(split, methods, k, base="bm25"):
     sample = json.loads((OUT / "finrank-sample.json").read_text())
+    freeze_key = None
+    catalog_file = WORK / "catalog.json"
     if split == "generation":
-        freeze = json.loads((OUT / "generation-freeze.json").read_text())
+        raw_freeze = (OUT / "generation-freeze.json").read_bytes()
+        freeze = json.loads(raw_freeze)
+        freeze_key = digest(raw_freeze)
+        catalog_file = Path(freeze.get("catalog", catalog_file))
         if base != freeze["retriever"] or k != freeze["k"]:
             raise ValueError("Use the frozen development-selected configuration")
-        if freeze_inputs() != freeze["inputs"]:
+        if freeze_inputs(catalog_file) != freeze["inputs"]:
             raise ValueError(
                 "Frozen code, scoring or data changed; preserve this study and investigate"
             )
@@ -111,9 +137,11 @@ def generate_study(split, methods, k, base="bm25"):
     ranked = {(r["id"], r["method"]): r["top10"] for r in retrieval}
     tags = json.load(urlopen("http://127.0.0.1:11434/api/tags", timeout=10))
     model_digest = next(m["digest"] for m in tags["models"] if m["name"] == MODEL)
+    if freeze_key and model_digest != freeze["model_digest"]:
+        raise ValueError("Model digest differs from frozen revision")
     with database() as db:
         independent_sources = (
-            inventory(WORK / "catalog.json") if "independent" in methods else []
+            inventory(catalog_file) if "independent" in methods else []
         )
         for qid in sample[split]:
             q = by_id[qid]["question"]
@@ -131,26 +159,47 @@ def generate_study(split, methods, k, base="bm25"):
                 prompt, shown = prompt_for(q, [(str(i), pool[i]) for i in top])
                 tools_enabled = method in VARIANTS[4:]
                 instruction = SYSTEM + (INSTRUCTION if tools_enabled else "")
-                if split == "generation" and model_digest != freeze["model_digest"]:
-                    raise ValueError("Model digest differs from frozen revision")
-                key = hashlib.sha256(
-                    json.dumps(
-                        [
-                            split,
-                            qid,
-                            method,
-                            0 if method == "memory" else k,
-                            instruction,
-                            prompt,
-                            model_digest,
-                            4096,
-                            384,
-                            42,
-                            0,
-                        ]
-                    ).encode()
-                ).hexdigest()
+
+                def trial_key(variant):
+                    values = [
+                        split,
+                        qid,
+                        variant,
+                        0 if variant == "memory" else k,
+                        instruction,
+                        prompt,
+                        model_digest,
+                        4096,
+                        384,
+                        42,
+                        0,
+                    ]
+                    if freeze_key:
+                        values.append(freeze_key)
+                    return hashlib.sha256(json.dumps(values).encode()).hexdigest()
+
+                key = trial_key(method)
                 if db.execute("SELECT 1 FROM trials WHERE key=?", (key,)).fetchone():
+                    continue
+                if freeze_key and method in {"excerpt", "independent"}:
+                    saved = db.execute(
+                        "SELECT payload FROM trials WHERE key=?",
+                        (trial_key("calculator"),),
+                    ).fetchone()
+                    if not saved:
+                        raise ValueError(
+                            "Run the frozen calculator condition before verifier ablations"
+                        )
+                    record = replay_verifier(
+                        q,
+                        json.loads(saved[0]),
+                        independent_sources if method == "independent" else None,
+                    )
+                    db.execute(
+                        "INSERT INTO trials VALUES(?,?,?,?,?,?)",
+                        (key, split, qid, method, k, json.dumps(record)),
+                    )
+                    db.commit()
                     continue
                 record = {
                     "ranked": top,

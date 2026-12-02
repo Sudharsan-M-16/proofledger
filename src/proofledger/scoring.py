@@ -12,9 +12,17 @@ from .generation import database
 from .study import OUT, save
 
 
-def score(review_dir):
+def score(review_dir, worksheet=None, expected_trials=None):
     mapping = json.loads((review_dir / "private-key.json").read_text())
-    with (review_dir / "review.csv").open(encoding="utf-8-sig", newline="") as f:
+    if expected_trials is not None and (
+        len(mapping) != expected_trials or len(set(mapping.values())) != expected_trials
+    ):
+        raise ValueError(
+            f"Expected {expected_trials} distinct trials in the private assignment"
+        )
+    with (worksheet or review_dir / "review.csv").open(
+        encoding="utf-8-sig", newline=""
+    ) as f:
         reviews = list(csv.DictReader(f))
     review_by_id = {r["blind_id"]: r for r in reviews}
     if len(reviews) != len(review_by_id) or not review_by_id.keys() <= mapping.keys():
@@ -126,6 +134,8 @@ def paired_grounded(groups):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("review", type=Path)
+    p.add_argument("--worksheet", type=Path)
+    p.add_argument("--expected-trials", type=int)
     p.add_argument("--output", type=Path, default=OUT / "scored.json")
     args = p.parse_args()
-    save(args.output, score(args.review))
+    save(args.output, score(args.review, args.worksheet, args.expected_trials))

@@ -1,0 +1,1824 @@
+{
+  "development_questions": 20,
+  "assigned_passages": 38,
+  "catalogs": {
+    "old_catalog_legacy": 5,
+    "expanded_catalog_legacy": 22,
+    "expanded_catalog_alignment": 22
+  },
+  "mapping": {
+    "old_catalog_legacy": {
+      "representation_or_extraction_unresolved": 15,
+      "missing_issuer": 22,
+      "ambiguous_text_match": 1
+    },
+    "expanded_catalog_legacy": {
+      "representation_or_extraction_unresolved": 37,
+      "ambiguous_text_match": 1
+    },
+    "expanded_catalog_alignment": {
+      "representation_or_extraction_unresolved": 32,
+      "unique_multi_prose": 2,
+      "unique_near_review_only": 2,
+      "ambiguous_text_match": 2
+    }
+  },
+  "verification": {
+    "old_catalog_legacy": {
+      "abstained": 5,
+      "invalid_output": 3,
+      "unresolved_question_issuer": 10,
+      "selected_span_unlocated": 2
+    },
+    "expanded_catalog_legacy": {
+      "abstained": 5,
+      "invalid_output": 3,
+      "selected_span_unlocated": 8,
+      "located_needs_semantic_review": 2,
+      "unresolved_question_issuer": 2
+    },
+    "expanded_catalog_alignment": {
+      "abstained": 5,
+      "invalid_output": 3,
+      "selected_span_unlocated": 8,
+      "located_needs_semantic_review": 2,
+      "unresolved_question_issuer": 2
+    }
+  },
+  "unresolved_alignment_signals": {
+    "table_anchor_only_reconstruction_needs_review": 20,
+    "prose_anchor_only_transcription_or_boundaries_need_review": 22,
+    "literal_raw_html_span_missing_from_index": 4
+  },
+  "complete_exact_questions": {
+    "old_catalog_legacy": 0,
+    "expanded_catalog_legacy": 0,
+    "expanded_catalog_alignment": 1
+  },
+  "assignments": [
+    {
+      "question": "fbb39ef4-7360-48ae-9174-d4ca833f8bb9",
+      "passage": "fbb39ef4-7360-48ae-9174-d4ca833f8bb9:p0",
+      "issuer": "CTRA",
+      "has_accession_metadata": false,
+      "cases": {
+        "old_catalog_legacy": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0000858470-25-000075"
+          ],
+          "hits": []
+        },
+        "expanded_catalog_legacy": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0000858470-25-000075"
+          ],
+          "hits": []
+        },
+        "expanded_catalog_alignment": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0000858470-25-000075"
+          ],
+          "hits": [],
+          "diagnostic_signals": [
+            "table_anchor_only_reconstruction_needs_review",
+            "prose_anchor_only_transcription_or_boundaries_need_review"
+          ]
+        }
+      }
+    },
+    {
+      "question": "fbb39ef4-7360-48ae-9174-d4ca833f8bb9",
+      "passage": "fbb39ef4-7360-48ae-9174-d4ca833f8bb9:p1",
+      "issuer": "CTRA",
+      "has_accession_metadata": false,
+      "cases": {
+        "old_catalog_legacy": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0000858470-25-000075"
+          ],
+          "hits": []
+        },
+        "expanded_catalog_legacy": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0000858470-25-000075"
+          ],
+          "hits": []
+        },
+        "expanded_catalog_alignment": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0000858470-25-000075"
+          ],
+          "hits": [],
+          "diagnostic_signals": [
+            "table_anchor_only_reconstruction_needs_review",
+            "prose_anchor_only_transcription_or_boundaries_need_review"
+          ]
+        }
+      }
+    },
+    {
+      "question": "fbb39ef4-7360-48ae-9174-d4ca833f8bb9",
+      "passage": "fbb39ef4-7360-48ae-9174-d4ca833f8bb9:p2",
+      "issuer": "CTRA",
+      "has_accession_metadata": false,
+      "cases": {
+        "old_catalog_legacy": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0000858470-25-000075"
+          ],
+          "hits": []
+        },
+        "expanded_catalog_legacy": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0000858470-25-000075"
+          ],
+          "hits": []
+        },
+        "expanded_catalog_alignment": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0000858470-25-000075"
+          ],
+          "hits": [],
+          "diagnostic_signals": [
+            "literal_raw_html_span_missing_from_index"
+          ]
+        }
+      }
+    },
+    {
+      "question": "2e0fc810-93af-4f76-951e-55119ef4abc2",
+      "passage": "2e0fc810-93af-4f76-951e-55119ef4abc2:p0",
+      "issuer": "GM",
+      "has_accession_metadata": false,
+      "cases": {
+        "old_catalog_legacy": {
+          "reason": "missing_issuer",
+          "candidate_filings": [],
+          "hits": []
+        },
+        "expanded_catalog_legacy": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0001467858-25-000032"
+          ],
+          "hits": []
+        },
+        "expanded_catalog_alignment": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0001467858-25-000032"
+          ],
+          "hits": [],
+          "diagnostic_signals": [
+            "literal_raw_html_span_missing_from_index"
+          ]
+        }
+      }
+    },
+    {
+      "question": "2e0fc810-93af-4f76-951e-55119ef4abc2",
+      "passage": "2e0fc810-93af-4f76-951e-55119ef4abc2:p1",
+      "issuer": "GM",
+      "has_accession_metadata": false,
+      "cases": {
+        "old_catalog_legacy": {
+          "reason": "missing_issuer",
+          "candidate_filings": [],
+          "hits": []
+        },
+        "expanded_catalog_legacy": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0001467858-25-000032"
+          ],
+          "hits": []
+        },
+        "expanded_catalog_alignment": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0001467858-25-000032"
+          ],
+          "hits": [],
+          "diagnostic_signals": [
+            "literal_raw_html_span_missing_from_index"
+          ]
+        }
+      }
+    },
+    {
+      "question": "2e0fc810-93af-4f76-951e-55119ef4abc2",
+      "passage": "2e0fc810-93af-4f76-951e-55119ef4abc2:p2",
+      "issuer": "GM",
+      "has_accession_metadata": false,
+      "cases": {
+        "old_catalog_legacy": {
+          "reason": "missing_issuer",
+          "candidate_filings": [],
+          "hits": []
+        },
+        "expanded_catalog_legacy": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0001467858-25-000032"
+          ],
+          "hits": []
+        },
+        "expanded_catalog_alignment": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0001467858-25-000032"
+          ],
+          "hits": [],
+          "diagnostic_signals": [
+            "literal_raw_html_span_missing_from_index"
+          ]
+        }
+      }
+    },
+    {
+      "question": "0c949d32-754f-4b1d-8357-db7e30797efb",
+      "passage": "0c949d32-754f-4b1d-8357-db7e30797efb:p0",
+      "issuer": "MRK",
+      "has_accession_metadata": false,
+      "cases": {
+        "old_catalog_legacy": {
+          "reason": "missing_issuer",
+          "candidate_filings": [],
+          "hits": []
+        },
+        "expanded_catalog_legacy": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0001628280-24-006850"
+          ],
+          "hits": []
+        },
+        "expanded_catalog_alignment": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0001628280-24-006850"
+          ],
+          "hits": [],
+          "diagnostic_signals": [
+            "prose_anchor_only_transcription_or_boundaries_need_review"
+          ]
+        }
+      }
+    },
+    {
+      "question": "0c949d32-754f-4b1d-8357-db7e30797efb",
+      "passage": "0c949d32-754f-4b1d-8357-db7e30797efb:p1",
+      "issuer": "MRK",
+      "has_accession_metadata": false,
+      "cases": {
+        "old_catalog_legacy": {
+          "reason": "missing_issuer",
+          "candidate_filings": [],
+          "hits": []
+        },
+        "expanded_catalog_legacy": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0001628280-24-006850"
+          ],
+          "hits": []
+        },
+        "expanded_catalog_alignment": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0001628280-24-006850"
+          ],
+          "hits": [],
+          "diagnostic_signals": [
+            "prose_anchor_only_transcription_or_boundaries_need_review"
+          ]
+        }
+      }
+    },
+    {
+      "question": "0c949d32-754f-4b1d-8357-db7e30797efb",
+      "passage": "0c949d32-754f-4b1d-8357-db7e30797efb:p2",
+      "issuer": "MRK",
+      "has_accession_metadata": false,
+      "cases": {
+        "old_catalog_legacy": {
+          "reason": "missing_issuer",
+          "candidate_filings": [],
+          "hits": []
+        },
+        "expanded_catalog_legacy": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0001628280-24-006850"
+          ],
+          "hits": []
+        },
+        "expanded_catalog_alignment": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0001628280-24-006850"
+          ],
+          "hits": [],
+          "diagnostic_signals": [
+            "prose_anchor_only_transcription_or_boundaries_need_review"
+          ]
+        }
+      }
+    },
+    {
+      "question": "de6a1d02-15fa-42cb-b381-5de52ccc5827",
+      "passage": "de6a1d02-15fa-42cb-b381-5de52ccc5827:p0",
+      "issuer": "F",
+      "has_accession_metadata": false,
+      "cases": {
+        "old_catalog_legacy": {
+          "reason": "missing_issuer",
+          "candidate_filings": [],
+          "hits": []
+        },
+        "expanded_catalog_legacy": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0000037996-25-000013"
+          ],
+          "hits": []
+        },
+        "expanded_catalog_alignment": {
+          "reason": "unique_multi_prose",
+          "candidate_filings": [
+            "0000037996-25-000013"
+          ],
+          "hits": [
+            {
+              "accession": "0000037996-25-000013",
+              "locations": [
+                "0000037996-25-000013/60d84ef734185a99/p581",
+                "0000037996-25-000013/60d84ef734185a99/p583",
+                "0000037996-25-000013/60d84ef734185a99/p585",
+                "0000037996-25-000013/60d84ef734185a99/p587"
+              ],
+              "method": "multi_prose",
+              "similarity": 1.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "question": "4d730210-509a-472d-a108-6916d25a1823",
+      "passage": "4d730210-509a-472d-a108-6916d25a1823:p0",
+      "issuer": "GM",
+      "has_accession_metadata": false,
+      "cases": {
+        "old_catalog_legacy": {
+          "reason": "missing_issuer",
+          "candidate_filings": [],
+          "hits": []
+        },
+        "expanded_catalog_legacy": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0001467858-24-000031"
+          ],
+          "hits": []
+        },
+        "expanded_catalog_alignment": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0001467858-24-000031"
+          ],
+          "hits": [],
+          "diagnostic_signals": [
+            "table_anchor_only_reconstruction_needs_review",
+            "prose_anchor_only_transcription_or_boundaries_need_review"
+          ]
+        }
+      }
+    },
+    {
+      "question": "44015ead-c638-4d9d-b3a0-8b925d4fe539",
+      "passage": "44015ead-c638-4d9d-b3a0-8b925d4fe539:p0",
+      "issuer": "MRNA",
+      "has_accession_metadata": false,
+      "cases": {
+        "old_catalog_legacy": {
+          "reason": "missing_issuer",
+          "candidate_filings": [],
+          "hits": []
+        },
+        "expanded_catalog_legacy": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0001682852-24-000015"
+          ],
+          "hits": []
+        },
+        "expanded_catalog_alignment": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0001682852-24-000015"
+          ],
+          "hits": [],
+          "diagnostic_signals": [
+            "prose_anchor_only_transcription_or_boundaries_need_review"
+          ]
+        }
+      }
+    },
+    {
+      "question": "3ee9b9f5-cac8-4272-af23-edcb0596a1d2",
+      "passage": "3ee9b9f5-cac8-4272-af23-edcb0596a1d2:p0",
+      "issuer": "WMB",
+      "has_accession_metadata": false,
+      "cases": {
+        "old_catalog_legacy": {
+          "reason": "missing_issuer",
+          "candidate_filings": [],
+          "hits": []
+        },
+        "expanded_catalog_legacy": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0000107263-25-000102"
+          ],
+          "hits": []
+        },
+        "expanded_catalog_alignment": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0000107263-25-000102"
+          ],
+          "hits": [],
+          "diagnostic_signals": [
+            "table_anchor_only_reconstruction_needs_review",
+            "prose_anchor_only_transcription_or_boundaries_need_review"
+          ]
+        }
+      }
+    },
+    {
+      "question": "234d1231-2012-4b17-b084-e5597994fe51",
+      "passage": "234d1231-2012-4b17-b084-e5597994fe51:p0",
+      "issuer": "DVN",
+      "has_accession_metadata": false,
+      "cases": {
+        "old_catalog_legacy": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0000950170-25-022844"
+          ],
+          "hits": []
+        },
+        "expanded_catalog_legacy": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0000950170-25-022844"
+          ],
+          "hits": []
+        },
+        "expanded_catalog_alignment": {
+          "reason": "unique_near_review_only",
+          "candidate_filings": [
+            "0000950170-25-022844"
+          ],
+          "hits": [
+            {
+              "accession": "0000950170-25-022844",
+              "locations": [
+                "0000950170-25-022844/b5d5f0b32cdf11ae/p314",
+                "0000950170-25-022844/b5d5f0b32cdf11ae/p315"
+              ],
+              "method": "near_review_only",
+              "similarity": 0.9887
+            }
+          ]
+        }
+      }
+    },
+    {
+      "question": "331ecf54-4d2b-4f65-9a78-f7f19d99df28",
+      "passage": "331ecf54-4d2b-4f65-9a78-f7f19d99df28:p0",
+      "issuer": "CTRA",
+      "has_accession_metadata": false,
+      "cases": {
+        "old_catalog_legacy": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0000858470-25-000075"
+          ],
+          "hits": []
+        },
+        "expanded_catalog_legacy": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0000858470-25-000075"
+          ],
+          "hits": []
+        },
+        "expanded_catalog_alignment": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0000858470-25-000075"
+          ],
+          "hits": [],
+          "diagnostic_signals": [
+            "prose_anchor_only_transcription_or_boundaries_need_review"
+          ]
+        }
+      }
+    },
+    {
+      "question": "331ecf54-4d2b-4f65-9a78-f7f19d99df28",
+      "passage": "331ecf54-4d2b-4f65-9a78-f7f19d99df28:p1",
+      "issuer": "CTRA",
+      "has_accession_metadata": false,
+      "cases": {
+        "old_catalog_legacy": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0000858470-25-000075"
+          ],
+          "hits": []
+        },
+        "expanded_catalog_legacy": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0000858470-25-000075"
+          ],
+          "hits": []
+        },
+        "expanded_catalog_alignment": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0000858470-25-000075"
+          ],
+          "hits": [],
+          "diagnostic_signals": [
+            "table_anchor_only_reconstruction_needs_review",
+            "prose_anchor_only_transcription_or_boundaries_need_review"
+          ]
+        }
+      }
+    },
+    {
+      "question": "2c541547-aa2d-4f81-9198-aceca0808e1b",
+      "passage": "2c541547-aa2d-4f81-9198-aceca0808e1b:p0",
+      "issuer": "DVN",
+      "has_accession_metadata": false,
+      "cases": {
+        "old_catalog_legacy": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0000950170-25-022844"
+          ],
+          "hits": []
+        },
+        "expanded_catalog_legacy": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0000950170-25-022844"
+          ],
+          "hits": []
+        },
+        "expanded_catalog_alignment": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0000950170-25-022844"
+          ],
+          "hits": [],
+          "diagnostic_signals": [
+            "prose_anchor_only_transcription_or_boundaries_need_review"
+          ]
+        }
+      }
+    },
+    {
+      "question": "2c541547-aa2d-4f81-9198-aceca0808e1b",
+      "passage": "2c541547-aa2d-4f81-9198-aceca0808e1b:p1",
+      "issuer": "DVN",
+      "has_accession_metadata": false,
+      "cases": {
+        "old_catalog_legacy": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0000950170-25-022844"
+          ],
+          "hits": []
+        },
+        "expanded_catalog_legacy": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0000950170-25-022844"
+          ],
+          "hits": []
+        },
+        "expanded_catalog_alignment": {
+          "reason": "unique_multi_prose",
+          "candidate_filings": [
+            "0000950170-25-022844"
+          ],
+          "hits": [
+            {
+              "accession": "0000950170-25-022844",
+              "locations": [
+                "0000950170-25-022844/b5d5f0b32cdf11ae/p569",
+                "0000950170-25-022844/b5d5f0b32cdf11ae/p570"
+              ],
+              "method": "multi_prose",
+              "similarity": 1.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "question": "d7c960a1-2894-4d8c-80ce-d27541d625a4",
+      "passage": "d7c960a1-2894-4d8c-80ce-d27541d625a4:p0",
+      "issuer": "LNG",
+      "has_accession_metadata": false,
+      "cases": {
+        "old_catalog_legacy": {
+          "reason": "missing_issuer",
+          "candidate_filings": [],
+          "hits": []
+        },
+        "expanded_catalog_legacy": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0000003570-25-000094",
+            "0000003570-25-000107",
+            "0000003570-25-000049"
+          ],
+          "hits": []
+        },
+        "expanded_catalog_alignment": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0000003570-25-000094",
+            "0000003570-25-000107",
+            "0000003570-25-000049"
+          ],
+          "hits": [],
+          "diagnostic_signals": [
+            "table_anchor_only_reconstruction_needs_review"
+          ]
+        }
+      }
+    },
+    {
+      "question": "d7c960a1-2894-4d8c-80ce-d27541d625a4",
+      "passage": "d7c960a1-2894-4d8c-80ce-d27541d625a4:p1",
+      "issuer": "LNG",
+      "has_accession_metadata": false,
+      "cases": {
+        "old_catalog_legacy": {
+          "reason": "missing_issuer",
+          "candidate_filings": [],
+          "hits": []
+        },
+        "expanded_catalog_legacy": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0000003570-25-000094",
+            "0000003570-25-000107",
+            "0000003570-25-000049"
+          ],
+          "hits": []
+        },
+        "expanded_catalog_alignment": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0000003570-25-000094",
+            "0000003570-25-000107",
+            "0000003570-25-000049"
+          ],
+          "hits": [],
+          "diagnostic_signals": [
+            "table_anchor_only_reconstruction_needs_review"
+          ]
+        }
+      }
+    },
+    {
+      "question": "104d090c-3f57-4531-bff2-0312a20e3b1b",
+      "passage": "104d090c-3f57-4531-bff2-0312a20e3b1b:p0",
+      "issuer": "DVN",
+      "has_accession_metadata": false,
+      "cases": {
+        "old_catalog_legacy": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0000950170-25-022844"
+          ],
+          "hits": []
+        },
+        "expanded_catalog_legacy": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0000950170-25-022844"
+          ],
+          "hits": []
+        },
+        "expanded_catalog_alignment": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0000950170-25-022844"
+          ],
+          "hits": [],
+          "diagnostic_signals": [
+            "table_anchor_only_reconstruction_needs_review",
+            "prose_anchor_only_transcription_or_boundaries_need_review"
+          ]
+        }
+      }
+    },
+    {
+      "question": "104d090c-3f57-4531-bff2-0312a20e3b1b",
+      "passage": "104d090c-3f57-4531-bff2-0312a20e3b1b:p1",
+      "issuer": "DVN",
+      "has_accession_metadata": false,
+      "cases": {
+        "old_catalog_legacy": {
+          "reason": "ambiguous_text_match",
+          "candidate_filings": [
+            "0000950170-25-022844"
+          ],
+          "hits": [
+            {
+              "accession": "0000950170-25-022844",
+              "locations": [
+                "0000950170-25-022844/b5d5f0b32cdf11ae/p1169"
+              ],
+              "method": "legacy_single",
+              "similarity": 1.0
+            },
+            {
+              "accession": "0000950170-25-022844",
+              "locations": [
+                "0000950170-25-022844/b5d5f0b32cdf11ae/p1170"
+              ],
+              "method": "legacy_single",
+              "similarity": 1.0
+            }
+          ]
+        },
+        "expanded_catalog_legacy": {
+          "reason": "ambiguous_text_match",
+          "candidate_filings": [
+            "0000950170-25-022844"
+          ],
+          "hits": [
+            {
+              "accession": "0000950170-25-022844",
+              "locations": [
+                "0000950170-25-022844/b5d5f0b32cdf11ae/p1169"
+              ],
+              "method": "legacy_single",
+              "similarity": 1.0
+            },
+            {
+              "accession": "0000950170-25-022844",
+              "locations": [
+                "0000950170-25-022844/b5d5f0b32cdf11ae/p1170"
+              ],
+              "method": "legacy_single",
+              "similarity": 1.0
+            }
+          ]
+        },
+        "expanded_catalog_alignment": {
+          "reason": "ambiguous_text_match",
+          "candidate_filings": [
+            "0000950170-25-022844"
+          ],
+          "hits": [
+            {
+              "accession": "0000950170-25-022844",
+              "locations": [
+                "0000950170-25-022844/b5d5f0b32cdf11ae/p1169"
+              ],
+              "method": "single_prose",
+              "similarity": 1.0
+            },
+            {
+              "accession": "0000950170-25-022844",
+              "locations": [
+                "0000950170-25-022844/b5d5f0b32cdf11ae/p1170"
+              ],
+              "method": "single_prose",
+              "similarity": 1.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "question": "0e0a054d-7a1a-44b4-bee9-802dfe39e98b",
+      "passage": "0e0a054d-7a1a-44b4-bee9-802dfe39e98b:p0",
+      "issuer": "EOG",
+      "has_accession_metadata": false,
+      "cases": {
+        "old_catalog_legacy": {
+          "reason": "missing_issuer",
+          "candidate_filings": [],
+          "hits": []
+        },
+        "expanded_catalog_legacy": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0000821189-25-000131",
+            "0000821189-25-000022",
+            "0000821189-25-000070"
+          ],
+          "hits": []
+        },
+        "expanded_catalog_alignment": {
+          "reason": "ambiguous_text_match",
+          "candidate_filings": [
+            "0000821189-25-000131",
+            "0000821189-25-000022",
+            "0000821189-25-000070"
+          ],
+          "hits": [
+            {
+              "accession": "0000821189-25-000131",
+              "locations": [
+                "0000821189-25-000131/39ebede07663f554/p245"
+              ],
+              "method": "near_review_only",
+              "similarity": 0.9808
+            },
+            {
+              "accession": "0000821189-25-000022",
+              "locations": [
+                "0000821189-25-000022/91376bc9d758e42d/p215"
+              ],
+              "method": "near_review_only",
+              "similarity": 0.9808
+            },
+            {
+              "accession": "0000821189-25-000070",
+              "locations": [
+                "0000821189-25-000070/d33a32800036f8b6/p243"
+              ],
+              "method": "near_review_only",
+              "similarity": 0.9808
+            }
+          ]
+        }
+      }
+    },
+    {
+      "question": "0e0a054d-7a1a-44b4-bee9-802dfe39e98b",
+      "passage": "0e0a054d-7a1a-44b4-bee9-802dfe39e98b:p1",
+      "issuer": "EOG",
+      "has_accession_metadata": false,
+      "cases": {
+        "old_catalog_legacy": {
+          "reason": "missing_issuer",
+          "candidate_filings": [],
+          "hits": []
+        },
+        "expanded_catalog_legacy": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0000821189-25-000131",
+            "0000821189-25-000022",
+            "0000821189-25-000070"
+          ],
+          "hits": []
+        },
+        "expanded_catalog_alignment": {
+          "reason": "unique_near_review_only",
+          "candidate_filings": [
+            "0000821189-25-000131",
+            "0000821189-25-000022",
+            "0000821189-25-000070"
+          ],
+          "hits": [
+            {
+              "accession": "0000821189-25-000022",
+              "locations": [
+                "0000821189-25-000022/91376bc9d758e42d/p584",
+                "0000821189-25-000022/91376bc9d758e42d/p586"
+              ],
+              "method": "near_review_only",
+              "similarity": 0.9939
+            }
+          ]
+        }
+      }
+    },
+    {
+      "question": "2f4522f4-b038-44f2-a4c8-c6d2da8a1469",
+      "passage": "2f4522f4-b038-44f2-a4c8-c6d2da8a1469:p0",
+      "issuer": "ABBV",
+      "has_accession_metadata": false,
+      "cases": {
+        "old_catalog_legacy": {
+          "reason": "missing_issuer",
+          "candidate_filings": [],
+          "hits": []
+        },
+        "expanded_catalog_legacy": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0001551152-25-000020"
+          ],
+          "hits": []
+        },
+        "expanded_catalog_alignment": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0001551152-25-000020"
+          ],
+          "hits": [],
+          "diagnostic_signals": [
+            "table_anchor_only_reconstruction_needs_review",
+            "prose_anchor_only_transcription_or_boundaries_need_review"
+          ]
+        }
+      }
+    },
+    {
+      "question": "2f4522f4-b038-44f2-a4c8-c6d2da8a1469",
+      "passage": "2f4522f4-b038-44f2-a4c8-c6d2da8a1469:p1",
+      "issuer": "ABBV",
+      "has_accession_metadata": false,
+      "cases": {
+        "old_catalog_legacy": {
+          "reason": "missing_issuer",
+          "candidate_filings": [],
+          "hits": []
+        },
+        "expanded_catalog_legacy": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0001551152-25-000020"
+          ],
+          "hits": []
+        },
+        "expanded_catalog_alignment": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0001551152-25-000020"
+          ],
+          "hits": [],
+          "diagnostic_signals": [
+            "table_anchor_only_reconstruction_needs_review",
+            "prose_anchor_only_transcription_or_boundaries_need_review"
+          ]
+        }
+      }
+    },
+    {
+      "question": "64e47dd8-1fd5-4619-8a25-96df9903d995",
+      "passage": "64e47dd8-1fd5-4619-8a25-96df9903d995:p0",
+      "issuer": "ABBV",
+      "has_accession_metadata": false,
+      "cases": {
+        "old_catalog_legacy": {
+          "reason": "missing_issuer",
+          "candidate_filings": [],
+          "hits": []
+        },
+        "expanded_catalog_legacy": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0001551152-24-000011"
+          ],
+          "hits": []
+        },
+        "expanded_catalog_alignment": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0001551152-24-000011"
+          ],
+          "hits": [],
+          "diagnostic_signals": [
+            "table_anchor_only_reconstruction_needs_review",
+            "prose_anchor_only_transcription_or_boundaries_need_review"
+          ]
+        }
+      }
+    },
+    {
+      "question": "64e47dd8-1fd5-4619-8a25-96df9903d995",
+      "passage": "64e47dd8-1fd5-4619-8a25-96df9903d995:p1",
+      "issuer": "ABBV",
+      "has_accession_metadata": false,
+      "cases": {
+        "old_catalog_legacy": {
+          "reason": "missing_issuer",
+          "candidate_filings": [],
+          "hits": []
+        },
+        "expanded_catalog_legacy": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0001551152-24-000011"
+          ],
+          "hits": []
+        },
+        "expanded_catalog_alignment": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0001551152-24-000011"
+          ],
+          "hits": [],
+          "diagnostic_signals": [
+            "prose_anchor_only_transcription_or_boundaries_need_review"
+          ]
+        }
+      }
+    },
+    {
+      "question": "64e47dd8-1fd5-4619-8a25-96df9903d995",
+      "passage": "64e47dd8-1fd5-4619-8a25-96df9903d995:p2",
+      "issuer": "ABBV",
+      "has_accession_metadata": false,
+      "cases": {
+        "old_catalog_legacy": {
+          "reason": "missing_issuer",
+          "candidate_filings": [],
+          "hits": []
+        },
+        "expanded_catalog_legacy": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0001551152-24-000011"
+          ],
+          "hits": []
+        },
+        "expanded_catalog_alignment": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0001551152-24-000011"
+          ],
+          "hits": [],
+          "diagnostic_signals": [
+            "prose_anchor_only_transcription_or_boundaries_need_review"
+          ]
+        }
+      }
+    },
+    {
+      "question": "6780ff0e-7014-47b3-b1ba-ac24d194daea",
+      "passage": "6780ff0e-7014-47b3-b1ba-ac24d194daea:p0",
+      "issuer": "JNJ",
+      "has_accession_metadata": false,
+      "cases": {
+        "old_catalog_legacy": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0000200406-25-000038"
+          ],
+          "hits": []
+        },
+        "expanded_catalog_legacy": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0000200406-25-000038"
+          ],
+          "hits": []
+        },
+        "expanded_catalog_alignment": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0000200406-25-000038"
+          ],
+          "hits": [],
+          "diagnostic_signals": [
+            "table_anchor_only_reconstruction_needs_review"
+          ]
+        }
+      }
+    },
+    {
+      "question": "6780ff0e-7014-47b3-b1ba-ac24d194daea",
+      "passage": "6780ff0e-7014-47b3-b1ba-ac24d194daea:p1",
+      "issuer": "JNJ",
+      "has_accession_metadata": false,
+      "cases": {
+        "old_catalog_legacy": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0000200406-25-000038"
+          ],
+          "hits": []
+        },
+        "expanded_catalog_legacy": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0000200406-25-000038"
+          ],
+          "hits": []
+        },
+        "expanded_catalog_alignment": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0000200406-25-000038"
+          ],
+          "hits": [],
+          "diagnostic_signals": [
+            "table_anchor_only_reconstruction_needs_review"
+          ]
+        }
+      }
+    },
+    {
+      "question": "6780ff0e-7014-47b3-b1ba-ac24d194daea",
+      "passage": "6780ff0e-7014-47b3-b1ba-ac24d194daea:p2",
+      "issuer": "JNJ",
+      "has_accession_metadata": false,
+      "cases": {
+        "old_catalog_legacy": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0000200406-25-000038"
+          ],
+          "hits": []
+        },
+        "expanded_catalog_legacy": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0000200406-25-000038"
+          ],
+          "hits": []
+        },
+        "expanded_catalog_alignment": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0000200406-25-000038"
+          ],
+          "hits": [],
+          "diagnostic_signals": [
+            "table_anchor_only_reconstruction_needs_review"
+          ]
+        }
+      }
+    },
+    {
+      "question": "8da30463-bbef-4afd-b350-47bf32880d8d",
+      "passage": "8da30463-bbef-4afd-b350-47bf32880d8d:p0",
+      "issuer": "JNJ",
+      "has_accession_metadata": false,
+      "cases": {
+        "old_catalog_legacy": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0000200406-25-000038"
+          ],
+          "hits": []
+        },
+        "expanded_catalog_legacy": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0000200406-25-000038"
+          ],
+          "hits": []
+        },
+        "expanded_catalog_alignment": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0000200406-25-000038"
+          ],
+          "hits": [],
+          "diagnostic_signals": [
+            "table_anchor_only_reconstruction_needs_review"
+          ]
+        }
+      }
+    },
+    {
+      "question": "afc8ba65-7cf6-4d75-b3ca-7ba70ccd50b6",
+      "passage": "afc8ba65-7cf6-4d75-b3ca-7ba70ccd50b6:p0",
+      "issuer": "MPC",
+      "has_accession_metadata": false,
+      "cases": {
+        "old_catalog_legacy": {
+          "reason": "missing_issuer",
+          "candidate_filings": [],
+          "hits": []
+        },
+        "expanded_catalog_legacy": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0001510295-25-000054"
+          ],
+          "hits": []
+        },
+        "expanded_catalog_alignment": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0001510295-25-000054"
+          ],
+          "hits": [],
+          "diagnostic_signals": [
+            "table_anchor_only_reconstruction_needs_review",
+            "prose_anchor_only_transcription_or_boundaries_need_review"
+          ]
+        }
+      }
+    },
+    {
+      "question": "0ade9b87-1092-4c88-a040-09253cc72cc8",
+      "passage": "0ade9b87-1092-4c88-a040-09253cc72cc8:p0",
+      "issuer": "CTRA",
+      "has_accession_metadata": false,
+      "cases": {
+        "old_catalog_legacy": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0000858470-25-000075"
+          ],
+          "hits": []
+        },
+        "expanded_catalog_legacy": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0000858470-25-000075"
+          ],
+          "hits": []
+        },
+        "expanded_catalog_alignment": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0000858470-25-000075"
+          ],
+          "hits": [],
+          "diagnostic_signals": [
+            "table_anchor_only_reconstruction_needs_review",
+            "prose_anchor_only_transcription_or_boundaries_need_review"
+          ]
+        }
+      }
+    },
+    {
+      "question": "0ade9b87-1092-4c88-a040-09253cc72cc8",
+      "passage": "0ade9b87-1092-4c88-a040-09253cc72cc8:p1",
+      "issuer": "CTRA",
+      "has_accession_metadata": false,
+      "cases": {
+        "old_catalog_legacy": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0000858470-25-000075"
+          ],
+          "hits": []
+        },
+        "expanded_catalog_legacy": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0000858470-25-000075"
+          ],
+          "hits": []
+        },
+        "expanded_catalog_alignment": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0000858470-25-000075"
+          ],
+          "hits": [],
+          "diagnostic_signals": [
+            "table_anchor_only_reconstruction_needs_review",
+            "prose_anchor_only_transcription_or_boundaries_need_review"
+          ]
+        }
+      }
+    },
+    {
+      "question": "823607e7-ac61-42c2-972e-a023a01dbc2c",
+      "passage": "823607e7-ac61-42c2-972e-a023a01dbc2c:p0",
+      "issuer": "TSLA",
+      "has_accession_metadata": false,
+      "cases": {
+        "old_catalog_legacy": {
+          "reason": "missing_issuer",
+          "candidate_filings": [],
+          "hits": []
+        },
+        "expanded_catalog_legacy": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0001628280-25-003063"
+          ],
+          "hits": []
+        },
+        "expanded_catalog_alignment": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0001628280-25-003063"
+          ],
+          "hits": [],
+          "diagnostic_signals": [
+            "table_anchor_only_reconstruction_needs_review",
+            "prose_anchor_only_transcription_or_boundaries_need_review"
+          ]
+        }
+      }
+    },
+    {
+      "question": "823607e7-ac61-42c2-972e-a023a01dbc2c",
+      "passage": "823607e7-ac61-42c2-972e-a023a01dbc2c:p1",
+      "issuer": "TSLA",
+      "has_accession_metadata": false,
+      "cases": {
+        "old_catalog_legacy": {
+          "reason": "missing_issuer",
+          "candidate_filings": [],
+          "hits": []
+        },
+        "expanded_catalog_legacy": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0001628280-25-003063"
+          ],
+          "hits": []
+        },
+        "expanded_catalog_alignment": {
+          "reason": "representation_or_extraction_unresolved",
+          "candidate_filings": [
+            "0001628280-25-003063"
+          ],
+          "hits": [],
+          "diagnostic_signals": [
+            "table_anchor_only_reconstruction_needs_review",
+            "prose_anchor_only_transcription_or_boundaries_need_review"
+          ]
+        }
+      }
+    }
+  ],
+  "trials": [
+    {
+      "question": "fbb39ef4-7360-48ae-9174-d4ca833f8bb9",
+      "original_generation": "needs_review",
+      "span_excerpt_gate": "abstained",
+      "generation_seconds": 61.64564760000212,
+      "calculator_invoked": false,
+      "cases": {
+        "old_catalog_legacy": {
+          "status": "abstained",
+          "seconds": 4.00003045797348e-07
+        },
+        "expanded_catalog_legacy": {
+          "status": "abstained",
+          "seconds": 4.00003045797348e-07
+        },
+        "expanded_catalog_alignment": {
+          "status": "abstained",
+          "seconds": 2.00001522898674e-07
+        }
+      },
+      "gold_excerpt_ids_presented": 0,
+      "presented_gold_ids_omitted_by_selection": null
+    },
+    {
+      "question": "2e0fc810-93af-4f76-951e-55119ef4abc2",
+      "original_generation": "needs_review",
+      "span_excerpt_gate": "invalid_output",
+      "generation_seconds": 30.30455259999144,
+      "calculator_invoked": false,
+      "cases": {
+        "old_catalog_legacy": {
+          "status": "invalid_output",
+          "seconds": 3.00002284348011e-07
+        },
+        "expanded_catalog_legacy": {
+          "status": "invalid_output",
+          "seconds": 1.9998697098344564e-07
+        },
+        "expanded_catalog_alignment": {
+          "status": "invalid_output",
+          "seconds": 1.00000761449337e-07
+        }
+      },
+      "gold_excerpt_ids_presented": 0,
+      "presented_gold_ids_omitted_by_selection": null
+    },
+    {
+      "question": "0c949d32-754f-4b1d-8357-db7e30797efb",
+      "original_generation": "abstained",
+      "span_excerpt_gate": "needs_review",
+      "generation_seconds": 11.47780039999634,
+      "calculator_invoked": false,
+      "cases": {
+        "old_catalog_legacy": {
+          "status": "unresolved_question_issuer",
+          "seconds": 0.0009497999999439344
+        },
+        "expanded_catalog_legacy": {
+          "status": "selected_span_unlocated",
+          "seconds": 0.033328500008792616
+        },
+        "expanded_catalog_alignment": {
+          "status": "selected_span_unlocated",
+          "seconds": 0.0004309999931138009
+        }
+      },
+      "gold_excerpt_ids_presented": 0,
+      "presented_gold_ids_omitted_by_selection": 0
+    },
+    {
+      "question": "de6a1d02-15fa-42cb-b381-5de52ccc5827",
+      "original_generation": "needs_review",
+      "span_excerpt_gate": "needs_review",
+      "generation_seconds": 8.87091220000002,
+      "calculator_invoked": false,
+      "cases": {
+        "old_catalog_legacy": {
+          "status": "unresolved_question_issuer",
+          "seconds": 7.740000728517771e-05
+        },
+        "expanded_catalog_legacy": {
+          "status": "selected_span_unlocated",
+          "seconds": 0.03985120001016185
+        },
+        "expanded_catalog_alignment": {
+          "status": "selected_span_unlocated",
+          "seconds": 0.0005010000022593886
+        }
+      },
+      "gold_excerpt_ids_presented": 1,
+      "presented_gold_ids_omitted_by_selection": 0
+    },
+    {
+      "question": "4d730210-509a-472d-a108-6916d25a1823",
+      "original_generation": "abstained",
+      "span_excerpt_gate": "abstained",
+      "generation_seconds": 2.8223826000030385,
+      "calculator_invoked": false,
+      "cases": {
+        "old_catalog_legacy": {
+          "status": "abstained",
+          "seconds": 4.00003045797348e-07
+        },
+        "expanded_catalog_legacy": {
+          "status": "abstained",
+          "seconds": 1.00000761449337e-07
+        },
+        "expanded_catalog_alignment": {
+          "status": "abstained",
+          "seconds": 1.00000761449337e-07
+        }
+      },
+      "gold_excerpt_ids_presented": 0,
+      "presented_gold_ids_omitted_by_selection": null
+    },
+    {
+      "question": "44015ead-c638-4d9d-b3a0-8b925d4fe539",
+      "original_generation": "needs_review",
+      "span_excerpt_gate": "needs_review",
+      "generation_seconds": 5.23811819999537,
+      "calculator_invoked": false,
+      "cases": {
+        "old_catalog_legacy": {
+          "status": "unresolved_question_issuer",
+          "seconds": 6.580000626854599e-05
+        },
+        "expanded_catalog_legacy": {
+          "status": "located_needs_semantic_review",
+          "seconds": 0.014801699988311157
+        },
+        "expanded_catalog_alignment": {
+          "status": "located_needs_semantic_review",
+          "seconds": 0.0004985999985365197
+        }
+      },
+      "gold_excerpt_ids_presented": 1,
+      "presented_gold_ids_omitted_by_selection": 0
+    },
+    {
+      "question": "3ee9b9f5-cac8-4272-af23-edcb0596a1d2",
+      "original_generation": "abstained",
+      "span_excerpt_gate": "needs_review",
+      "generation_seconds": 9.227155000000494,
+      "calculator_invoked": false,
+      "cases": {
+        "old_catalog_legacy": {
+          "status": "unresolved_question_issuer",
+          "seconds": 7.130000449251384e-05
+        },
+        "expanded_catalog_legacy": {
+          "status": "selected_span_unlocated",
+          "seconds": 0.006705300009343773
+        },
+        "expanded_catalog_alignment": {
+          "status": "selected_span_unlocated",
+          "seconds": 0.00048149999929592013
+        }
+      },
+      "gold_excerpt_ids_presented": 0,
+      "presented_gold_ids_omitted_by_selection": 0
+    },
+    {
+      "question": "234d1231-2012-4b17-b084-e5597994fe51",
+      "original_generation": "abstained",
+      "span_excerpt_gate": "needs_review",
+      "generation_seconds": 7.604772500009858,
+      "calculator_invoked": false,
+      "cases": {
+        "old_catalog_legacy": {
+          "status": "selected_span_unlocated",
+          "seconds": 0.05344050000712741
+        },
+        "expanded_catalog_legacy": {
+          "status": "selected_span_unlocated",
+          "seconds": 0.04726339998887852
+        },
+        "expanded_catalog_alignment": {
+          "status": "selected_span_unlocated",
+          "seconds": 0.00035099999513477087
+        }
+      },
+      "gold_excerpt_ids_presented": 0,
+      "presented_gold_ids_omitted_by_selection": 0
+    },
+    {
+      "question": "331ecf54-4d2b-4f65-9a78-f7f19d99df28",
+      "original_generation": "needs_review",
+      "span_excerpt_gate": "invalid_output",
+      "generation_seconds": 20.080532199979643,
+      "calculator_invoked": false,
+      "cases": {
+        "old_catalog_legacy": {
+          "status": "invalid_output",
+          "seconds": 3.00002284348011e-07
+        },
+        "expanded_catalog_legacy": {
+          "status": "invalid_output",
+          "seconds": 1.00000761449337e-07
+        },
+        "expanded_catalog_alignment": {
+          "status": "invalid_output",
+          "seconds": 1.00000761449337e-07
+        }
+      },
+      "gold_excerpt_ids_presented": 1,
+      "presented_gold_ids_omitted_by_selection": null
+    },
+    {
+      "question": "2c541547-aa2d-4f81-9198-aceca0808e1b",
+      "original_generation": "needs_review",
+      "span_excerpt_gate": "abstained",
+      "generation_seconds": 3.260275000007823,
+      "calculator_invoked": false,
+      "cases": {
+        "old_catalog_legacy": {
+          "status": "abstained",
+          "seconds": 3.00002284348011e-07
+        },
+        "expanded_catalog_legacy": {
+          "status": "abstained",
+          "seconds": 2.00001522898674e-07
+        },
+        "expanded_catalog_alignment": {
+          "status": "abstained",
+          "seconds": 1.00000761449337e-07
+        }
+      },
+      "gold_excerpt_ids_presented": 0,
+      "presented_gold_ids_omitted_by_selection": null
+    },
+    {
+      "question": "d7c960a1-2894-4d8c-80ce-d27541d625a4",
+      "original_generation": "needs_review",
+      "span_excerpt_gate": "needs_review",
+      "generation_seconds": 15.91584580000199,
+      "calculator_invoked": false,
+      "cases": {
+        "old_catalog_legacy": {
+          "status": "unresolved_question_issuer",
+          "seconds": 7.259999983943999e-05
+        },
+        "expanded_catalog_legacy": {
+          "status": "selected_span_unlocated",
+          "seconds": 0.02881419999175705
+        },
+        "expanded_catalog_alignment": {
+          "status": "selected_span_unlocated",
+          "seconds": 0.00047309999354183674
+        }
+      },
+      "gold_excerpt_ids_presented": 0,
+      "presented_gold_ids_omitted_by_selection": 0
+    },
+    {
+      "question": "104d090c-3f57-4531-bff2-0312a20e3b1b",
+      "original_generation": "needs_review",
+      "span_excerpt_gate": "needs_review",
+      "generation_seconds": 10.335133100001258,
+      "calculator_invoked": false,
+      "cases": {
+        "old_catalog_legacy": {
+          "status": "selected_span_unlocated",
+          "seconds": 0.03341719998570625
+        },
+        "expanded_catalog_legacy": {
+          "status": "selected_span_unlocated",
+          "seconds": 0.04170900001190603
+        },
+        "expanded_catalog_alignment": {
+          "status": "selected_span_unlocated",
+          "seconds": 0.00026000000070780516
+        }
+      },
+      "gold_excerpt_ids_presented": 0,
+      "presented_gold_ids_omitted_by_selection": 0
+    },
+    {
+      "question": "0e0a054d-7a1a-44b4-bee9-802dfe39e98b",
+      "original_generation": "needs_review",
+      "span_excerpt_gate": "needs_review",
+      "generation_seconds": 6.969627099999343,
+      "calculator_invoked": false,
+      "cases": {
+        "old_catalog_legacy": {
+          "status": "unresolved_question_issuer",
+          "seconds": 5.539999983739108e-05
+        },
+        "expanded_catalog_legacy": {
+          "status": "unresolved_question_issuer",
+          "seconds": 0.0002334000018890947
+        },
+        "expanded_catalog_alignment": {
+          "status": "unresolved_question_issuer",
+          "seconds": 0.0001596000074641779
+        }
+      },
+      "gold_excerpt_ids_presented": 0,
+      "presented_gold_ids_omitted_by_selection": 0
+    },
+    {
+      "question": "2f4522f4-b038-44f2-a4c8-c6d2da8a1469",
+      "original_generation": "needs_review",
+      "span_excerpt_gate": "needs_review",
+      "generation_seconds": 5.862878999992972,
+      "calculator_invoked": false,
+      "cases": {
+        "old_catalog_legacy": {
+          "status": "unresolved_question_issuer",
+          "seconds": 6.460001168306917e-05
+        },
+        "expanded_catalog_legacy": {
+          "status": "selected_span_unlocated",
+          "seconds": 0.015834899997571483
+        },
+        "expanded_catalog_alignment": {
+          "status": "selected_span_unlocated",
+          "seconds": 0.0004158000083407387
+        }
+      },
+      "gold_excerpt_ids_presented": 0,
+      "presented_gold_ids_omitted_by_selection": 0
+    },
+    {
+      "question": "64e47dd8-1fd5-4619-8a25-96df9903d995",
+      "original_generation": "abstained",
+      "span_excerpt_gate": "needs_review",
+      "generation_seconds": 10.268701100008911,
+      "calculator_invoked": false,
+      "cases": {
+        "old_catalog_legacy": {
+          "status": "unresolved_question_issuer",
+          "seconds": 8.450000314041972e-05
+        },
+        "expanded_catalog_legacy": {
+          "status": "selected_span_unlocated",
+          "seconds": 0.05198700001346879
+        },
+        "expanded_catalog_alignment": {
+          "status": "selected_span_unlocated",
+          "seconds": 0.00048379998770542443
+        }
+      },
+      "gold_excerpt_ids_presented": 0,
+      "presented_gold_ids_omitted_by_selection": 0
+    },
+    {
+      "question": "6780ff0e-7014-47b3-b1ba-ac24d194daea",
+      "original_generation": "abstained",
+      "span_excerpt_gate": "abstained",
+      "generation_seconds": 10.086711900003138,
+      "calculator_invoked": false,
+      "cases": {
+        "old_catalog_legacy": {
+          "status": "abstained",
+          "seconds": 8.00006091594696e-07
+        },
+        "expanded_catalog_legacy": {
+          "status": "abstained",
+          "seconds": 2.00001522898674e-07
+        },
+        "expanded_catalog_alignment": {
+          "status": "abstained",
+          "seconds": 2.00001522898674e-07
+        }
+      },
+      "gold_excerpt_ids_presented": 0,
+      "presented_gold_ids_omitted_by_selection": null
+    },
+    {
+      "question": "8da30463-bbef-4afd-b350-47bf32880d8d",
+      "original_generation": "abstained",
+      "span_excerpt_gate": "needs_review",
+      "generation_seconds": 8.655144999996992,
+      "calculator_invoked": false,
+      "cases": {
+        "old_catalog_legacy": {
+          "status": "unresolved_question_issuer",
+          "seconds": 0.000192599996807985
+        },
+        "expanded_catalog_legacy": {
+          "status": "unresolved_question_issuer",
+          "seconds": 0.0007767000060994178
+        },
+        "expanded_catalog_alignment": {
+          "status": "unresolved_question_issuer",
+          "seconds": 0.000738300004741177
+        }
+      },
+      "gold_excerpt_ids_presented": 0,
+      "presented_gold_ids_omitted_by_selection": 0
+    },
+    {
+      "question": "afc8ba65-7cf6-4d75-b3ca-7ba70ccd50b6",
+      "original_generation": "abstained",
+      "span_excerpt_gate": "needs_review",
+      "generation_seconds": 4.7677957999985665,
+      "calculator_invoked": false,
+      "cases": {
+        "old_catalog_legacy": {
+          "status": "unresolved_question_issuer",
+          "seconds": 6.0699996538460255e-05
+        },
+        "expanded_catalog_legacy": {
+          "status": "located_needs_semantic_review",
+          "seconds": 0.003704899994772859
+        },
+        "expanded_catalog_alignment": {
+          "status": "located_needs_semantic_review",
+          "seconds": 0.0004794999986188486
+        }
+      },
+      "gold_excerpt_ids_presented": 1,
+      "presented_gold_ids_omitted_by_selection": 0
+    },
+    {
+      "question": "0ade9b87-1092-4c88-a040-09253cc72cc8",
+      "original_generation": "needs_review",
+      "span_excerpt_gate": "invalid_output",
+      "generation_seconds": 13.567541600001277,
+      "calculator_invoked": false,
+      "cases": {
+        "old_catalog_legacy": {
+          "status": "invalid_output",
+          "seconds": 4.00003045797348e-07
+        },
+        "expanded_catalog_legacy": {
+          "status": "invalid_output",
+          "seconds": 1.00000761449337e-07
+        },
+        "expanded_catalog_alignment": {
+          "status": "invalid_output",
+          "seconds": 1.00000761449337e-07
+        }
+      },
+      "gold_excerpt_ids_presented": 1,
+      "presented_gold_ids_omitted_by_selection": null
+    },
+    {
+      "question": "823607e7-ac61-42c2-972e-a023a01dbc2c",
+      "original_generation": "abstained",
+      "span_excerpt_gate": "abstained",
+      "generation_seconds": 6.093524700001581,
+      "calculator_invoked": false,
+      "cases": {
+        "old_catalog_legacy": {
+          "status": "abstained",
+          "seconds": 4.00003045797348e-07
+        },
+        "expanded_catalog_legacy": {
+          "status": "abstained",
+          "seconds": 2.9998773243278265e-07
+        },
+        "expanded_catalog_alignment": {
+          "status": "abstained",
+          "seconds": 2.00001522898674e-07
+        }
+      },
+      "gold_excerpt_ids_presented": 0,
+      "presented_gold_ids_omitted_by_selection": null
+    }
+  ]
+}

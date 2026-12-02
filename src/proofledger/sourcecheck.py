@@ -2,6 +2,7 @@
 
 import json
 import re
+from datetime import datetime
 from pathlib import Path
 from .benchcalc import claim_support
 from .evidence import Source, parse
@@ -9,6 +10,61 @@ from .evidence import Source, parse
 
 def normalize(text):
     return " ".join(text.replace("−", "-").split()).casefold()
+
+
+ALIASES = {
+    "ABBV": ("AbbVie",),
+    "F": ("Ford",),
+    "GM": ("General Motors", "General Motor's"),
+    "MRK": ("Merck",),
+    "MRNA": ("Moderna",),
+    "DVN": ("Devon",),
+    "CTRA": ("Coterra",),
+    "LNG": ("Cheniere",),
+    "WMB": ("Williams Companies",),
+    "MPC": ("Marathon Petroleum",),
+    "EOG": ("EOG Resources",),
+    "TSLA": ("Tesla",),
+}
+
+
+def question_issuers(question, available):
+    names = set()
+    for ticker, source in available:
+        company = re.sub(
+            r"(?:,?\s+(?:Inc\.?|Corp\.?|Corporation|Company))+$",
+            "",
+            source.company,
+            flags=re.I,
+        )
+        aliases = (company, *ALIASES.get(ticker, ()))
+        ticker_in_question = re.search(r"\b" + re.escape(ticker) + r"\b", question)
+        if ticker_in_question or any(
+            re.search(r"\b" + re.escape(name) + r"\b", question, re.I)
+            for name in aliases
+            if name
+        ):
+            names.add(ticker)
+    return names
+
+
+def question_scope(question):
+    """Recognize explicit filing scopes without treating comparative years as dates."""
+    forms = set(re.findall(r"\b10-[KQ]\b", question.upper()))
+    form = next(iter(forms)) if len(forms) == 1 else None
+    end = None
+    if form:
+        match = re.search(
+            r"\b(?:filing|10-[KQ]|period|quarter|year)\s+ended\s+"
+            r"([A-Z][a-z]+ \d{1,2}, 20\d\d)\b",
+            question,
+        )
+        if match:
+            try:
+                end = datetime.strptime(match[1], "%B %d, %Y").date().isoformat()
+            except ValueError:
+                pass
+    return form, end
 
 
 def inventory(path):
@@ -31,17 +87,25 @@ def inventory(path):
 def check_claims(question, answer, available):
     if answer.get("missing"):
         return []
-    eligible = []
-    for ticker, source, docs in available:
-        company = re.sub(
-            r"\s+(?:Inc\.?|Corp\.?|Corporation)$", "", source.company, flags=re.I
+    names = question_issuers(
+        question, [(ticker, source) for ticker, source, _ in available]
+    )
+    if len(names) != 1:
+        detail = (
+            "issuer ambiguous" if names else "no catalog issuer identified in question"
         )
-        names = [ticker, company]
-        if any(re.search(r"\b" + re.escape(n) + r"\b", question, re.I) for n in names):
-            eligible.append(docs)
+        raise ValueError(f"Independent source missing or ambiguous: {detail}")
+    form, end = question_scope(question)
+    eligible = [
+        docs
+        for ticker, source, docs in available
+        if ticker in names
+        and (form is None or source.form == form)
+        and (end is None or source.end == end)
+    ]
     if not eligible:
         raise ValueError(
-            "Independent source missing or ambiguous: no catalog issuer identified in question"
+            "Independent source missing or ambiguous: requested filing form or period unavailable"
         )
     quotes = [
         quote for claim in answer.get("claims", []) for _, quote in claim_support(claim)

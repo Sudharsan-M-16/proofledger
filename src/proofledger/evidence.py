@@ -54,6 +54,8 @@ class Source:
     filed_on: str = ""
     official_url: str = ""
     download_url: str = ""
+    acquired_on: str = ""
+    provenance_limitations: str = ""
 
 
 APPLE = Source(
@@ -93,6 +95,7 @@ class Document:
     id: str
     text: str
     cells: list[Cell]
+    raw_text: str = ""
 
 
 def parse(source: Source):
@@ -206,6 +209,7 @@ def parse(source: Source):
                         )
                     ),
                     cells,
+                    original,
                 )
             )
     return docs
@@ -229,6 +233,8 @@ def write_index(source, path):
 def load_index(path):
     obj = json.loads(path.read_text(encoding="utf8"))
     return Source(**obj["source"]), [
-        Document(d["id"], d["text"], [Cell(**c) for c in d["cells"]])
+        Document(
+            d["id"], d["text"], [Cell(**c) for c in d["cells"]], d.get("raw_text", "")
+        )
         for d in obj["documents"]
     ]

@@ -2,18 +2,22 @@
 
 import json
 import subprocess
+import argparse
+from pathlib import Path
 from urllib.request import urlopen
 from proofledger.qa import MODEL
 from proofledger.study import OUT, save, digest
 
 
-def main():
+def freeze(catalog):
     path = OUT / "generation-freeze.json"
     if path.exists():
         raise SystemExit("A freeze already exists. Preserve it as a separate study.")
     scored = json.loads((OUT / "scored.json").read_text())
     from proofledger.generation import database, freeze_inputs
 
+    tags = json.load(urlopen("http://127.0.0.1:11434/api/tags", timeout=10))
+    model_digest = next(m["digest"] for m in tags["models"] if m["name"] == MODEL)
     with database() as db:
         configurations = []
         expected = set(
@@ -32,6 +36,8 @@ def main():
                     group["n"] != 20
                     or {q for q, _ in rows} != expected
                     or len(rows) != 20
+                    or {json.loads(payload)["model_digest"] for _, payload in rows}
+                    != {model_digest}
                 ):
                     raise ValueError(
                         "Incomplete or duplicate development configuration"
@@ -44,8 +50,6 @@ def main():
                     (-group["grounded"], sum(times) / len(times), method, k)
                 )
     _, latency, method, k = min(configurations)
-    tags = json.load(urlopen("http://127.0.0.1:11434/api/tags", timeout=10))
-    model_digest = next(m["digest"] for m in tags["models"] if m["name"] == MODEL)
     save(
         path,
         {
@@ -55,7 +59,8 @@ def main():
             "model_digest": model_digest,
             "sample_sha256": digest((OUT / "finrank-sample.json").read_bytes()),
             "scores_sha256": digest((OUT / "scored.json").read_bytes()),
-            "inputs": freeze_inputs(),
+            "inputs": freeze_inputs(catalog),
+            "catalog": catalog.as_posix(),
             "commit": subprocess.check_output(
                 ["git", "rev-parse", "HEAD"], text=True
             ).strip(),
@@ -64,4 +69,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--catalog", type=Path, default=Path("data/work/catalog-v3.json")
+    )
+    freeze(parser.parse_args().catalog)

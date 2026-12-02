@@ -28,6 +28,8 @@ The ask and reconciliation commands return a local run ID. Inspect it with `uv r
 uv run python scripts/prepare_research.py
 uv run python scripts/filing_corpus.py
 uv run python scripts/filing_mapping_audit.py
+uv run python -m proofledger.corpus
+uv run python scripts/development_source_audit.py
 uv run proofledger evaluate
 uv run python scripts/ranking_audit.py
 uv run python scripts/research_summary.py
@@ -60,3 +62,21 @@ uv run python scripts/freeze_generation.py
 ~~~
 
 Read results/generation-freeze.json, then substitute the selected retriever and K into `uv run python -m proofledger.generation --split generation --base RETRIEVER --k K --methods memory bm25 dense hybrid calculator excerpt independent gold`. Run the matched top-3/top-10 development comparison before the freeze. Full-filing source verification requires an adequate catalog and evidence coverage. Preserve the freeze and the original artifacts when proposing a changed protocol.
+
+### Current review and held-out sequence
+
+The prepared browser page is `data/work/review-answers-only/review.html`. Rebuild it with `uv run python -m proofledger.review_workbench data/work/review-answers-only`. Open it locally, review the 79 drafts, and export `review.completed.csv` into the same directory. Keep the private key outside the review view. If you review using the original CSV instead, save the completed copy under the same new name. Resolve blank binary labels after adjudication. Notes survive export.
+
+With Ollama running and the expanded catalog built, execute the following from the repository root after review:
+
+~~~powershell
+./scripts/run_after_review.ps1
+~~~
+
+The script scores the complete 180-trial assignment, freezes the selected development configuration, resumes the 60 held-out questions and exports a new blinded batch under `data/work/review-heldout`. For a completed development CSV saved elsewhere use `-Worksheet PATH`. The verifier conditions replay each saved calculator proposal. After reviewing the separate held-out batch, aggregate those outcomes with:
+
+~~~powershell
+uv run python -m proofledger.scoring data/work/review-heldout --worksheet data/work/review-heldout/review.completed.csv --expected-trials 480 --output results/heldout-scored.json
+~~~
+
+The additional source manifest has a per-file receipt and expected SHA-256. `uv run python -m proofledger.corpus --offline` checks and indexes previously downloaded files without contacting the network. The development audit uses cached model proposals and writes the separate alignment review packet to `data/work/development-alignment-review.json`. Each entry contains candidate source locations and text, with a blank human decision. This packet is distinct from answer review.
