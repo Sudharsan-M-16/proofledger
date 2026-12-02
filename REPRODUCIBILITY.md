@@ -27,6 +27,7 @@ The ask and reconciliation commands return a local run ID. Inspect it with `uv r
 ~~~powershell
 uv run python scripts/prepare_research.py
 uv run python scripts/filing_corpus.py
+uv run python scripts/filing_mapping_audit.py
 uv run proofledger evaluate
 uv run python scripts/ranking_audit.py
 uv run python scripts/research_summary.py
@@ -35,7 +36,9 @@ uv run python -m proofledger.diagnostics
 uv run python scripts/numeric_pilot.py
 ~~~
 
-The preparer downloads revision-pinned data and one approximately 90 MB encoder. Encoded corpus blocks and per-question retrieval scores are cached under data/work. The report command reads committed retrieval rows without a network call. Local timing may change. The three mirrors can be rebuilt without supplying an email. For another official accession set SEC_USER_AGENT to your real organization/project and contact, then use `uv run python -m proofledger.acquire CIK ACCESSION` and pass its returned JSON to `proofledger index --source`.
+The preparer downloads revision-pinned data and one approximately 90 MB encoder. Encoded corpus blocks and per-question retrieval scores are cached under data/work. The report command reads committed retrieval rows without a network call. Local timing may change. The five mirrors can be rebuilt without supplying an email. For another official accession set SEC_USER_AGENT to your real organization/project and contact, then use `uv run python -m proofledger.acquire CIK ACCESSION` and pass its returned JSON to `proofledger index --source`.
+
+To reproduce the Inline XBRL cross-check after building the catalog, run `uv run python -m proofledger.xbrl data/work/0000950170-25-022844.json us-gaap:NetIncomeLoss --start 2024-01-01 --end 2024-12-31 --expected 2891000000`. Its output includes the reported context and fact ID.
 
 ### Development generation and human scoring
 
@@ -45,10 +48,11 @@ uv run python -m proofledger.generation --methods bm25 dense hybrid --k 10
 uv run python -m proofledger.generation --methods calculator gold --base bm25 --k 3
 uv run python scripts/audit_development.py
 uv run python scripts/replay_verifiers.py
-uv run python -m proofledger.generation --blind data/work/review-new
+uv run python scripts/span_verification_pilot.py
+uv run python -m proofledger.generation --blind data/work/review-new --answered-only
 ~~~
 
-Every completed trial commits immediately in data/work/generation.sqlite3. Repeating the exact configuration skips recorded trials, including recorded runtime failures. Use a new output directory for each blind export. The reviewer edits only correct and fully_supported in review.csv, using 0 or 1. Hide private-key.json during review. Source and candidate text are research data and stay local. Follow RESEARCH_PROTOCOL.md for the rubric.
+Every completed trial commits immediately in data/work/generation.sqlite3. Repeating the exact configuration skips recorded trials, including recorded runtime failures. The span pilot resumes from data/work/span-pilot and requires the original BM25 calculator development trials. Use a new output directory for each blind export. Fill correct and fully_supported in review.csv using 0 or 1. The compact export retains all trials for scoring. Use a full export for optional abstention labels. Hide private-key.json during review. Source and candidate text stay local. Follow RESEARCH_PROTOCOL.md for the rubric.
 
 ~~~powershell
 uv run python -m proofledger.scoring data/work/review-new

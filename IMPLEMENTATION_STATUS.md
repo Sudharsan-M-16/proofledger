@@ -14,6 +14,8 @@
 
 ## Resume
 
+December 2 follow-up completed 20 development-only span-selection trials and replayed their source checks against five checksummed filings. Twelve proposals passed the excerpt check, while zero passed the independent source-span check. The mapping audit and Devon Inline XBRL cross-check are reproducible using REPRODUCIBILITY.md. The current regression suite has 25 tests. The compact review is at data/work/review-answers-only/review.csv and requires 79 answer reviews while retaining the original denominator of 180 trials. No reviewer labels were entered by Codex.
+
 Release verification on December 1, 2026: 20 offline tests passed with Ruff clean. All 180 development generation trials finished (140 baseline, 20 provisional calculator and 20 gold-evidence trials). The blinded local worksheet has 180 entries and zero human labels. The matched verifier replay retained all 20 initial outcomes, rejecting 11 drafts for insufficient quotation. No final held-out generation score exists.
 
 The existing on-machine model is Mistral. The Qwen smoke test belongs to an earlier environment. Local inference uses no paid provider. Restore research assets with scripts/prepare_research.py. Review progress from results/generation-progress.json or run scripts/audit_development.py. Stored trials live in ignored data/work/generation.sqlite3; exact reruns retain finished rows. The initial seven development conditions completed 140 trials, including one runtime failure on a top-10 hybrid request. The additional calculator and gold runs are development diagnostics. Published results distinguish verified outcomes from pending scientific claims.

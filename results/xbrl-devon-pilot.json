@@ -1,0 +1,25 @@
+{
+  "accession": "0000950170-25-022844",
+  "sha256": "b5d5f0b32cdf11aed28ab7148e590736e978780d9b0584958cb38634a3b3c3ae",
+  "origin": "pinned filing mirror",
+  "concept": "us-gaap:NetIncomeLoss",
+  "currency": "USD",
+  "expected": "2891000000",
+  "status": "matched",
+  "facts": [
+    {
+      "id": "F_f31562f2-0309-4176-854e-b7363dd9919f",
+      "context": "C_6609f848-6ceb-407c-bd79-3a4a58f2ae85",
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "value": "2891000000"
+    }
+  ],
+  "display_cell": {
+    "id": "0000950170-25-022844/b5d5f0b32cdf11ae/t36/r21/c3",
+    "row": "Net earnings attributable to Devon",
+    "period": "2024",
+    "printed_value": "2,891",
+    "scale": "millions"
+  }
+}

@@ -1,7 +1,34 @@
 """Evidence-bound tools for benchmark QA. Text entailment needs human scoring."""
 
+import re
+
 from .calculator import calculate
 from .evidence import Cell
+
+NUMBER = re.compile(
+    r"(?<![\w.,−+(\-])(?:\(\s*\$?\s*\d+(?:,\d{3})*(?:\.\d+)?%?\s*\)"
+    r"|[+−-]?\$?\d+(?:,\d{3})*(?:\.\d+)?%?)(?!\w|[.,]\d)"
+)
+
+
+def numeric_tokens(text):
+    return [match.group() for match in NUMBER.finditer(text)]
+
+
+def numeric_surface(value):
+    return re.sub(r"[\s$]", "", value).replace("−", "-")
+
+
+def claim_support(claim):
+    if "support" in claim:
+        support = [
+            (str(entry["citation"]), entry["quote"]) for entry in claim["support"]
+        ]
+        if {citation for citation, _ in support} != set(map(str, claim["citations"])):
+            raise ValueError("Claim citations and support differ")
+        return support
+    return [(str(key), claim.get("quote")) for key in claim["citations"]]
+
 
 INSTRUCTION = (
     " Include calculation=null for a direct answer or {operation,operands:[{citation,"
@@ -14,8 +41,6 @@ INSTRUCTION = (
 
 
 def apply_tools(output, shown, verification):
-    import re
-
     answer = dict(output)
     sources = dict(shown)
     calc = output.get("calculation")
@@ -31,9 +56,8 @@ def apply_tools(output, shown, verification):
                 not isinstance(quote, str)
                 or not quote.strip()
                 or quote not in sources.get(key, "")
-                or not re.search(
-                    r"(?<![\d.,])" + re.escape(value) + r"(?![\d.,])", quote
-                )
+                or numeric_surface(value)
+                not in map(numeric_surface, numeric_tokens(quote))
             ):
                 raise ValueError("Operand missing from cited excerpt")
             if not all(
@@ -41,6 +65,10 @@ def apply_tools(output, shown, verification):
                 for f in ("company", "metric", "period", "currency", "scale")
             ):
                 raise ValueError("Missing operand metadata")
+            if ("%" in value and (x["currency"] != "%" or x["scale"] != "units")) or (
+                "$" in value and x["currency"] in {"EUR", "%"}
+            ):
+                raise ValueError("Operand unit conflicts with the printed symbol")
             operands.append(
                 Cell(
                     f"{key}/span{sources[key].index(quote)}",
@@ -50,7 +78,7 @@ def apply_tools(output, shown, verification):
                     x["metric"],
                     x["period"],
                     "",
-                    value,
+                    numeric_surface(value),
                     x["currency"],
                     x["scale"],
                     -1,
@@ -66,11 +94,12 @@ def apply_tools(output, shown, verification):
         if not answer["claims"]:
             raise ValueError("No supported claims")
         for c in answer["claims"]:
-            quote = c.get("quote")
-            if (
-                not quote
-                or not c["citations"]
-                or any(quote not in sources.get(str(key), "") for key in c["citations"])
+            support = claim_support(c)
+            if not support or any(
+                not isinstance(quote, str)
+                or not quote.strip()
+                or quote not in sources.get(key, "")
+                for key, quote in support
             ):
                 raise ValueError("Claim quote missing from cited excerpt")
     return answer

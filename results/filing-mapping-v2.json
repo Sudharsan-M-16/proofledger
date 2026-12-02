@@ -1,0 +1,29 @@
+{
+  "retrieval": {
+    "development": {
+      "evaluated": 0,
+      "selected": 20,
+      "recall@10": null,
+      "rows": []
+    },
+    "retrieval_test": {
+      "evaluated": 0,
+      "selected": 119,
+      "recall@10": null,
+      "rows": []
+    }
+  },
+  "assignments": 2322,
+  "statuses": {
+    "unresolved": 2296,
+    "mapped": 18,
+    "ambiguous": 8
+  },
+  "candidate_reasons": {
+    "normalized span search": 447,
+    "no issuer/form source": 1790,
+    "no matching filing year or accession": 85
+  },
+  "method": "Exact normalized token boundaries, filing year and accession where available",
+  "human_audited": false
+}

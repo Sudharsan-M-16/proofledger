@@ -19,6 +19,28 @@ def clean(node):
     return SPACE.sub(" ", " ".join(node.itertext())).strip()
 
 
+def table_rows(table):
+    """Return physical row numbers with their logical column positions."""
+    occupied_until = {}
+    for row, tr in enumerate(table.xpath("./tr|./tbody/tr|./thead/tr|./tfoot/tr")):
+        fields = []
+        col = 0
+        for cell in tr.xpath("./td|./th"):
+            width = max(int(cell.get("colspan", "1")), 1)
+            height = max(int(cell.get("rowspan", "1")), 1)
+            while any(occupied_until.get(i, 0) > row for i in range(col, col + width)):
+                col += 1
+            if height > 1:
+                occupied_until.update(
+                    dict.fromkeys(range(col, col + width), row + height)
+                )
+            value = clean(cell)
+            if value:
+                fields.append((col, width, value))
+            col += width
+        yield row, fields
+
+
 @dataclass(frozen=True)
 class Source:
     company: str
@@ -110,26 +132,23 @@ def parse(source: Source):
         durations = {}
         group = ""
         has_dollar = "$" in clean(table)
-        for ri, tr in enumerate(table.xpath("./tr|./tbody/tr|./thead/tr")):
-            fields = []
-            col = 0
-            for td in tr.xpath("./td|./th"):
-                width = int(td.get("colspan", "1"))
-                value = clean(td)
-                if value:
-                    fields.append((col, width, value))
-                col += width
+        for ri, fields in table_rows(table):
             if not fields:
                 continue
-            if all(
+            period_fields = fields
+            if fields[0][2].casefold() in {"date", "period", "year", "metric"}:
+                period_fields = fields[1:]
+            if period_fields and all(
                 re.search(r"\b(?:years?|months?|quarters?|weeks?) ended\b", v, re.I)
-                for _, _, v in fields
+                for _, _, v in period_fields
             ):
-                for c, w, v in fields:
+                for c, w, v in period_fields:
                     durations.update(dict.fromkeys(range(c, c + w), v))
                 continue
-            if all(YEAR.search(v) and len(v) < 45 for _, _, v in fields):
-                for c, w, v in fields:
+            if period_fields and all(
+                YEAR.search(v) and len(v) < 45 for _, _, v in period_fields
+            ):
+                for c, w, v in period_fields:
                     headers.update(dict.fromkeys(range(c, c + w), v))
                 continue
             rid = f"{prefix}/t{ti}/r{ri}"

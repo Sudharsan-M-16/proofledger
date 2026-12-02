@@ -1,0 +1,266 @@
+{
+  "split": "development",
+  "selected": 20,
+  "completed": 20,
+  "model_digest": "6577803aa9a036369e481d648a2baebb381ebc6e897f2bb9a766a2aa7bfbc1cf",
+  "catalog_sha256": "b70c1002d051e2e7f9c7c0b4a1662c70c1812dac93cc9293fe132169107ce7a4",
+  "rows": [
+    {
+      "id": "fbb39ef4-7360-48ae-9174-d4ca833f8bb9",
+      "excerpt_gate": "abstained",
+      "source_span_gate": "abstained",
+      "attempts": 1,
+      "seconds": 61.64564760000212,
+      "prompt_tokens": [
+        1498
+      ],
+      "calculations": 0
+    },
+    {
+      "id": "2e0fc810-93af-4f76-951e-55119ef4abc2",
+      "excerpt_gate": "invalid_output",
+      "source_span_gate": "invalid_output",
+      "attempts": 2,
+      "seconds": 30.30455259999144,
+      "prompt_tokens": [
+        1161,
+        1172
+      ],
+      "calculations": 0
+    },
+    {
+      "id": "0c949d32-754f-4b1d-8357-db7e30797efb",
+      "excerpt_gate": "needs_review",
+      "source_span_gate": "abstained",
+      "attempts": 1,
+      "seconds": 11.47780039999634,
+      "prompt_tokens": [
+        2786
+      ],
+      "calculations": 0,
+      "source_finding": "Independent source missing or ambiguous: no catalog issuer identified in question",
+      "source_check_seconds": 0.0002717000024858862
+    },
+    {
+      "id": "de6a1d02-15fa-42cb-b381-5de52ccc5827",
+      "excerpt_gate": "needs_review",
+      "source_span_gate": "abstained",
+      "attempts": 1,
+      "seconds": 8.87091220000002,
+      "prompt_tokens": [
+        1178
+      ],
+      "calculations": 0,
+      "source_finding": "Independent source missing or ambiguous: no catalog issuer identified in question",
+      "source_check_seconds": 6.0300008044578135e-05
+    },
+    {
+      "id": "4d730210-509a-472d-a108-6916d25a1823",
+      "excerpt_gate": "abstained",
+      "source_span_gate": "abstained",
+      "attempts": 1,
+      "seconds": 2.8223826000030385,
+      "prompt_tokens": [
+        1832
+      ],
+      "calculations": 0
+    },
+    {
+      "id": "44015ead-c638-4d9d-b3a0-8b925d4fe539",
+      "excerpt_gate": "needs_review",
+      "source_span_gate": "abstained",
+      "attempts": 1,
+      "seconds": 5.23811819999537,
+      "prompt_tokens": [
+        2315
+      ],
+      "calculations": 0,
+      "source_finding": "Independent source missing or ambiguous: no catalog issuer identified in question",
+      "source_check_seconds": 5.459999374579638e-05
+    },
+    {
+      "id": "3ee9b9f5-cac8-4272-af23-edcb0596a1d2",
+      "excerpt_gate": "needs_review",
+      "source_span_gate": "abstained",
+      "attempts": 1,
+      "seconds": 9.227155000000494,
+      "prompt_tokens": [
+        2409
+      ],
+      "calculations": 0,
+      "source_finding": "Independent source missing or ambiguous: no catalog issuer identified in question",
+      "source_check_seconds": 9.629999112803489e-05
+    },
+    {
+      "id": "234d1231-2012-4b17-b084-e5597994fe51",
+      "excerpt_gate": "needs_review",
+      "source_span_gate": "abstained",
+      "attempts": 1,
+      "seconds": 7.604772500009858,
+      "prompt_tokens": [
+        2540
+      ],
+      "calculations": 0,
+      "source_finding": "Independent source missing or ambiguous: quote absent",
+      "source_check_seconds": 0.0012294000043766573
+    },
+    {
+      "id": "331ecf54-4d2b-4f65-9a78-f7f19d99df28",
+      "excerpt_gate": "invalid_output",
+      "source_span_gate": "invalid_output",
+      "attempts": 2,
+      "seconds": 20.080532199979643,
+      "prompt_tokens": [
+        1443,
+        1454
+      ],
+      "calculations": 0
+    },
+    {
+      "id": "2c541547-aa2d-4f81-9198-aceca0808e1b",
+      "excerpt_gate": "abstained",
+      "source_span_gate": "abstained",
+      "attempts": 1,
+      "seconds": 3.260275000007823,
+      "prompt_tokens": [
+        1860
+      ],
+      "calculations": 0
+    },
+    {
+      "id": "d7c960a1-2894-4d8c-80ce-d27541d625a4",
+      "excerpt_gate": "needs_review",
+      "source_span_gate": "abstained",
+      "attempts": 2,
+      "seconds": 15.91584580000199,
+      "prompt_tokens": [
+        1233,
+        1244
+      ],
+      "calculations": 0,
+      "source_finding": "Independent source missing or ambiguous: no catalog issuer identified in question",
+      "source_check_seconds": 5.2799994591623545e-05
+    },
+    {
+      "id": "104d090c-3f57-4531-bff2-0312a20e3b1b",
+      "excerpt_gate": "needs_review",
+      "source_span_gate": "abstained",
+      "attempts": 1,
+      "seconds": 10.335133100001258,
+      "prompt_tokens": [
+        2565
+      ],
+      "calculations": 0,
+      "source_finding": "Independent source missing or ambiguous: quote absent",
+      "source_check_seconds": 0.0003389000048628077
+    },
+    {
+      "id": "0e0a054d-7a1a-44b4-bee9-802dfe39e98b",
+      "excerpt_gate": "needs_review",
+      "source_span_gate": "abstained",
+      "attempts": 1,
+      "seconds": 6.969627099999343,
+      "prompt_tokens": [
+        1407
+      ],
+      "calculations": 0,
+      "source_finding": "Independent source missing or ambiguous: no catalog issuer identified in question",
+      "source_check_seconds": 4.5199994929134846e-05
+    },
+    {
+      "id": "2f4522f4-b038-44f2-a4c8-c6d2da8a1469",
+      "excerpt_gate": "needs_review",
+      "source_span_gate": "abstained",
+      "attempts": 1,
+      "seconds": 5.862878999992972,
+      "prompt_tokens": [
+        1867
+      ],
+      "calculations": 0,
+      "source_finding": "Independent source missing or ambiguous: no catalog issuer identified in question",
+      "source_check_seconds": 5.299999611452222e-05
+    },
+    {
+      "id": "64e47dd8-1fd5-4619-8a25-96df9903d995",
+      "excerpt_gate": "needs_review",
+      "source_span_gate": "abstained",
+      "attempts": 1,
+      "seconds": 10.268701100008911,
+      "prompt_tokens": [
+        2202
+      ],
+      "calculations": 0,
+      "source_finding": "Independent source missing or ambiguous: no catalog issuer identified in question",
+      "source_check_seconds": 0.00012509999214671552
+    },
+    {
+      "id": "6780ff0e-7014-47b3-b1ba-ac24d194daea",
+      "excerpt_gate": "abstained",
+      "source_span_gate": "abstained",
+      "attempts": 1,
+      "seconds": 10.086711900003138,
+      "prompt_tokens": [
+        1738
+      ],
+      "calculations": 0
+    },
+    {
+      "id": "8da30463-bbef-4afd-b350-47bf32880d8d",
+      "excerpt_gate": "needs_review",
+      "source_span_gate": "abstained",
+      "attempts": 1,
+      "seconds": 8.655144999996992,
+      "prompt_tokens": [
+        3445
+      ],
+      "calculations": 0,
+      "source_finding": "Independent source missing or ambiguous: no catalog issuer identified in question",
+      "source_check_seconds": 0.0001151999895228073
+    },
+    {
+      "id": "afc8ba65-7cf6-4d75-b3ca-7ba70ccd50b6",
+      "excerpt_gate": "needs_review",
+      "source_span_gate": "abstained",
+      "attempts": 1,
+      "seconds": 4.7677957999985665,
+      "prompt_tokens": [
+        1517
+      ],
+      "calculations": 0,
+      "source_finding": "Independent source missing or ambiguous: no catalog issuer identified in question",
+      "source_check_seconds": 5.099999543745071e-05
+    },
+    {
+      "id": "0ade9b87-1092-4c88-a040-09253cc72cc8",
+      "excerpt_gate": "invalid_output",
+      "source_span_gate": "invalid_output",
+      "attempts": 2,
+      "seconds": 13.567541600001277,
+      "prompt_tokens": [
+        1838,
+        1849
+      ],
+      "calculations": 0
+    },
+    {
+      "id": "823607e7-ac61-42c2-972e-a023a01dbc2c",
+      "excerpt_gate": "abstained",
+      "source_span_gate": "abstained",
+      "attempts": 1,
+      "seconds": 6.093524700001581,
+      "prompt_tokens": [
+        1629
+      ],
+      "calculations": 0
+    }
+  ],
+  "excerpt_gate": {
+    "abstained": 5,
+    "invalid_output": 3,
+    "needs_review": 12
+  },
+  "source_span_gate": {
+    "abstained": 17,
+    "invalid_output": 3
+  }
+}

@@ -13,10 +13,15 @@ def normalize(s):
 
 
 def align(passage, documents):
+    return align_normalized(passage, [(d.id, normalize(d.text)) for d in documents])
+
+
+def align_normalized(passage, documents):
     needle = normalize(passage)
     if len(needle) < 30:
         return {"status": "unresolved", "reason": "short or empty span"}
-    hits = [d.id for d in documents if needle in normalize(d.text)]
+    needle = f" {needle} "
+    hits = [doc_id for doc_id, text in documents if needle in f" {text} "]
     return {
         "status": "mapped" if len(hits) == 1 else "ambiguous" if hits else "unresolved",
         "locations": hits,
@@ -31,16 +36,21 @@ def mapping(catalog):
         s, d = load_index(Path(e["index"]))
         if s.accession != e["accession"]:
             raise ValueError("Accession mismatch in corpus inventory")
-        corpus.setdefault((e["ticker"], s.form), []).append((s, d))
+        normalized = [(doc.id, normalize(doc.text)) for doc in d]
+        corpus.setdefault((e["ticker"], s.form), []).append((s, normalized))
     results = []
     for r in records():
         for p in r["passages"]:
             candidates = corpus.get((r["ticker"], r["doc_type"]), [])
             matches = []
+            considered = 0
             for s, d in candidates:
                 if p.get("accession") and p["accession"] != s.accession:
                     continue
-                matches.extend(align(p["text"], d).get("locations", []))
+                if s.filed_on and r.get("year") and str(r["year"]) != s.filed_on[:4]:
+                    continue
+                considered += 1
+                matches.extend(align_normalized(p["text"], d).get("locations", []))
             results.append(
                 {
                     "record": r["id"],
@@ -51,9 +61,13 @@ def mapping(catalog):
                     else "ambiguous"
                     if matches
                     else "unresolved",
-                    "reason": "no issuer/form source"
-                    if not candidates
-                    else "normalized span search",
+                    "reason": (
+                        "normalized span search"
+                        if considered
+                        else "no matching filing year or accession"
+                        if candidates
+                        else "no issuer/form source"
+                    ),
                 }
             )
     return results

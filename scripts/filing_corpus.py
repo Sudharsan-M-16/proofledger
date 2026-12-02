@@ -1,4 +1,4 @@
-"""Rebuild a three-filing mirror corpus and report conservative gold mapping coverage."""
+"""Rebuild the pinned mirror corpus and report conservative gold mapping coverage."""
 
 from collections import Counter
 from pathlib import Path
@@ -28,6 +28,39 @@ FILINGS = [
     ),
 ]
 
+ADDITIONAL = [
+    (
+        "CTRA",
+        "Coterra Energy Inc.",
+        "0000858470",
+        "0000858470-25-000075",
+        "2025-02-25",
+        "cog-20241231",
+        "123f818194d99291c7ae0e3a9a8d60a9d91e9ca8d9590faa0112709b8ff74a04",
+    ),
+    (
+        "DVN",
+        "Devon Energy Corporation",
+        "0001090012",
+        "0000950170-25-022844",
+        "2025-02-19",
+        "dvn-20241231",
+        "b5d5f0b32cdf11aed28ab7148e590736e978780d9b0584958cb38634a3b3c3ae",
+    ),
+]
+
+
+def cache_mirror(file, mirror, sha):
+    if file.exists():
+        return
+    with urlopen(mirror, timeout=60) as response:
+        content = response.read()
+    if digest(content) != sha:
+        raise ValueError("Mirror version differs from pinned snapshot")
+    temporary = file.with_suffix(".download")
+    temporary.write_bytes(content)
+    temporary.replace(file)
+
 
 def main():
     prepare_filing(Path("data/raw"))
@@ -45,12 +78,7 @@ def main():
         mirror = (
             "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000200406/" + remote + ".html"
         )
-        if not file.exists():
-            with urlopen(mirror, timeout=60) as response:
-                content = response.read()
-            if digest(content) != sha:
-                raise ValueError("Mirror version differs from pinned snapshot")
-            file.write_bytes(content)
+        cache_mirror(file, mirror, sha)
         sources.append(
             (
                 "JNJ",
@@ -60,6 +88,34 @@ def main():
                     acc,
                     form,
                     end,
+                    file.as_posix(),
+                    sha,
+                    "pinned filing mirror",
+                    filed,
+                    official,
+                    mirror,
+                ),
+            )
+        )
+    for ticker, company, cik, accession, filed, stem, sha in ADDITIONAL:
+        compact = accession.replace("-", "")
+        official = (
+            f"https://www.sec.gov/Archives/edgar/data/{int(cik)}/{compact}/{stem}.htm"
+        )
+        mirror = (
+            f"https://cdn.yahoofinance.com/prod/sec-filings/{cik}/{compact}/{stem}.htm"
+        )
+        file = Path("data/raw") / f"{stem}.html"
+        cache_mirror(file, mirror, sha)
+        sources.append(
+            (
+                ticker,
+                Source(
+                    company,
+                    cik,
+                    accession,
+                    "10-K",
+                    "2024-12-31",
                     file.as_posix(),
                     sha,
                     "pinned filing mirror",
@@ -89,7 +145,7 @@ def main():
     rows = mapping(WORK / "catalog.json")
     save(WORK / "mappings.json", rows)
     save(
-        Path("results/filing-coverage.json"),
+        Path("results/filing-coverage-v2.json"),
         {
             "sources": entries,
             "passage_assignments": len(rows),

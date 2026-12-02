@@ -117,3 +117,25 @@ def test_partial_recall_and_sampling():
 def test_mapping(docs):
     assert align(docs[-1].text, docs)["status"] == "mapped"
     assert align(docs[-1].text, [docs[-1], docs[-1]])["status"] == "ambiguous"
+
+
+def test_rowspan_does_not_shift_quarterly_versus_year_to_date_columns(tmp_path):
+    from proofledger.study import digest
+
+    data = b"""
+        <table><thead>
+          <tr><th rowspan="2">Metric</th><th>Three months ended</th><th>Six months ended</th></tr>
+          <tr><th>June 30, 2024</th><th>June 30, 2024</th></tr>
+        </thead><tbody>
+          <tr><td>Revenue</td><td>20</td><td>35</td></tr>
+        </tbody></table>
+    """
+    path = tmp_path / "quarter.html"
+    path.write_bytes(data)
+    sources = parse(replace(SOURCE, file=str(path), sha256=digest(data), form="10-Q"))
+    cells = sources[0].cells
+    assert [(c.col, c.duration, c.value) for c in cells] == [
+        (1, "Three months ended", "20"),
+        (2, "Six months ended", "35"),
+    ]
+    assert {c.period for c in cells} == {"June 30, 2024"}
