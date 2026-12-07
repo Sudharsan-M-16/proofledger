@@ -1,0 +1,23 @@
+{
+  "commit": "e3d5e45",
+  "trial_counts": {
+    "development": 180,
+    "generation": 0
+  },
+  "schema": "CREATE TABLE trials(key TEXT PRIMARY KEY, split, qid, method, k, payload)",
+  "models": [
+    "6577803aa9a036369e481d648a2baebb381ebc6e897f2bb9a766a2aa7bfbc1cf"
+  ],
+  "trials_sha256": "b1e8befda8a702178656f4fb48991cb95808b33c03db48d6f01f961ec1437f57",
+  "inputs": {
+    "results/finrank-sample.json": "d55f216d28eadfb9232fe1266ccfacf1c6c47c9ec8df6f30b92c1bcaa7d06a43",
+    "results/retrieval-rows.json": "2d38617bab07fef4fb8f560c6c7bcff308e6b29025bedac6859d02f014fc766f",
+    "data/work/catalog-v3.json": "393c89cdc7c43281ecfcc7afbf7fa424263778778428375ab8b8fbc1a2ab8d0d",
+    "src/proofledger/generation.py": "ff4f75601a13876272a95a13f1d62486b9e4794cf795552c4f52cdf020a82d84",
+    "src/proofledger/benchcalc.py": "3b7d10a661ff0faea8e186268d7c0e4c1897bafeaee01d7ec1bec2d998e1799c",
+    "src/proofledger/qa.py": "668aafd46f276ade1a9b1a593c752aaaae1666428f0aab7eea05df0f85a7babc",
+    "RESEARCH_PROTOCOL.md": "0d0c6b5b0f54f8daa168a0960e444fecc8861f5c4f2ed42ab420ac9e2dfd66f2",
+    "data/work/review-answers-only/review.csv": "f2d02431b8731b6941c77ecb32d286687872ef27dd9f05310641311886c12e8b",
+    "data/work/review-answers-only/private-key.json": "77eb75c578cbd5828a9e6a142065d85e537bead1fe29ce9df900c3cf5d662440"
+  }
+}

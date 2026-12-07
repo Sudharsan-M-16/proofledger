@@ -13,6 +13,8 @@ from .filing import ACCESSION, MIRROR_URL, SEC_URL, SHA256
 NUMBER = re.compile(r"^\(?[-−+]?\d[\d,]*(?:\.\d+)?\)?%?$")
 YEAR = re.compile(r"\b(?:19|20)\d{2}\b")
 SPACE = re.compile(r"\s+")
+PROSE_XPATH = "//p[not(ancestor::table)] | //div[not(div or table or ancestor::table)]"
+TABLE_ROW_XPATH = "./tr|./tbody/tr|./thead/tr|./tfoot/tr"
 
 
 def clean(node):
@@ -22,7 +24,7 @@ def clean(node):
 def table_rows(table):
     """Return physical row numbers with their logical column positions."""
     occupied_until = {}
-    for row, tr in enumerate(table.xpath("./tr|./tbody/tr|./thead/tr|./tfoot/tr")):
+    for row, tr in enumerate(table.xpath(TABLE_ROW_XPATH)):
         fields = []
         col = 0
         for cell in tr.xpath("./td|./th"):
@@ -105,11 +107,7 @@ def parse(source: Source):
     root = html.fromstring(data)
     prefix = source.accession + "/" + source.sha256[:16]
     docs = []
-    for n, node in enumerate(
-        root.xpath(
-            "//p[not(ancestor::table)] | //div[not(div or table or ancestor::table)]"
-        )
-    ):
+    for n, node in enumerate(root.xpath(PROSE_XPATH)):
         text = clean(node)
         if len(text) >= 70:
             docs.append(Document(f"{prefix}/p{n}", text, []))

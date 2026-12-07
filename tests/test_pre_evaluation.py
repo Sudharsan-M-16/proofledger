@@ -27,6 +27,14 @@ def test_dom_crosses_html_blocks_and_reports_original_coordinates(tmp_path):
     assert hit["end_inclusive"]["xpath"] == "/html/body/div[2]"
     shape = index.structure(hit)
     assert shape["table_rows"] == 3 and shape["inline_xbrl_wrappers"]
+    prefix = f"{index.source.accession}/{index.source.sha256[:16]}"
+    overlap = index.retrievable_overlap(hit, {f"{prefix}/t0/r1", f"{prefix}/t0/r2"})
+    assert len(overlap["indexed_token_overlap"]) == 2
+    assert (
+        sum(overlap["indexed_token_overlap"].values()) + overlap["unmapped_tokens"]
+        == hit["tokens"]
+    )
+    assert overlap["unmapped_tokens"] > 0
     assert index.locate(quote.replace("-1250.50", "1250.50")) == []
     assert index.locate(quote.replace("$", "€")) == []
     assert index.locate(quote.replace("1250.50", "1250.05")) == []

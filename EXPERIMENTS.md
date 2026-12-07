@@ -91,3 +91,11 @@ Complete blinded binary labels, audit mappings across issuers, freeze the develo
 ## Reproducibility, references and assistance
 
 Use REPRODUCIBILITY.md for installation, raw-data manifests, live experiments and offline report regeneration. Exact derived artifacts are under results/. DATA_SOURCES.md lists primary references and terms. AI_ASSISTANCE.md explains what Codex authored and measured. Human-reviewed qualitative results and a final end-to-end effect estimate are pending.
+
+## December release diagnostics
+
+The six recovered DOM spans have 2,905 tokens. Of these, 39 lack an indexed block owner. Only one span has complete structural overlap. This measures source position coverage. Full-filing recall still requires validated mappings and a prespecified scoring rule.
+
+On identical Apple proposals, excerpt verification rejected 7/11 constructed corruptions and pinned-source verification rejected 11/11. Both accepted 2/2 clean cases. Annual Inline XBRL fact checks for Devon and Coterra matched the expected values. Wrong units and periods returned missing, and incorrect scale returned mismatch. These are controlled cases. Inline XBRL and rendered HTML represent the same disclosure. [Diagnostic records](results/release-diagnostics.json)
+
+The analyst run reproduced 12.87% Services growth and FY2024 consolidated gross, operating and net margins of 46.21%, 31.51% and 23.97%. Services operating income is unavailable in this workflow. [Analyst trace](results/analyst-apple.json)

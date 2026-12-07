@@ -1,0 +1,204 @@
+{
+  "stress": [
+    {
+      "case": "clean_lookup",
+      "corrupted": false,
+      "excerpt": null,
+      "source": null
+    },
+    {
+      "case": "clean_growth",
+      "corrupted": false,
+      "excerpt": null,
+      "source": null
+    },
+    {
+      "case": "changed_sign",
+      "corrupted": true,
+      "excerpt": null,
+      "source": "Source cell differs from excerpt"
+    },
+    {
+      "case": "changed_value",
+      "corrupted": true,
+      "excerpt": null,
+      "source": "Source cell differs from excerpt"
+    },
+    {
+      "case": "changed_scale",
+      "corrupted": true,
+      "excerpt": null,
+      "source": "Source cell differs from excerpt"
+    },
+    {
+      "case": "wrong_currency",
+      "corrupted": true,
+      "excerpt": "Company, statement, row, period or unit mismatch",
+      "source": "Source cell differs from excerpt"
+    },
+    {
+      "case": "wrong_issuer",
+      "corrupted": true,
+      "excerpt": "Company, statement, row, period or unit mismatch",
+      "source": "Source cell differs from excerpt"
+    },
+    {
+      "case": "invented_id",
+      "corrupted": true,
+      "excerpt": null,
+      "source": "Citation missing from source"
+    },
+    {
+      "case": "wrong_period",
+      "corrupted": true,
+      "excerpt": "Company, statement, row, period or unit mismatch",
+      "source": "Company, statement, row, period or unit mismatch"
+    },
+    {
+      "case": "wrong_metric",
+      "corrupted": true,
+      "excerpt": "Company, statement, row, period or unit mismatch",
+      "source": "Company, statement, row, period or unit mismatch"
+    },
+    {
+      "case": "missing_operand",
+      "corrupted": true,
+      "excerpt": "Operation or operand count mismatch",
+      "source": "Operation or operand count mismatch"
+    },
+    {
+      "case": "reversed_operands",
+      "corrupted": true,
+      "excerpt": "Company, statement, row, period or unit mismatch",
+      "source": "Company, statement, row, period or unit mismatch"
+    },
+    {
+      "case": "wrong_formula",
+      "corrupted": true,
+      "excerpt": "Operation or operand count mismatch",
+      "source": "Operation or operand count mismatch"
+    }
+  ],
+  "xbrl": [
+    {
+      "case": "annual",
+      "accession": "0000950170-25-022844",
+      "sha256": "b5d5f0b32cdf11aed28ab7148e590736e978780d9b0584958cb38634a3b3c3ae",
+      "origin": "pinned filing mirror",
+      "concept": "us-gaap:NetIncomeLoss",
+      "currency": "USD",
+      "expected": "2891000000",
+      "status": "matched",
+      "facts": [
+        {
+          "id": "F_f31562f2-0309-4176-854e-b7363dd9919f",
+          "context": "C_6609f848-6ceb-407c-bd79-3a4a58f2ae85",
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "value": "2891000000"
+        }
+      ]
+    },
+    {
+      "case": "wrong_unit",
+      "accession": "0000950170-25-022844",
+      "sha256": "b5d5f0b32cdf11aed28ab7148e590736e978780d9b0584958cb38634a3b3c3ae",
+      "origin": "pinned filing mirror",
+      "concept": "us-gaap:NetIncomeLoss",
+      "currency": "EUR",
+      "expected": "2891000000",
+      "status": "missing",
+      "facts": []
+    },
+    {
+      "case": "wrong_period",
+      "accession": "0000950170-25-022844",
+      "sha256": "b5d5f0b32cdf11aed28ab7148e590736e978780d9b0584958cb38634a3b3c3ae",
+      "origin": "pinned filing mirror",
+      "concept": "us-gaap:NetIncomeLoss",
+      "currency": "USD",
+      "expected": "2891000000",
+      "status": "missing",
+      "facts": []
+    },
+    {
+      "case": "wrong_scale",
+      "accession": "0000950170-25-022844",
+      "sha256": "b5d5f0b32cdf11aed28ab7148e590736e978780d9b0584958cb38634a3b3c3ae",
+      "origin": "pinned filing mirror",
+      "concept": "us-gaap:NetIncomeLoss",
+      "currency": "USD",
+      "expected": "2891000000000",
+      "status": "mismatch",
+      "facts": [
+        {
+          "id": "F_f31562f2-0309-4176-854e-b7363dd9919f",
+          "context": "C_6609f848-6ceb-407c-bd79-3a4a58f2ae85",
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "value": "2891000000"
+        }
+      ]
+    },
+    {
+      "case": "annual",
+      "accession": "0000858470-25-000075",
+      "sha256": "123f818194d99291c7ae0e3a9a8d60a9d91e9ca8d9590faa0112709b8ff74a04",
+      "origin": "pinned filing mirror",
+      "concept": "us-gaap:NetIncomeLoss",
+      "currency": "USD",
+      "expected": "1121000000",
+      "status": "matched",
+      "facts": [
+        {
+          "id": "f-404",
+          "context": "c-1",
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "value": "1121000000"
+        }
+      ]
+    },
+    {
+      "case": "wrong_unit",
+      "accession": "0000858470-25-000075",
+      "sha256": "123f818194d99291c7ae0e3a9a8d60a9d91e9ca8d9590faa0112709b8ff74a04",
+      "origin": "pinned filing mirror",
+      "concept": "us-gaap:NetIncomeLoss",
+      "currency": "EUR",
+      "expected": "1121000000",
+      "status": "missing",
+      "facts": []
+    },
+    {
+      "case": "wrong_period",
+      "accession": "0000858470-25-000075",
+      "sha256": "123f818194d99291c7ae0e3a9a8d60a9d91e9ca8d9590faa0112709b8ff74a04",
+      "origin": "pinned filing mirror",
+      "concept": "us-gaap:NetIncomeLoss",
+      "currency": "USD",
+      "expected": "1121000000",
+      "status": "missing",
+      "facts": []
+    },
+    {
+      "case": "wrong_scale",
+      "accession": "0000858470-25-000075",
+      "sha256": "123f818194d99291c7ae0e3a9a8d60a9d91e9ca8d9590faa0112709b8ff74a04",
+      "origin": "pinned filing mirror",
+      "concept": "us-gaap:NetIncomeLoss",
+      "currency": "USD",
+      "expected": "1121000000000",
+      "status": "mismatch",
+      "facts": [
+        {
+          "id": "f-404",
+          "context": "c-1",
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "value": "1121000000"
+        }
+      ]
+    }
+  ]
+}

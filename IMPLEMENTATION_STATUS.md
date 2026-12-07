@@ -35,3 +35,7 @@ The existing on-machine model is Mistral. The Qwen smoke test belongs to an earl
 The next human-dependent step is the binary blind review. Use data/work/review-final/review.csv on this machine once exported, or generate a fresh review directory with the command in REPRODUCIBILITY.md. Keep the key out of sight. The 60 held-out generation questions remain unscored. Raw benchmark data, model weights, operator contact details and review sheets are excluded from the private GitHub repository.
 
 See NEXT_STEPS.md for the sequence after scoring. Tests use fully offline fixtures after dependency installation. CI checks Windows and Ubuntu. Use the Actions tab for the current commit's outcome.
+
+## December 7 release checkpoint
+
+See COMPLETION_MATRIX.md and results/release-baseline.json. The analyst and API are outside the FinRank runner. Preflight still reports 79 pending labels over 180 development trials. The held-out roster remains sealed.

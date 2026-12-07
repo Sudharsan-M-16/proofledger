@@ -88,3 +88,7 @@ uv run python -m proofledger.scoring data/work/review-heldout --worksheet data/w
 The additional source manifest has a per-file receipt and expected SHA-256. `uv run python -m proofledger.corpus --offline` checks and indexes previously downloaded files without contacting the network. The development audit uses cached model proposals and writes the separate alignment review packet to `data/work/development-alignment-review.json`. Each entry contains candidate source locations and text, with a blank human decision. This packet is distinct from answer review.
 
 Run `uv run python scripts/pre_evaluation_alignment.py` to reproduce the DOM audit and build the local `dom-alignment-review.json` and `source-semantic-review.json` packets. Existing review packets are kept as the durable labels. These exploratory cases are separate from the 79-draft development freeze.
+
+## Release replay
+
+Run `uv run python scripts/release_diagnostics.py` with the filing catalog cached. This regenerates the measured overlap, analyst and controlled verification artifacts. After scoring the held-out answers, run `uv run python scripts/heldout_report.py` to render the final table. The report requires all 480 frozen slots and scores tied to their freeze.

@@ -8,7 +8,7 @@ from itertools import combinations
 import numpy as np
 from pathlib import Path
 
-from .generation import database, validate_heldout_review
+from .generation import database, heldout_progress, validate_heldout_review
 from .study import OUT, digest, records, save
 
 
@@ -262,4 +262,6 @@ if __name__ == "__main__":
         result["review_receipt"] = review_receipt(
             args.review, args.worksheet or args.review / "review.csv"
         )
+    elif args.split == "generation":
+        result["freeze_sha256"] = heldout_progress()["freeze_sha256"]
     save(args.output, result)

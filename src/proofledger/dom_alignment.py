@@ -3,12 +3,13 @@
 import re
 from array import array
 from bisect import bisect_right
+from functools import cached_property
 from pathlib import Path
 
 from lxml import html
 
 from .alignment import SURFACE, normalize_unicode, tokens
-from .evidence import Source
+from .evidence import PROSE_XPATH, TABLE_ROW_XPATH, Source
 from .study import digest
 
 POSITIONED = re.compile(
@@ -105,6 +106,59 @@ class FilingDOM:
     def text_at(self, location):
         start, stop = map(int, location["id"].rsplit("/", 1)[1].split("-"))
         return self.surface[self.starts[start] : self.ends[stop - 1]]
+
+    @cached_property
+    def structured_nodes(self):
+        prefix = f"{self.source.accession}/{self.source.sha256[:16]}"
+        nodes = {
+            node: f"{prefix}/p{i}"
+            for i, node in enumerate(self.root.xpath(PROSE_XPATH))
+        }
+        for table_number, table in enumerate(self.root.xpath("//table")):
+            nodes.update(
+                {
+                    row: f"{prefix}/t{table_number}/r{i}"
+                    for i, row in enumerate(table.xpath(TABLE_ROW_XPATH))
+                }
+            )
+        return nodes
+
+    def retrievable_overlap(self, location, indexed_ids):
+        """Count overlapping indexed blocks and tokens without an indexed owner."""
+        prefix, _, span = location["id"].rpartition("/dom/")
+        if prefix != f"{self.source.accession}/{self.source.sha256[:16]}":
+            raise ValueError("Locator belongs to a different source snapshot")
+        start, stop = map(int, span.split("-"))
+        if not 0 <= start < stop <= len(self.starts):
+            raise ValueError("Invalid source token range")
+        covered, unmapped = {}, 0
+        for position in range(start, stop):
+            first = bisect_right(self.node_starts, self.starts[position]) - 1
+            last = bisect_right(self.node_starts, self.ends[position] - 1) - 1
+            owners = []
+            for node in self.nodes[first : last + 1]:
+                parent = node.getparent()
+                if node.is_tail:
+                    parent = parent.getparent()
+                owner = next(
+                    (
+                        self.structured_nodes[el]
+                        for el in (parent, *parent.iterancestors())
+                        if el in self.structured_nodes
+                    ),
+                    None,
+                )
+                owners.append(owner)
+            if owners[0] in indexed_ids and len(set(owners)) == 1:
+                owner = owners[0]
+                covered[owner] = covered.get(owner, 0) + 1
+            else:
+                unmapped += 1
+        return {
+            "indexed_token_overlap": covered,
+            "unmapped_tokens": unmapped,
+            "total_tokens": stop - start,
+        }
 
     def structure(self, location):
         start, stop = map(int, location["id"].rsplit("/", 1)[1].split("-"))
