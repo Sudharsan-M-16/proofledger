@@ -47,6 +47,8 @@ class FundamentalsRequest(BaseModel):
 def ask(request: QuestionRequest):
     try:
         source, documents = load_index(Path("data/work/apple.json"))
+        if source.cik != APPLE.cik:
+            raise ValueError("The Apple index contains a different issuer")
         result = respond(source, documents, request.question, engine="rules")
         return {"id": ledger(LEDGER, result), **result}
     except (OSError, ValueError, ArithmeticError, sqlite3.Error):
@@ -57,10 +59,15 @@ def ask(request: QuestionRequest):
 def financial_metrics(request: FundamentalsRequest):
     accessions = {"DVN": "0000950170-25-022844", "CTRA": "0000858470-25-000075"}
     try:
-        sources = [
-            load_index(Path("data/work") / f"{accessions[ticker]}.json")[0]
-            for ticker in request.issuers
-        ]
+        sources = []
+        for ticker in request.issuers:
+            accession = accessions[ticker]
+            source, _ = load_index(Path("data/work") / f"{accession}.json")
+            if source.accession != accession:
+                raise HTTPException(
+                    503, "The requested filing index has inconsistent metadata"
+                )
+            sources.append(source)
         if len(sources) == 1:
             return fundamentals(sources[0], request.metric, request.start, request.end)
         return compare(sources, request.metric, request.start, request.end)

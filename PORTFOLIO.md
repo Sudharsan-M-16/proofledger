@@ -13,3 +13,5 @@ ProofLedger is a local financial evidence QA research system for reviewers, rese
 - Implemented controlled source-verification tests for wrong periods, units, citations and altered values, with selective replay of dependent calculations.
 
 Use personal wording only after independently reviewing and reproducing the components. Defer any quantified claim about grounded-answer improvement until blinded held-out scoring is complete. Interview prompts and their separate answer key are in learning/09_INTERVIEW_PREPARATION.md.
+
+For the extended demonstration, compare Devon and Coterra current ratios using the pinned 2024 filings. Show the dated current asset and liability fact IDs before revealing 1.0357 and 2.9234. Use the unavailable PP&E fact to explain a legitimate free cash flow abstention. [Financial traces](results/fundamentals-development.json)

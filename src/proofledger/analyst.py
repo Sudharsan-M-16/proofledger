@@ -37,6 +37,16 @@ def comparison(source, years):
                 "reason": "Missing or ambiguous source cell",
                 "formula": formula,
             }
+        if (
+            operation != "growth"
+            and len({(cell.table, cell.period, cell.duration) for cell in operands})
+            != 1
+        ):
+            return {
+                "status": "unavailable",
+                "reason": "Operands do not share a statement and reporting period",
+                "formula": formula,
+            }
         if operation in {"margin", "growth"}:
             denominator = operands[0] if operation == "growth" else operands[1]
             if magnitude(denominator) <= 0:
@@ -75,7 +85,9 @@ def comparison(source, years):
             [
                 c
                 for c in year_cells
-                if c.period == total.period and c.row == "Gross margin"
+                if c.table == total.table
+                and c.period == total.period
+                and c.row == "Gross margin"
             ]
             if total
             else []

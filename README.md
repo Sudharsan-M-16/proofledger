@@ -35,3 +35,5 @@ Across 119 held-out FinRank questions on the 5,230-passage curated pool, mean Re
 ## Local analyst demonstration
 
 Run `uv run proofledger ingest` and `uv run python -m proofledger.analyst 2023 2024` to reproduce the source-linked growth and margins. For the optional API, run `uv sync --locked --extra api` then `uv run --extra api python -m proofledger.api`. Open http://127.0.0.1:8765/docs and submit `{"years":[2023,2024]}` to POST /analysis. [Release completion matrix](COMPLETION_MATRIX.md)
+
+The development reranking study measured six conditions and found that reranking reduced hybrid Recall@10 on the 20-question sample. The original pooled generation study awaits 79 blinded labels. Complete-filing recall awaits validated passage groups. [Measured results](EXPERIMENTS.md) · [Scope and release gates](COMPLETION_MATRIX.md)

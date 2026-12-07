@@ -28,3 +28,18 @@ def test_analyst_api_uses_offline_verified_fixture(tmp_path, monkeypatch):
         assert client.get("/runs/" + "0" * 32).status_code == 404
         assert client.get("/runs/invalid").status_code == 422
         assert "/analysis" in client.get("/openapi.json").json()["paths"]
+
+
+def test_api_rejects_misfiled_accession(monkeypatch):
+    source = Source(**json.loads(Path("fixtures/source.json").read_text()))
+    monkeypatch.setattr(api, "load_index", lambda path: (source, []))
+    with TestClient(api.app) as client:
+        response = client.post(
+            "/fundamentals",
+            json={
+                "issuers": ["DVN"],
+                "metric": "current_ratio",
+                "end": "2024-12-31",
+            },
+        )
+    assert response.status_code == 503
