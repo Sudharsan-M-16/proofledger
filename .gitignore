@@ -8,3 +8,9 @@ data/vendor/
 data/models/
 data/work/
 .env
+.env.*
+/results/scored.json
+/results/generation-freeze.json
+/results/heldout-progress.json
+/results/heldout-scored.json
+/results/heldout-report.md

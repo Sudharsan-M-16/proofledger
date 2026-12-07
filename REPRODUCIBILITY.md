@@ -3,9 +3,9 @@
 Run from the checkout root using Python 3.12, uv and Git. Dependency versions are locked in uv.lock. Raw data, downloaded models, indexes, trial databases and private review files live in ignored directories.
 
 ~~~powershell
-uv sync --locked
-uv run --offline ruff check .
-uv run --offline pytest -q
+uv sync --locked --extra api
+uv run --offline --locked --extra api ruff check .
+uv run --offline --locked --extra api pytest -q
 uv run --offline proofledger index --source fixtures/source.json --output data/work/offline.json
 uv run --offline proofledger ask "What were Apple's FY2024 Services net sales?" --index data/work/offline.json --engine rules
 uv run --offline proofledger report
@@ -56,16 +56,18 @@ uv run python -m proofledger.generation --blind data/work/review-new --answered-
 
 Every completed trial commits immediately in data/work/generation.sqlite3. Repeating the exact configuration skips recorded trials, including recorded runtime failures. The span pilot resumes from data/work/span-pilot and requires the original BM25 calculator development trials. Use a new output directory for each blind export. Fill correct and fully_supported in review.csv using 0 or 1. The compact export retains all trials for scoring. Use a full export for optional abstention labels. Hide private-key.json during review. Source and candidate text stay local. Follow RESEARCH_PROTOCOL.md for the rubric.
 
-~~~powershell
-uv run python -m proofledger.scoring data/work/review-new
-uv run python scripts/freeze_generation.py
-~~~
-
-Read results/generation-freeze.json, then substitute the selected retriever and K into `uv run python -m proofledger.generation --split generation --base RETRIEVER --k K --methods memory bm25 dense hybrid calculator excerpt independent gold`. Run the matched top-3/top-10 development comparison before the freeze. Full-filing source verification requires an adequate catalog and evidence coverage. Preserve the freeze and the original artifacts when proposing a changed protocol.
+For the existing study, preserve the original 180 trials and prepared worksheet. Use the sequence below to score and freeze the original development comparison.
 
 ### Current review and held-out sequence
 
-The prepared browser page is `data/work/review-answers-only/review.html`. Rebuild it with `uv run python -m proofledger.review_workbench data/work/review-answers-only`. Open it locally, review the 79 drafts, and export `review.completed.csv` into the same directory. Keep the private key outside the review view. If you review using the original CSV instead, save the completed copy under the same new name. Resolve blank binary labels after adjudication. Notes survive export. The [scoring practice cases](learning/exercises/README.md) use independent examples.
+The current study requires the original local `data/work/generation.sqlite3` and `data/work/review-answers-only/` export. A fresh public checkout has the study code and roster. To resume this exact run on another machine, restore the original private files and pinned inputs from authorized local storage. Keep review keys separate from the review view.
+
+~~~powershell
+uv run --locked python -m proofledger.review_workbench data/work/review-answers-only
+Invoke-Item data/work/review-answers-only/review.html
+~~~
+
+Review the 79 drafts and export `review.completed.csv` into the same directory. For CSV review, save a separate completed copy under that name. Resolve blank binary labels after adjudication. Notes survive export. The [scoring practice cases](learning/exercises/README.md) use independent examples.
 
 To check the worksheet, recall the number of outstanding labels, and validate the 180-trial assignment without starting Ollama or freezing anything, run:
 
@@ -73,17 +75,24 @@ To check the worksheet, recall the number of outstanding labels, and validate th
 ./scripts/run_after_review.ps1 -Preflight
 ~~~
 
+Preflight prints `ready_to_freeze`. Proceed once it is `true` and `pending` is zero. A successful command exit only means that the preflight ran.
+
 With Ollama running and the expanded catalog built, execute the following from the repository root after review:
 
 ~~~powershell
 ./scripts/run_after_review.ps1
 ~~~
 
-Prerequisites are the expanded filing catalog, original development trial database, FinRank release, pinned retrieval results, completed review and the matching local Ollama model. The script scores development, freezes the selected configuration, and resumes the 60 held-out questions. For a completed development CSV saved elsewhere use `-Worksheet PATH`. The verifier conditions replay each saved calculator proposal. Failures and abstentions occupy trial slots. Rerun the same command after interruption to reuse finished slots. Inspect the validated count at any time with `uv run python -m proofledger.generation --progress`. The 480-slot completion gate writes `results/heldout-progress.json` and enables export under `data/work/review-heldout`. Existing review files are preserved. After reviewing the separate held-out batch, aggregate those outcomes with:
+Prerequisites are the expanded catalog at `data/work/catalog-v3.json` and its pinned indexes and snapshots, original development trial database, FinRank release, pinned retrieval results, completed review and the matching local Ollama model. The script scores development, freezes the selected configuration, and runs the 60 held-out questions. For a completed development CSV saved elsewhere use `-Worksheet PATH` for preflight and execution. The verifier conditions replay each saved calculator proposal. Failures and abstentions occupy trial slots. Rerun the same command after interruption to reuse finished slots. After a freeze exists, inspect the validated count with `uv run --locked python -m proofledger.generation --split generation --progress`. The 480-slot completion gate writes `results/heldout-progress.json` and enables export under `data/work/review-heldout`. Existing review files are preserved.
+
+Open `data/work/review-heldout/review.html` locally, complete the separate blinded review and save `review.completed.csv` in that directory. Aggregate and render the held-out outcomes with:
 
 ~~~powershell
-uv run python -m proofledger.scoring data/work/review-heldout --worksheet data/work/review-heldout/review.completed.csv --split generation --expected-trials 480 --output results/heldout-scored.json
+uv run --locked python -m proofledger.scoring data/work/review-heldout --worksheet data/work/review-heldout/review.completed.csv --split generation --expected-trials 480 --output results/heldout-scored.json
+uv run --locked python scripts/heldout_report.py
 ~~~
+
+The report requires all 480 frozen slots and scores tied to their freeze. The generated report, freeze, progress and score files under `results/` are ignored by Git. Preserve them alongside the original local records.
 
 The additional source manifest has a per-file receipt and expected SHA-256. `uv run python -m proofledger.corpus --offline` checks and indexes previously downloaded files without contacting the network. The development audit uses cached model proposals and writes the separate alignment review packet to `data/work/development-alignment-review.json`. Each entry contains candidate source locations and text, with a blank human decision. This packet is distinct from answer review.
 
@@ -91,7 +100,7 @@ Run `uv run python scripts/pre_evaluation_alignment.py` to reproduce the DOM aud
 
 ## Release replay
 
-Run `uv run python scripts/release_diagnostics.py` with the filing catalog cached. This regenerates the measured overlap, analyst and controlled verification artifacts. After scoring the held-out answers, run `uv run python scripts/heldout_report.py` to render the final table. The report requires all 480 frozen slots and scores tied to their freeze.
+Run `uv run python scripts/release_diagnostics.py` with the filing catalog cached. This regenerates the measured overlap, analyst and controlled verification artifacts.
 
 ## Versioned development follow-up
 

@@ -9,10 +9,10 @@ ProofLedger answers financial questions with a trace from each operand to its fi
 Install Python 3.12 and uv. The first dependency installation requires network access. After installation these commands use the transcription packaged with the repository.
 
 ~~~powershell
-uv sync --locked
+uv sync --locked --extra api
 uv run --offline proofledger index --source fixtures/source.json --output data/work/offline.json
 uv run --offline proofledger ask "What was Apple's Services net sales growth from FY2023 to FY2024?" --index data/work/offline.json --engine rules
-uv run --offline pytest -q
+uv run --offline --locked --extra api pytest -q
 ~~~
 
 The result is 12.87%. The JSON includes stable citations, normalized operands, rounding and a run ID for `proofledger trace ID`. Run `proofledger ingest`, then `proofledger index`, to use the complete Apple filing. Omit `--engine rules` to use local Ollama. General questions can produce reviewable drafts; fully automatic acceptance covers a narrow set of annual Apple lookups and growth questions.
@@ -37,3 +37,5 @@ Across 119 held-out FinRank questions on the 5,230-passage curated pool, mean Re
 Run `uv run proofledger ingest` and `uv run python -m proofledger.analyst 2023 2024` to reproduce the source-linked growth and margins. For the optional API, run `uv sync --locked --extra api` then `uv run --extra api python -m proofledger.api`. Open http://127.0.0.1:8765/docs and submit `{"years":[2023,2024]}` to POST /analysis. [Release completion matrix](COMPLETION_MATRIX.md)
 
 The development reranking study measured six conditions and found that reranking reduced hybrid Recall@10 on the 20-question sample. The original pooled generation study awaits 79 blinded labels. Complete-filing recall awaits validated passage groups. [Measured results](EXPERIMENTS.md) · [Scope and release gates](COMPLETION_MATRIX.md)
+
+The public repository presents a research prototype and its measured development diagnostics. Benchmark downloads, model weights, blind review files and study outputs stay local. ProofLedger has no project-wide open-source license. Consult the source manifest for terms governing third-party material and noncommercial FinRank use. [Source and redistribution manifest](DATA_SOURCES.md)
