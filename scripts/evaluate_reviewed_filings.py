@@ -1,7 +1,9 @@
 """Score full-filing BM25 only against a prospectively supplied reviewed roster."""
 
 import argparse
+import csv
 import json
+from collections import Counter
 from pathlib import Path
 from time import perf_counter
 
@@ -11,15 +13,66 @@ from proofledger.retrieval import Sparse
 from proofledger.study import save
 
 
-def evaluate(catalog, roster):
-    rows = json.loads(roster.read_text(encoding="utf8"))
+def reviewed_assignments(packet, worksheet):
+    cases = {row["assignment"]: row for row in json.loads(packet.read_bytes())}
+    with worksheet.open(encoding="utf-8-sig", newline="") as handle:
+        decisions = list(csv.DictReader(handle))
+    if (
+        len(cases) != 38
+        or len(decisions) != 38
+        or {r["assignment"] for r in decisions} != cases.keys()
+    ):
+        raise ValueError("Keep every original development assignment exactly once")
+    for row in decisions:
+        case = cases[row["assignment"]]
+        decision = row["decision"].strip().lower() or "unreviewed"
+        ids = row["selected_block_ids"].split()
+        if row["question"] != case["question"] or row["status"] != case["status"]:
+            raise ValueError("Worksheet differs from the original assignment")
+        if decision not in {
+            "validated",
+            "rejected",
+            "ambiguous",
+            "unresolved",
+            "unreviewed",
+        }:
+            raise ValueError(f"Unknown mapping decision for {row['assignment']}")
+        if decision != "unreviewed" and not row["notes"].strip():
+            raise ValueError(f"Explain the mapping decision for {row['assignment']}")
+        if bool(ids) != (decision == "validated") or len(ids) != len(set(ids)):
+            raise ValueError(
+                f"Provide distinct verified block IDs only for validated rows: {row['assignment']}"
+            )
+        accessions = {block.split("/", 1)[0] for block in ids}
+        if ids and len(accessions) != 1:
+            raise ValueError(
+                f"Verified blocks must belong to one pinned filing: {row['assignment']}"
+            )
+        yield {
+            "id": row["assignment"],
+            "decision": decision,
+            "question": case["question"],
+            "gold_groups": [ids],
+        }
+
+
+def evaluate(catalog, roster, worksheet=None):
+    rows = (
+        list(reviewed_assignments(roster, worksheet))
+        if worksheet
+        else json.loads(roster.read_text(encoding="utf8"))
+    )
     if not rows or len({row["id"] for row in rows}) != len(rows):
         raise ValueError("Supply a nonempty roster with unique question IDs")
     eligible = [r for r in rows if r.get("decision") == "validated"]
     summary = {
         "selected": len(rows),
         "evaluated": len(eligible),
-        "recall@10": None,
+        "unit": "development evidence assignment" if worksheet else "question",
+        "decisions": dict(Counter(row.get("decision") or "unreviewed" for row in rows)),
+        "validation_coverage": len(eligible) / len(rows),
+        **{f"recall@{k}": None for k in (3, 5, 10)},
+        "coverage_sensitive_recall@10": None,
         "rows": [],
     }
     if not eligible:
@@ -52,7 +105,12 @@ def evaluate(catalog, roster):
             for k in (3, 5, 10)
         }
         summary["rows"].append({"id": row["id"], "seconds": elapsed, **metrics})
-    summary["recall@10"] = sum(r["recall@10"] for r in summary["rows"]) / len(eligible)
+    for k in (3, 5, 10):
+        key = f"recall@{k}"
+        summary[key] = sum(r[key] for r in summary["rows"]) / len(eligible)
+    summary["coverage_sensitive_recall@10"] = (
+        summary["recall@10"] * summary["validation_coverage"]
+    )
     return summary
 
 
@@ -61,5 +119,10 @@ if __name__ == "__main__":
     p.add_argument("roster", type=Path)
     p.add_argument("output", type=Path)
     p.add_argument("--catalog", type=Path, default=Path("data/work/catalog-v3.json"))
+    p.add_argument(
+        "--worksheet",
+        type=Path,
+        help="Evaluate the development mapping CSV against its packet",
+    )
     a = p.parse_args()
-    save(a.output, evaluate(a.catalog, a.roster))
+    save(a.output, evaluate(a.catalog, a.roster, a.worksheet))

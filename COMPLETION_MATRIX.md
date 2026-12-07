@@ -3,9 +3,9 @@
 | Gate | Implemented or measured scope | Remaining work |
 |---|---|---|
 | A. Document engineering | Pinned snapshots, merged headers and DOM coordinates verified by parser tests | Complex layouts and ambiguous units need validation |
-| B. Testing | Local pytest, Ruff, offline demo and API integration | Hosted CI for the local release candidate awaits publication |
+| B. Testing | Local pytest, Ruff, offline demo and API integration. GitHub Actions tests Windows and Ubuntu on published commits | Consult the Actions run for the published revision |
 | C. Financial operations | Apple growth, gross profit and consolidated margins. Current ratio, working capital and long-term debt-to-equity verified on Devon and Coterra. Free cash flow abstains without eligible PP&E facts | Broader metric and issuer coverage remains unevaluated |
-| D. Evidence mapping | Eight unique exact development proposals and six DOM-to-index overlap traces. The local packet covers 30 flagged assignments | 28 unresolved, two ambiguous and zero human-validated mappings |
+| D. Evidence mapping | Eight unique exact development proposals and six DOM-to-index overlap traces. The local packet covers all 38 assignments | 28 unresolved, two ambiguous and zero human-validated mappings |
 | E. Retrieval | Paired pooled retrieval results on 119 questions and six base/reranked conditions on 20 development questions | Full-filing recall needs human-validated groups |
 | F. Verification | Matched structured stress test and two-issuer XBRL diagnostic | Semantic support and broader issuer coverage need evaluation |
 | G. Research protocol | Eight conditions with freeze, resume, paired replay and scoring gates | Development labels before model selection |

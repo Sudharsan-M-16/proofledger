@@ -77,6 +77,8 @@ To check the worksheet, recall the number of outstanding labels, and validate th
 
 Preflight prints `ready_to_freeze`. Proceed once it is `true` and `pending` is zero. A successful command exit only means that the preflight ran.
 
+Check the pinned study assets and the locally served model separately with `uv run --locked python scripts/freeze_generation.py --check-environment`. This only reads the study inputs and Ollama metadata. The freeze checks the original development trial and worksheet fingerprints before recording the selected configuration. A completed frozen run can regenerate a missing review export without inference.
+
 With Ollama running and the expanded catalog built, execute the following from the repository root after review:
 
 ~~~powershell
@@ -92,7 +94,7 @@ uv run --locked python -m proofledger.scoring data/work/review-heldout --workshe
 uv run --locked python scripts/heldout_report.py
 ~~~
 
-The report requires all 480 frozen slots and scores tied to their freeze. The generated report, freeze, progress and score files under `results/` are ignored by Git. Preserve them alongside the original local records.
+The report requires all 480 frozen slots and scores tied to their freeze. It renders the table, chart, paired intervals and prior research narrative. The generated report and chart, freeze, progress and score files under `results/` are ignored by Git. Preserve them alongside the original local records.
 
 The additional source manifest has a per-file receipt and expected SHA-256. `uv run python -m proofledger.corpus --offline` checks and indexes previously downloaded files without contacting the network. The development audit uses cached model proposals and writes the separate alignment review packet to `data/work/development-alignment-review.json`. Each entry contains candidate source locations and text, with a blank human decision. This packet is distinct from answer review.
 
@@ -116,4 +118,4 @@ The loopback API adds POST /ask for the existing rule-based Apple workflow and P
 
 For the separate full-filing study, provide a prespecified JSON roster to scripts/evaluate_reviewed_filings.py. Each row needs a unique id and a decision. Validated rows also need question and gold_groups. Each group is the complete list of required indexed block IDs for one gold evidence span. A span is recovered only when all of its blocks are within K. Zero validated rows yield a null recall value.
 
-Run `uv run --locked python scripts/adjudication_packet.py` to generate the local 30-case packet and decision worksheet under data/work. The JSON includes benchmark excerpts, filing context, automatic candidates and ranked inspection leads. In the CSV record validated, ambiguous or unresolved, list the verified block IDs where applicable, and explain the period and metric in notes. Existing decision files are preserved. An inspection lead is insufficient for validation.
+Run `uv run --locked python scripts/adjudication_packet.py` to generate the local 38-case version 2 packet and decision worksheet under `data/work`. Keep the original and save decisions separately as described in [Human tasks](HUMAN_TASKS.md). The evaluator accepts the worksheet directly and reports validation coverage and assignment-level retrieval metrics. Recall is unavailable without human-validated mappings.

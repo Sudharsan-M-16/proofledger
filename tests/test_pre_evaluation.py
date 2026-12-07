@@ -37,7 +37,9 @@ def test_dom_crosses_html_blocks_and_reports_original_coordinates(tmp_path):
     assert overlap["unmapped_tokens"] > 0
     existing = {f"{prefix}/t0/r1", f"{prefix}/t0/r2"}
     supplements = {document.id for document in index.supplements(existing)}
-    assert index.retrievable_overlap(hit, existing | supplements)["unmapped_tokens"] == 0
+    assert (
+        index.retrievable_overlap(hit, existing | supplements)["unmapped_tokens"] == 0
+    )
     assert index.locate(quote.replace("-1250.50", "1250.50")) == []
     assert index.locate(quote.replace("$", "€")) == []
     assert index.locate(quote.replace("1250.50", "1250.05")) == []
@@ -117,6 +119,9 @@ def test_partial_frozen_run_cannot_export_or_score(tmp_path, monkeypatch):
     metrics = scoring.score(exported, expected_trials=480, expected_split="generation")
     assert metrics["generation/memory/3"]["n"] == 60
     assert metrics["generation/memory/3"]["grounded"] == 0
+    assert metrics["generation/memory/3"]["abstention_rate"] == 1
+    assert metrics["generation/memory/3"]["citation_precision"] is None
+    assert metrics["generation/memory/3"]["performance"]["seconds"]["mean"] is None
     with generation.database() as db:
         db.execute(
             "UPDATE trials SET payload=? WHERE key=?",

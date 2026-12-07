@@ -22,17 +22,26 @@ if ($Preflight) {
     Invoke-ProofLedgerPython -m proofledger.scoring $ReviewDirectory --worksheet $Worksheet --preflight
     return
 }
-if (-not (Test-Path -LiteralPath $freezePath)) {
-    Invoke-ProofLedgerPython -m proofledger.scoring $ReviewDirectory --worksheet $Worksheet --expected-trials 180 --split development
-    Invoke-ProofLedgerPython scripts/freeze_generation.py --catalog data/work/catalog-v3.json
-}
-$freeze = Get-Content -Raw -LiteralPath $freezePath | ConvertFrom-Json
-Invoke-ProofLedgerPython -m proofledger.generation --split generation --base $freeze.retriever --k $freeze.k --methods memory bm25 dense hybrid calculator excerpt independent gold
-Invoke-ProofLedgerPython -m proofledger.generation --split generation --progress
-if (-not (Test-Path -LiteralPath $HeldoutReviewDirectory)) {
-    Invoke-ProofLedgerPython -m proofledger.generation --split generation --blind $HeldoutReviewDirectory --answered-only
-}
-Invoke-ProofLedgerPython -m proofledger.generation --split generation --validate-review $HeldoutReviewDirectory
-if (-not (Test-Path -LiteralPath (Join-Path $HeldoutReviewDirectory 'review.html'))) {
-    Invoke-ProofLedgerPython -m proofledger.review_workbench $HeldoutReviewDirectory
+$lockPath = Join-Path (Get-Location) 'data/work/run-after-review.lock'
+$studyLock = [System.IO.File]::Open($lockPath, 'OpenOrCreate', 'ReadWrite', 'None')
+try {
+    if (-not (Test-Path -LiteralPath $freezePath)) {
+        Invoke-ProofLedgerPython -m proofledger.scoring $ReviewDirectory --worksheet $Worksheet --expected-trials 180 --split development
+        Invoke-ProofLedgerPython scripts/freeze_generation.py --catalog data/work/catalog-v3.json
+    }
+    $freeze = Get-Content -Raw -LiteralPath $freezePath | ConvertFrom-Json
+    $progress = Invoke-ProofLedgerPython -c 'import json; from proofledger.generation import heldout_progress; print(json.dumps(heldout_progress()))' | ConvertFrom-Json
+    if (-not $progress.complete) {
+        Invoke-ProofLedgerPython -m proofledger.generation --split generation --base $freeze.retriever --k $freeze.k --methods memory bm25 dense hybrid calculator excerpt independent gold
+    }
+    Invoke-ProofLedgerPython -m proofledger.generation --split generation --progress
+    if (-not (Test-Path -LiteralPath $HeldoutReviewDirectory)) {
+        Invoke-ProofLedgerPython -m proofledger.generation --split generation --blind $HeldoutReviewDirectory --answered-only
+    }
+    Invoke-ProofLedgerPython -m proofledger.generation --split generation --validate-review $HeldoutReviewDirectory
+    if (-not (Test-Path -LiteralPath (Join-Path $HeldoutReviewDirectory 'review.html'))) {
+        Invoke-ProofLedgerPython -m proofledger.review_workbench $HeldoutReviewDirectory
+    }
+} finally {
+    $studyLock.Dispose()
 }

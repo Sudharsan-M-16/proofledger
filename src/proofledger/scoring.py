@@ -118,6 +118,8 @@ def score(review_dir, worksheet=None, expected_trials=None, expected_split=None)
             )
         }
     groups = {}
+    telemetry = {}
+    numerical = {}
     assessed_splits = {runs[key][0] for key in mapping.values()}
     if expected_split and assessed_splits != {expected_split}:
         raise ValueError("Review assignment has the wrong split")
@@ -171,6 +173,30 @@ def score(review_dir, worksheet=None, expected_trials=None, expected_split=None)
             supported_citations,
             abstention_label,
         )
+        numeric_label = row.get("numerical_correct", "")
+        if numeric_label:
+            if not answered or numeric_label not in ("0", "1"):
+                raise ValueError(
+                    "Numerical correctness labels apply only to answered drafts and must be binary"
+                )
+            numerical.setdefault((split, method, k), []).append(int(numeric_label))
+        attempts = run.get("attempts", [])
+        performance = telemetry.setdefault((split, method, k), [])
+        if attempts:
+            performance.append(
+                {
+                    "seconds": sum(attempt["seconds"] for attempt in attempts)
+                    + run.get("verification_seconds", 0)
+                    if all(attempt.get("seconds") is not None for attempt in attempts)
+                    else None,
+                    **{
+                        key: sum(attempt[key] for attempt in attempts)
+                        if all(attempt.get(key) is not None for attempt in attempts)
+                        else None
+                        for key in ("prompt_tokens", "output_tokens")
+                    },
+                }
+            )
     metrics = {}
     for (split, method, k), group in groups.items():
         entries = list(group.values())
@@ -178,6 +204,23 @@ def score(review_dir, worksheet=None, expected_trials=None, expected_split=None)
         total_citations = sum(row[5] for row in entries)
         all_citations_reviewed = all(row[6] is not None for row in entries if row[5])
         abstained = [row[7] for row in entries if row[4] == "abstained"]
+        performance = telemetry[(split, method, k)]
+        statuses = Counter(row[4] for row in entries)
+        numeric_labels = numerical.get((split, method, k), [])
+        baseline = groups.get((split, "calculator", k), {})
+        valid_drafts = (
+            [qid for qid, value in baseline.items() if value[3]]
+            if method in {"excerpt", "independent"} and group.keys() == baseline.keys()
+            else []
+        )
+        rejected = sum(group[qid][4] == "abstained" for qid in valid_drafts)
+        performance_summary = {}
+        for key in ("seconds", "prompt_tokens", "output_tokens"):
+            values = [item[key] for item in performance if item[key] is not None]
+            performance_summary[key] = {
+                "n": len(values),
+                "mean": float(np.mean(values)) if values else None,
+            }
         metrics[f"{split}/{method}/{k}"] = dict(
             n=len(a),
             coverage=float(a[:, 0].mean()),
@@ -187,7 +230,17 @@ def score(review_dir, worksheet=None, expected_trials=None, expected_split=None)
             conditional_accuracy=float(a[:, 1].sum() / a[:, 0].sum())
             if a[:, 0].sum()
             else None,
-            statuses=dict(Counter(row[4] for row in entries)),
+            unsupported_answer_rate=float((a[:, 0] - a[:, 2]).mean()),
+            abstention_rate=statuses["abstained"] / len(a),
+            runtime_failure_rate=statuses["runtime_failure"] / len(a),
+            numerical_accuracy=sum(numeric_labels) / len(numeric_labels)
+            if numeric_labels
+            else None,
+            numerical_reviewed=len(numeric_labels),
+            false_rejection_rate=rejected / len(valid_drafts) if valid_drafts else None,
+            false_rejection_denominator=len(valid_drafts),
+            performance=performance_summary,
+            statuses=dict(statuses),
             citations=total_citations,
             citation_precision=sum(row[6] or 0 for row in entries) / total_citations
             if total_citations and all_citations_reviewed

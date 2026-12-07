@@ -122,6 +122,14 @@ def test_review_page_keeps_labels_and_does_not_include_assignment(
     assert "secret-configuration" not in page
     assert page.count("</script>") == 1
     assert '"correct": "1"' in page and '"notes": "wrong year"' in page
+    backup = tmp_path / "partial.csv"
+    backup.write_bytes(file.read_bytes().replace(b"wrong year", b"saved at break"))
+    recovered = review_workbench.render(file, backup)
+    assert '"notes": "saved at break"' in recovered
+    assert b"wrong year" in file.read_bytes()
+    backup.write_bytes(backup.read_bytes().replace(b"neutral", b"substituted"))
+    with pytest.raises(ValueError, match="changed the original"):
+        review_workbench.render(file, backup)
 
 
 def test_stale_freeze_stops_before_loading_benchmark(tmp_path, monkeypatch):

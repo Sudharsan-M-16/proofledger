@@ -29,6 +29,7 @@ Across 119 held-out FinRank questions on the 5,230-passage curated pool, mean Re
 - [Architecture and trace walkthrough](ARCHITECTURE.md)
 - [Reproduction and resume commands](REPRODUCIBILITY.md)
 - [Research protocol](RESEARCH_PROTOCOL.md) and [original master plan](docs/research-plan.md)
+- [Human research and learning handoff](HUMAN_TASKS.md)
 - [Learning path](learning/00_START_HERE.md) and [independent exercises](learning/exercises/README.md)
 - [Portfolio demonstration](PORTFOLIO.md), [source terms](DATA_SOURCES.md), and [limitations](LIMITATIONS.md)
 

@@ -63,12 +63,11 @@ def database():
     return db
 
 
-def freeze_inputs(catalog_file=None):
+def freeze_inputs(catalog_file=None, *, include_scores=True):
     """Identify the data, inference, scoring and source inventory used by a freeze."""
     catalog_file = catalog_file or WORK / "catalog.json"
     paths = [
         OUT / "finrank-sample.json",
-        OUT / "scored.json",
         OUT / "retrieval-rows.json",
         catalog_file,
         Path("uv.lock"),
@@ -78,12 +77,24 @@ def freeze_inputs(catalog_file=None):
         VENDOR / "FinRank.jsonl",
         VENDOR / "baselines/splits.json",
     ]
+    if include_scores:
+        paths.append(OUT / "scored.json")
     catalog = json.loads(catalog_file.read_text())
-    for index in sorted({Path(entry["index"]) for entry in catalog}):
+    for entry in catalog:
+        index = Path(entry["index"])
         paths.append(index)
-        snapshot = json.loads(index.read_text(encoding="utf8"))["source"]["file"]
-        if Path(snapshot).exists():
-            paths.append(Path(snapshot))
+        source = json.loads(index.read_text(encoding="utf8"))["source"]
+        snapshot = Path(source["file"])
+        if (source["accession"], source["sha256"]) != (
+            entry["accession"],
+            entry["sha256"],
+        ):
+            raise ValueError(f"Index and catalog disagree: {index}")
+        if not snapshot.is_file() or digest(snapshot.read_bytes()) != source["sha256"]:
+            raise ValueError(
+                f"Pinned filing snapshot is missing or changed: {snapshot}"
+            )
+        paths.append(snapshot)
     paths.extend(sorted(Path(__file__).parent.glob("*.py")))
     return {
         p.as_posix() if not p.is_absolute() else p.name: digest(p.read_bytes())
@@ -333,26 +344,41 @@ def validate_heldout_review(directory):
         raise ValueError("The held-out batch requires all 480 frozen trial slots")
     assignment = json.loads((directory / "private-key.json").read_bytes())
     with closing(database()) as db:
-        trials = dict(
-            db.execute(
-                "SELECT key,json_extract(payload,'$.status') FROM trials WHERE split='generation'"
+        trials = {
+            key: (qid, json.loads(payload))
+            for key, qid, payload in db.execute(
+                "SELECT key,qid,payload FROM trials WHERE split='generation'"
             )
-        )
+        }
     if len(assignment) != len(trials) or set(assignment.values()) != trials.keys():
         raise ValueError(
             "Held-out review key differs from the completed frozen trial slots"
         )
     with (directory / "review.csv").open(encoding="utf-8-sig", newline="") as csvfile:
-        rows = [row["blind_id"] for row in csv.DictReader(csvfile)]
+        rows = list(csv.DictReader(csvfile))
+    row_ids = {row["blind_id"] for row in rows}
     needs_review = {
         blind_id
         for blind_id, key in assignment.items()
-        if trials[key] == "needs_review"
+        if trials[key][1]["status"] == "needs_review"
     }
-    if len(rows) != len(set(rows)) or set(rows) not in (needs_review, set(assignment)):
+    if len(rows) != len(row_ids) or row_ids not in (needs_review, set(assignment)):
         raise ValueError(
             "Held-out worksheet omits reviewable drafts or contains invalid IDs"
         )
+    reference = {r["id"]: r for r in records()}
+    for row in rows:
+        qid, trial = trials[assignment[row["blind_id"]]]
+        item = reference[qid]
+        if (
+            row["question"] != item["question"]
+            or row["reference"] != item["answer"]
+            or json.loads(row["candidate"]) != trial.get("output", {})
+            or json.loads(row["excerpts"]) != trial["shown"]
+        ):
+            raise ValueError(
+                "Original held-out worksheet differs from the frozen trial"
+            )
 
 
 def blind_export(directory, answered_only=False, split=None):

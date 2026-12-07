@@ -6,31 +6,37 @@ from collections import Counter
 
 from proofledger.evidence import load_index
 from proofledger.retrieval import Sparse
-from proofledger.study import OUT, WORK, digest, records, save
+from proofledger.study import OUT, WORK, records, save
 
 
 def main():
     audit_path = OUT / "development-structural-v2.json"
     audit = json.loads(audit_path.read_bytes())
-    pending = [
-        row for row in audit if row["status"] not in {"unique_indexed", "unique_dom"}
-    ]
+    exact = {"unique_indexed", "unique_dom"}
     expected = Counter(
         still_unresolved=28, ambiguous_indexed=1, ambiguous_fuzzy_review_only=1
     )
-    if Counter(row["status"] for row in pending) != expected:
+    if (
+        Counter(row["status"] for row in audit if row["status"] not in exact)
+        != expected
+        or sum(row["status"] in exact for row in audit) != 8
+    ):
         raise ValueError("Assignment roster differs from the audited checkpoint")
-    wanted = {row["question"] for row in pending}
+    wanted = {row["question"] for row in audit}
     questions = {item["id"]: item for item in records() if item["id"] in wanted}
     indexes = {}
     output = []
-    for row in pending:
+    for row in audit:
         question = questions[row["question"]]
         passage = next(
             p for p in question["passages"] if p["passage_id"] == row["assignment"]
         )
         leads = []
-        for accession in row["candidate_accessions"]:
+        filings = []
+        accessions = dict.fromkeys(
+            row["candidate_accessions"] + [hit["accession"] for hit in row["hits"]]
+        )
+        for accession in accessions:
             if accession not in indexes:
                 source, docs = load_index(WORK / f"{accession}.json")
                 indexes[accession] = (
@@ -39,11 +45,22 @@ def main():
                     Sparse([doc.raw_text or doc.text for doc in docs]),
                 )
             source, docs, retriever = indexes[accession]
-            for i in retriever.rank(passage["text"])[:3]:
+            filings.append(
+                {
+                    "accession": accession,
+                    "issuer": source.company,
+                    "form": source.form,
+                    "period_end": source.end,
+                    "url": source.official_url,
+                    "snapshot": source.file,
+                }
+            )
+            for rank, i in enumerate(retriever.rank(passage["text"])[:3], 1):
                 doc = docs[i]
                 leads.append(
                     {
                         "id": doc.id,
+                        "rank_within_filing": rank,
                         "form": source.form,
                         "period_end": source.end,
                         "accession": accession,
@@ -55,19 +72,26 @@ def main():
         output.append(
             {
                 "assignment": row["assignment"],
+                "question_id": row["question"],
                 "question": question["question"],
+                "issuer": row["issuer"],
+                "benchmark_year": question["year"],
+                "candidate_filings": filings,
                 "reference_excerpt": passage["text"],
                 "status": row["status"],
                 "signals": row["prior_diagnostics"],
                 "alignment_candidates": row["hits"],
+                "indexed_overlap": row.get("after", {}).get(
+                    "indexed_token_overlap", {}
+                ),
                 "inspection_leads": leads,
                 "decision": "",
                 "selected_block_ids": "",
                 "notes": "",
             }
         )
-    packet = WORK / "mapping-adjudication-v1.json"
-    worksheet = WORK / "mapping-adjudication-v1.csv"
+    packet = WORK / "mapping-adjudication-v2.json"
+    worksheet = WORK / "mapping-adjudication-v2.csv"
     if not packet.exists():
         save(packet, output)
     if not worksheet.exists():
@@ -83,22 +107,6 @@ def main():
             writer = csv.DictWriter(handle, fieldnames=fields, extrasaction="ignore")
             writer.writeheader()
             writer.writerows(output)
-    save(
-        OUT / "adjudication-audit.json",
-        {
-            "source_audit_sha256": digest(audit_path.read_bytes()),
-            "counts": dict(expected),
-            "rows": [
-                {
-                    "assignment": row["assignment"],
-                    "status": row["status"],
-                    "signals": row["signals"],
-                    "lead_ids": [lead["id"] for lead in row["inspection_leads"]],
-                }
-                for row in output
-            ],
-        },
-    )
 
 
 if __name__ == "__main__":

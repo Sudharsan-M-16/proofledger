@@ -6,6 +6,8 @@ ProofLedger is a local financial evidence QA research system for reviewers, rese
 
 **Five-minute technical demo.** Show the repository lockfile, source and mirror checksums, paragraph and cell locators, evidence shown after context budgeting, the ledger and structured abstention. Change the hypothetical operand in diagnostics.py and predict which calculation remains unchanged. Show paired retrieval intervals and the missing full-filing mappings. Ask the audience how they would measure false rejection.
 
+For the 90-second version, spend 20 seconds on the question and result, 30 on the two source cells and Decimal replay, 20 on the reversed-operand rejection and 20 on the measured retrieval scope. For the five-minute version, use one minute each for source identity, ranking and context, verification, the API and SQLite trace, and experimental design. End with the negative hybrid reranking result and the human-scoring gate for grounded accuracy.
+
 **Résumé bullet templates grounded in observed work**
 
 - Built a local SEC-filing QA prototype using Mistral, BM25/MiniLM retrieval, source-linked Decimal arithmetic and reproducible evidence traces.

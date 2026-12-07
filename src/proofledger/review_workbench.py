@@ -8,22 +8,66 @@ from pathlib import Path
 from .study import digest, records
 
 
-def render(worksheet):
-    with worksheet.open(encoding="utf-8-sig", newline="") as handle:
+def read_worksheet(path):
+    with path.open(encoding="utf-8-sig", newline="") as handle:
         reader = csv.DictReader(handle)
         fields = reader.fieldnames
         rows = list(reader)
     if (
         not fields
-        or "blind_id" not in fields
+        or not {
+            "blind_id",
+            "question",
+            "reference",
+            "candidate",
+            "excerpts",
+            "correct",
+            "fully_supported",
+            "notes",
+        }
+        <= set(fields)
         or len(rows) != len({r["blind_id"] for r in rows})
+        or any(not r["blind_id"] or None in r or None in r.values() for r in rows)
     ):
-        raise ValueError("Expected a worksheet with unique blind IDs")
+        raise ValueError("Expected a complete worksheet schema with unique blind IDs")
+    return fields, rows
+
+
+def render(worksheet, resume=None):
+    fields, rows = read_worksheet(worksheet)
+    if resume:
+        saved_fields, saved_rows = read_worksheet(resume)
+        saved = {row["blind_id"]: row for row in saved_rows}
+        editable = {
+            "correct",
+            "fully_supported",
+            "notes",
+            "supported_citations",
+            "justified_abstention",
+        }
+        if set(saved_fields) != set(fields) or saved.keys() != {
+            r["blind_id"] for r in rows
+        }:
+            raise ValueError(
+                "Recovery CSV must preserve the original columns and blind IDs"
+            )
+        for row in rows:
+            prior = saved[row["blind_id"]]
+            if any(row[field] != prior[field] for field in set(fields) - editable):
+                raise ValueError("Recovery CSV changed the original answer or evidence")
+            if any(
+                prior[field] not in {"", "0", "1"}
+                for field in ("correct", "fully_supported")
+            ):
+                raise ValueError("Recovery CSV contains an invalid binary label")
+            row.update({field: prior[field] for field in editable.intersection(fields)})
     questions = {
         r["question"]: (r["ticker"], r["doc_type"], r["year"]) for r in records()
     }
     metadata = [questions.get(row["question"]) for row in rows]
     batch = digest(worksheet.read_bytes())
+    if resume:
+        batch += "-" + digest(resume.read_bytes())
     payload = json.dumps(
         {"rows": rows, "fields": fields, "metadata": metadata, "batch": batch},
         ensure_ascii=False,
@@ -73,7 +117,9 @@ const storageKey = "proofledger-review-" + batch;
 const complete = row => ["0", "1"].includes(row.correct) && ["0", "1"].includes(row.fully_supported);
 let index = 0;
 try {
-  const saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
+  const {labels = {}, position = 0} = JSON.parse(localStorage.getItem(storageKey + "-state") || "{}");
+  const saved = Object.keys(labels).length ? labels : JSON.parse(localStorage.getItem(storageKey) || "{}");
+  if (Number.isInteger(position) && position >= 0 && position < rows.length) index = position;
   for (const row of rows) for (const field of editable) {
     if (saved[row.blind_id]?.[field] != null) row[field] = saved[row.blind_id][field];
   }
@@ -82,13 +128,22 @@ function progress() {
   element("progress").textContent = (index + 1) + " of " + rows.length +
     " · " + rows.filter(complete).length + " scored";
 }
+function persist() {
+  try {
+    const labels = Object.fromEntries(rows.map(row => [row.blind_id,
+      Object.fromEntries(editable.map(id => [id, row[id]]))]));
+    localStorage.setItem(storageKey + "-state", JSON.stringify({labels, position: index}));
+  } catch { element("storage").textContent = "Browser storage is unavailable. Export the CSV to save progress."; }
+}
 function show() {
   const row = rows[index];
   element("question").textContent = row.question;
   element("reference").textContent = row.reference;
   const info = metadata[index];
   element("metadata").textContent = info ? "Benchmark scope: " + info.join(" · ") : "";
-  element("candidate").textContent = JSON.stringify(JSON.parse(row.candidate), null, 2);
+  const candidate = JSON.parse(row.candidate);
+  element("candidate").textContent = [candidate.answer, ...(candidate.claims || []).map(claim =>
+    claim.text + " [" + claim.citations.join(", ") + "]")].filter(Boolean).join("\\n\\n");
   const excerpts = element("excerpts");
   excerpts.replaceChildren();
   for (const [id, text] of JSON.parse(row.excerpts)) {
@@ -98,14 +153,11 @@ function show() {
   }
   for (const field of editable) element(field).value = row[field] || "";
   progress();
+  persist();
 }
 for (const field of editable) element(field).addEventListener("input", event => {
   rows[index][field] = event.target.value;
-  try {
-    const values = Object.fromEntries(rows.map(row => [row.blind_id,
-      Object.fromEntries(editable.map(id => [id, row[id]]))]));
-    localStorage.setItem(storageKey, JSON.stringify(values));
-  } catch { element("storage").textContent = "Browser storage is unavailable. Export the CSV to save progress."; }
+  persist();
   progress();
 });
 element("prev").onclick = () => { index = Math.max(0,index-1); show(); };
@@ -116,6 +168,9 @@ element("pending").onclick = () => {
   show();
 };
 element("export").onclick = () => {
+  if (rows.some(row => ["correct", "fully_supported"].some(key => !["", "0", "1"].includes(row[key])))) {
+    element("storage").textContent = "Fix invalid binary labels before exporting."; return;
+  }
   const quote = value => '"' + String(value ?? "").replaceAll('"', '""') + '"';
   const csv = [fields.map(quote).join(","), ...rows.map(row => fields.map(key => quote(row[key])).join(","))].join("\\r\\n");
   const url = URL.createObjectURL(new Blob(["\\ufeff",csv], {type:"text/csv;charset=utf-8"}));
@@ -131,9 +186,15 @@ if (rows.length) show();
 def main():
     args = argparse.ArgumentParser(description=__doc__)
     args.add_argument("directory", type=Path)
+    args.add_argument(
+        "--resume", type=Path, help="Restore labels from a saved partial CSV"
+    )
     args = args.parse_args()
-    file = args.directory / "review.html"
-    file.write_text(render(args.directory / "review.csv"), encoding="utf8")
+    file = args.directory / ("review.resumed.html" if args.resume else "review.html")
+    page = render(args.directory / "review.csv", args.resume)
+    staged = file.with_suffix(".html.tmp")
+    staged.write_text(page, encoding="utf8")
+    staged.replace(file)
     print(file.resolve())
 
 
