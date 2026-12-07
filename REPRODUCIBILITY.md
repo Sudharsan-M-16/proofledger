@@ -92,3 +92,17 @@ Run `uv run python scripts/pre_evaluation_alignment.py` to reproduce the DOM aud
 ## Release replay
 
 Run `uv run python scripts/release_diagnostics.py` with the filing catalog cached. This regenerates the measured overlap, analyst and controlled verification artifacts. After scoring the held-out answers, run `uv run python scripts/heldout_report.py` to render the final table. The report requires all 480 frozen slots and scores tied to their freeze.
+
+## Versioned development follow-up
+
+The cross-encoder uses the Apache-2.0 MS MARCO MiniLM-L6-v2 revision 233902d25c440f23af6f7d6e94d2946bac0bee0a. Download onnx/model_quint8_avx2.onnx as data/models/reranker/model.onnx and tokenizer.json into the same directory. Their SHA-256 checksums are in rerank.py. Prepare the original cached embeddings, then run:
+
+~~~powershell
+uv run --locked python scripts/rerank_development.py --pool-size 20
+uv run --locked python scripts/structural_coverage.py
+uv run --locked python -m proofledger.fundamentals current_ratio data/work/0000950170-25-022844.json data/work/0000858470-25-000075.json --end 2024-12-31
+~~~
+
+The loopback API adds POST /ask for the existing rule-based Apple workflow and POST /fundamentals for DVN and CTRA pinned filing metrics. Try them from OpenAPI at http://127.0.0.1:8765/docs. The Apple route requires the existing Apple index. The fundamentals route needs the catalog indexes.
+
+For the separate full-filing study, provide a prespecified JSON roster to scripts/evaluate_reviewed_filings.py. Each row needs a unique id and a decision. Validated rows also need question and gold_groups. Each group is the complete list of required indexed block IDs for one gold evidence span. A span is recovered only when all of its blocks are within K. Zero validated rows yield a null recall value.

@@ -9,7 +9,7 @@ from pathlib import Path
 from lxml import html
 
 from .alignment import SURFACE, normalize_unicode, tokens
-from .evidence import PROSE_XPATH, TABLE_ROW_XPATH, Source
+from .evidence import PROSE_XPATH, TABLE_ROW_XPATH, Document, Source
 from .study import digest
 
 POSITIONED = re.compile(
@@ -148,7 +148,8 @@ class FilingDOM:
                     ),
                     None,
                 )
-                owners.append(owner)
+                supplement = self.supplement_id(node)
+                owners.append(owner if owner in indexed_ids else supplement)
             if owners[0] in indexed_ids and len(set(owners)) == 1:
                 owner = owners[0]
                 covered[owner] = covered.get(owner, 0) + 1
@@ -159,6 +160,38 @@ class FilingDOM:
             "unmapped_tokens": unmapped,
             "total_tokens": stop - start,
         }
+
+    def supplement_id(self, node):
+        tree = self.root.getroottree()
+        path = tree.getpath(node.getparent())
+        slot = "tail" if node.is_tail else "text"
+        identity = digest(f"{path}:{slot}".encode())[:24]
+        return f"{self.source.accession}/{self.source.sha256[:16]}/fragment/{identity}"
+
+    def supplements(self, indexed_ids):
+        """Recover visible text omitted from the structured retrieval index."""
+        for node in self.nodes:
+            parent = node.getparent()
+            owner_parent = parent.getparent() if node.is_tail else parent
+            ancestors = [owner_parent, *owner_parent.iterancestors()]
+            if any(
+                el.tag in {"ix:hidden", "ix:header", "head"}
+                or el.get("hidden") is not None
+                or re.search(r"display\s*:\s*none", el.get("style", ""), re.I)
+                for el in ancestors
+            ):
+                continue
+            text = str(node).strip()
+            owner = next(
+                (
+                    self.structured_nodes[el]
+                    for el in ancestors
+                    if el in self.structured_nodes
+                ),
+                None,
+            )
+            if tokens(text) and owner not in indexed_ids:
+                yield Document(self.supplement_id(node), text, [], text)
 
     def structure(self, location):
         start, stop = map(int, location["id"].rsplit("/", 1)[1].split("-"))

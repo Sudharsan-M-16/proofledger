@@ -1,0 +1,382 @@
+{
+  "current_ratio": {
+    "status": "comparable",
+    "results": [
+      {
+        "issuer": "Devon Energy Corporation",
+        "cik": "0001090012",
+        "accession": "0000950170-25-022844",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1090012/000095017025022844/dvn-20241231.htm",
+        "sha256": "b5d5f0b32cdf11aed28ab7148e590736e978780d9b0584958cb38634a3b3c3ae",
+        "origin": "pinned filing mirror",
+        "metric": "current_ratio",
+        "formula": "current assets ÷ current liabilities",
+        "start": "",
+        "end": "2024-12-31",
+        "currency": "USD",
+        "scope": "consolidated non-dimensional facts",
+        "operands": {
+          "AssetsCurrent": [
+            {
+              "id": "F_6490e315-cc6e-4e1d-8f43-f6dbe8344689",
+              "context": "C_fd45227d-d5ab-4226-8134-88959ce33560",
+              "start": "",
+              "end": "2024-12-31",
+              "value": "3427000000"
+            }
+          ],
+          "LiabilitiesCurrent": [
+            {
+              "id": "F_4a755a82-02be-4cb4-bcef-4e5df91395f1",
+              "context": "C_fd45227d-d5ab-4226-8134-88959ce33560",
+              "start": "",
+              "end": "2024-12-31",
+              "value": "3309000000"
+            }
+          ]
+        },
+        "status": "calculated",
+        "value": "1.0357",
+        "unit": "ratio",
+        "rounding": "4 places, half even"
+      },
+      {
+        "issuer": "Coterra Energy Inc.",
+        "cik": "0000858470",
+        "accession": "0000858470-25-000075",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/858470/000085847025000075/cog-20241231.htm",
+        "sha256": "123f818194d99291c7ae0e3a9a8d60a9d91e9ca8d9590faa0112709b8ff74a04",
+        "origin": "pinned filing mirror",
+        "metric": "current_ratio",
+        "formula": "current assets ÷ current liabilities",
+        "start": "",
+        "end": "2024-12-31",
+        "currency": "USD",
+        "scope": "consolidated non-dimensional facts",
+        "operands": {
+          "AssetsCurrent": [
+            {
+              "id": "f-68",
+              "context": "c-4",
+              "start": "",
+              "end": "2024-12-31",
+              "value": "3321000000"
+            }
+          ],
+          "LiabilitiesCurrent": [
+            {
+              "id": "f-84",
+              "context": "c-4",
+              "start": "",
+              "end": "2024-12-31",
+              "value": "1136000000"
+            }
+          ]
+        },
+        "status": "calculated",
+        "value": "2.9234",
+        "unit": "ratio",
+        "rounding": "4 places, half even"
+      }
+    ]
+  },
+  "working_capital": {
+    "status": "comparable",
+    "results": [
+      {
+        "issuer": "Devon Energy Corporation",
+        "cik": "0001090012",
+        "accession": "0000950170-25-022844",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1090012/000095017025022844/dvn-20241231.htm",
+        "sha256": "b5d5f0b32cdf11aed28ab7148e590736e978780d9b0584958cb38634a3b3c3ae",
+        "origin": "pinned filing mirror",
+        "metric": "working_capital",
+        "formula": "current assets − current liabilities",
+        "start": "",
+        "end": "2024-12-31",
+        "currency": "USD",
+        "scope": "consolidated non-dimensional facts",
+        "operands": {
+          "AssetsCurrent": [
+            {
+              "id": "F_6490e315-cc6e-4e1d-8f43-f6dbe8344689",
+              "context": "C_fd45227d-d5ab-4226-8134-88959ce33560",
+              "start": "",
+              "end": "2024-12-31",
+              "value": "3427000000"
+            }
+          ],
+          "LiabilitiesCurrent": [
+            {
+              "id": "F_4a755a82-02be-4cb4-bcef-4e5df91395f1",
+              "context": "C_fd45227d-d5ab-4226-8134-88959ce33560",
+              "start": "",
+              "end": "2024-12-31",
+              "value": "3309000000"
+            }
+          ]
+        },
+        "status": "calculated",
+        "value": "118000000.0000",
+        "unit": "USD",
+        "rounding": "4 places, half even"
+      },
+      {
+        "issuer": "Coterra Energy Inc.",
+        "cik": "0000858470",
+        "accession": "0000858470-25-000075",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/858470/000085847025000075/cog-20241231.htm",
+        "sha256": "123f818194d99291c7ae0e3a9a8d60a9d91e9ca8d9590faa0112709b8ff74a04",
+        "origin": "pinned filing mirror",
+        "metric": "working_capital",
+        "formula": "current assets − current liabilities",
+        "start": "",
+        "end": "2024-12-31",
+        "currency": "USD",
+        "scope": "consolidated non-dimensional facts",
+        "operands": {
+          "AssetsCurrent": [
+            {
+              "id": "f-68",
+              "context": "c-4",
+              "start": "",
+              "end": "2024-12-31",
+              "value": "3321000000"
+            }
+          ],
+          "LiabilitiesCurrent": [
+            {
+              "id": "f-84",
+              "context": "c-4",
+              "start": "",
+              "end": "2024-12-31",
+              "value": "1136000000"
+            }
+          ]
+        },
+        "status": "calculated",
+        "value": "2185000000.0000",
+        "unit": "USD",
+        "rounding": "4 places, half even"
+      }
+    ]
+  },
+  "liabilities_to_equity": {
+    "status": "unavailable",
+    "results": [
+      {
+        "issuer": "Devon Energy Corporation",
+        "cik": "0001090012",
+        "accession": "0000950170-25-022844",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1090012/000095017025022844/dvn-20241231.htm",
+        "sha256": "b5d5f0b32cdf11aed28ab7148e590736e978780d9b0584958cb38634a3b3c3ae",
+        "origin": "pinned filing mirror",
+        "metric": "liabilities_to_equity",
+        "formula": "total liabilities ÷ parent stockholders' equity",
+        "start": "",
+        "end": "2024-12-31",
+        "currency": "USD",
+        "scope": "consolidated non-dimensional facts",
+        "operands": {
+          "Liabilities": []
+        },
+        "status": "unavailable",
+        "reason": "Liabilities: missing or conflicting fact values"
+      },
+      {
+        "issuer": "Coterra Energy Inc.",
+        "cik": "0000858470",
+        "accession": "0000858470-25-000075",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/858470/000085847025000075/cog-20241231.htm",
+        "sha256": "123f818194d99291c7ae0e3a9a8d60a9d91e9ca8d9590faa0112709b8ff74a04",
+        "origin": "pinned filing mirror",
+        "metric": "liabilities_to_equity",
+        "formula": "total liabilities ÷ parent stockholders' equity",
+        "start": "",
+        "end": "2024-12-31",
+        "currency": "USD",
+        "scope": "consolidated non-dimensional facts",
+        "operands": {
+          "Liabilities": [
+            {
+              "id": "f-94",
+              "context": "c-4",
+              "start": "",
+              "end": "2024-12-31",
+              "value": "8495000000"
+            }
+          ],
+          "StockholdersEquity": [
+            {
+              "id": "f-114",
+              "context": "c-4",
+              "start": "",
+              "end": "2024-12-31",
+              "value": "13122000000"
+            },
+            {
+              "id": "f-433",
+              "context": "c-4",
+              "start": "",
+              "end": "2024-12-31",
+              "value": "13122000000"
+            }
+          ]
+        },
+        "status": "calculated",
+        "value": "0.6474",
+        "unit": "ratio",
+        "rounding": "4 places, half even"
+      }
+    ]
+  },
+  "debt_to_equity": {
+    "status": "comparable",
+    "results": [
+      {
+        "issuer": "Devon Energy Corporation",
+        "cik": "0001090012",
+        "accession": "0000950170-25-022844",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1090012/000095017025022844/dvn-20241231.htm",
+        "sha256": "b5d5f0b32cdf11aed28ab7148e590736e978780d9b0584958cb38634a3b3c3ae",
+        "origin": "pinned filing mirror",
+        "metric": "debt_to_equity",
+        "formula": "reported total long-term debt ÷ parent stockholders' equity",
+        "start": "",
+        "end": "2024-12-31",
+        "currency": "USD",
+        "scope": "consolidated non-dimensional facts",
+        "operands": {
+          "LongTermDebt": [
+            {
+              "id": "F_d7e35713-6458-438f-a787-6bde02c4e1d8",
+              "context": "C_fd45227d-d5ab-4226-8134-88959ce33560",
+              "start": "",
+              "end": "2024-12-31",
+              "value": "8883000000"
+            }
+          ],
+          "StockholdersEquity": [
+            {
+              "id": "F_8b01f3b4-8363-436e-b705-fb43ace37358",
+              "context": "C_fd45227d-d5ab-4226-8134-88959ce33560",
+              "start": "",
+              "end": "2024-12-31",
+              "value": "14496000000"
+            }
+          ]
+        },
+        "status": "calculated",
+        "value": "0.6128",
+        "unit": "ratio",
+        "rounding": "4 places, half even"
+      },
+      {
+        "issuer": "Coterra Energy Inc.",
+        "cik": "0000858470",
+        "accession": "0000858470-25-000075",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/858470/000085847025000075/cog-20241231.htm",
+        "sha256": "123f818194d99291c7ae0e3a9a8d60a9d91e9ca8d9590faa0112709b8ff74a04",
+        "origin": "pinned filing mirror",
+        "metric": "debt_to_equity",
+        "formula": "reported total long-term debt ÷ parent stockholders' equity",
+        "start": "",
+        "end": "2024-12-31",
+        "currency": "USD",
+        "scope": "consolidated non-dimensional facts",
+        "operands": {
+          "LongTermDebt": [
+            {
+              "id": "f-527",
+              "context": "c-4",
+              "start": "",
+              "end": "2024-12-31",
+              "value": "3535000000"
+            }
+          ],
+          "StockholdersEquity": [
+            {
+              "id": "f-114",
+              "context": "c-4",
+              "start": "",
+              "end": "2024-12-31",
+              "value": "13122000000"
+            },
+            {
+              "id": "f-433",
+              "context": "c-4",
+              "start": "",
+              "end": "2024-12-31",
+              "value": "13122000000"
+            }
+          ]
+        },
+        "status": "calculated",
+        "value": "0.2694",
+        "unit": "ratio",
+        "rounding": "4 places, half even"
+      }
+    ]
+  },
+  "free_cash_flow": {
+    "status": "unavailable",
+    "results": [
+      {
+        "issuer": "Devon Energy Corporation",
+        "cik": "0001090012",
+        "accession": "0000950170-25-022844",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1090012/000095017025022844/dvn-20241231.htm",
+        "sha256": "b5d5f0b32cdf11aed28ab7148e590736e978780d9b0584958cb38634a3b3c3ae",
+        "origin": "pinned filing mirror",
+        "metric": "free_cash_flow",
+        "formula": "operating cash flow − cash payments for property, plant and equipment",
+        "start": "2024-01-01",
+        "end": "2024-12-31",
+        "currency": "USD",
+        "scope": "consolidated non-dimensional facts",
+        "operands": {
+          "NetCashProvidedByUsedInOperatingActivities": [
+            {
+              "id": "F_398a64c4-f2f8-416c-b98d-93ca3c1c708f",
+              "context": "C_6609f848-6ceb-407c-bd79-3a4a58f2ae85",
+              "start": "2024-01-01",
+              "end": "2024-12-31",
+              "value": "6600000000"
+            }
+          ],
+          "PaymentsToAcquirePropertyPlantAndEquipment": []
+        },
+        "status": "unavailable",
+        "reason": "PaymentsToAcquirePropertyPlantAndEquipment: missing or conflicting fact values"
+      },
+      {
+        "issuer": "Coterra Energy Inc.",
+        "cik": "0000858470",
+        "accession": "0000858470-25-000075",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/858470/000085847025000075/cog-20241231.htm",
+        "sha256": "123f818194d99291c7ae0e3a9a8d60a9d91e9ca8d9590faa0112709b8ff74a04",
+        "origin": "pinned filing mirror",
+        "metric": "free_cash_flow",
+        "formula": "operating cash flow − cash payments for property, plant and equipment",
+        "start": "2024-01-01",
+        "end": "2024-12-31",
+        "currency": "USD",
+        "scope": "consolidated non-dimensional facts",
+        "operands": {
+          "NetCashProvidedByUsedInOperatingActivities": [
+            {
+              "id": "f-274",
+              "context": "c-1",
+              "start": "2024-01-01",
+              "end": "2024-12-31",
+              "value": "2795000000"
+            }
+          ],
+          "PaymentsToAcquirePropertyPlantAndEquipment": []
+        },
+        "status": "unavailable",
+        "reason": "PaymentsToAcquirePropertyPlantAndEquipment: missing or conflicting fact values"
+      }
+    ]
+  }
+}

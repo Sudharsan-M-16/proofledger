@@ -39,3 +39,5 @@ See NEXT_STEPS.md for the sequence after scoring. Tests use fully offline fixtur
 ## December 7 release checkpoint
 
 See COMPLETION_MATRIX.md and results/release-baseline.json. The analyst and API are outside the FinRank runner. Preflight still reports 79 pending labels over 180 development trials. The held-out roster remains sealed.
+
+The gap-closure follow-up implemented and measured CPU reranking, full DOM token ownership on the six diagnosed spans, new balance-sheet and cross-company calculations, and request-to-ledger API integration. The 20-question reranking result was negative for hybrid, with additional CPU latency. The original 79 human labels are still pending. The study manifest and trial database remain unchanged. See EXPERIMENTS.md for measurements and REPRODUCIBILITY.md for exact commands.

@@ -1,0 +1,23 @@
+[
+  {
+    "endpoint": "/ask",
+    "http": 200,
+    "status": "answered",
+    "answer": "12.87 %",
+    "seconds": 0.3801097000250593
+  },
+  {
+    "endpoint": "/fundamentals",
+    "http": 200,
+    "status": "comparable",
+    "answer": null,
+    "seconds": 0.5150280999951065
+  },
+  {
+    "endpoint": "/ask",
+    "http": 200,
+    "status": "abstained",
+    "answer": null,
+    "seconds": 0.35181809996720403
+  }
+]

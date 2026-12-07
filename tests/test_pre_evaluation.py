@@ -35,6 +35,9 @@ def test_dom_crosses_html_blocks_and_reports_original_coordinates(tmp_path):
         == hit["tokens"]
     )
     assert overlap["unmapped_tokens"] > 0
+    existing = {f"{prefix}/t0/r1", f"{prefix}/t0/r2"}
+    supplements = {document.id for document in index.supplements(existing)}
+    assert index.retrievable_overlap(hit, existing | supplements)["unmapped_tokens"] == 0
     assert index.locate(quote.replace("-1250.50", "1250.50")) == []
     assert index.locate(quote.replace("$", "€")) == []
     assert index.locate(quote.replace("1250.50", "1250.05")) == []

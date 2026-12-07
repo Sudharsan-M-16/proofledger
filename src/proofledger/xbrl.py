@@ -35,12 +35,10 @@ def find_facts(source: Source, concept: str, start: str, end: str, currency: str
             continue
         identifiers = [clean(el) for el in ctx.iter("xbrli:identifier")]
         starts = [clean(el) for el in ctx.iter("xbrli:startdate")]
-        ends = [clean(el) for el in ctx.iter("xbrli:enddate", "xbrli:instant")]
-        if (identifiers, starts, ends) == (
-            [source.cik],
-            [start] if start else [],
-            [end],
-        ):
+        ends = [clean(el) for el in ctx.iter("xbrli:enddate")]
+        instants = [clean(el) for el in ctx.iter("xbrli:instant")]
+        expected_period = ([start], [end], []) if start else ([], [], [end])
+        if identifiers == [source.cik] and (starts, ends, instants) == expected_period:
             selected.add(ctx.get("id"))
     units = {
         u.get("id")

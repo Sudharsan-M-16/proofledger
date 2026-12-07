@@ -14,3 +14,5 @@
 | J. Product/API | Annual Apple comparison API, OpenAPI and saved trace inspection | General question submission remains in CLI |
 | K. Reproducibility | Snapshot receipts, pinned dependencies and baseline fingerprints | Actual held-out scores await annotation |
 | L. Portfolio | Working research prototype and learning path | Grounded-accuracy claim and personal mastery await evidence |
+
+The development gap-closure track implemented CPU reranking and measured all six base and reranked variants. It added current ratio, working capital and explicit long-term debt-to-equity comparisons with source facts. Free cash flow abstains where PP&E tags cannot establish the specified formula. The full-filing BM25 evaluator now supports manually reviewed block groups. No such groups have been approved. The API provides local Apple question submission and two-issuer fundamentals requests.

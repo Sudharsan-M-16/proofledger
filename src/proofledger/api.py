@@ -4,7 +4,7 @@ import json
 import sqlite3
 from contextlib import closing
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Literal
 from urllib.error import URLError
 from urllib.request import urlopen
 
@@ -12,7 +12,9 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
 from .analyst import comparison
-from .evidence import APPLE
+from .evidence import APPLE, load_index
+from .fundamentals import compare, fundamentals
+from .qa import ledger, respond
 
 LEDGER = Path("data/work/runs.sqlite3")
 RunId = Annotated[str, Field(pattern=r"^[a-f0-9]{32}$")]
@@ -22,6 +24,52 @@ app = FastAPI(title="ProofLedger local analyst API")
 
 class ComparisonRequest(BaseModel):
     years: list[Year] = Field(min_length=1, max_length=10)
+
+
+class QuestionRequest(BaseModel):
+    question: str = Field(min_length=1, max_length=600)
+
+
+class FundamentalsRequest(BaseModel):
+    issuers: list[Literal["DVN", "CTRA"]] = Field(min_length=1, max_length=2)
+    metric: Literal[
+        "current_ratio",
+        "working_capital",
+        "debt_to_equity",
+        "liabilities_to_equity",
+        "free_cash_flow",
+    ]
+    end: str = Field(pattern=r"^\d{4}-\d{2}-\d{2}$")
+    start: str = Field(default="", pattern=r"^(?:\d{4}-\d{2}-\d{2})?$")
+
+
+@app.post("/ask")
+def ask(request: QuestionRequest):
+    try:
+        source, documents = load_index(Path("data/work/apple.json"))
+        result = respond(source, documents, request.question, engine="rules")
+        return {"id": ledger(LEDGER, result), **result}
+    except (OSError, ValueError, ArithmeticError, sqlite3.Error):
+        raise HTTPException(503, "Apple index or local ledger is unavailable") from None
+
+
+@app.post("/fundamentals")
+def financial_metrics(request: FundamentalsRequest):
+    accessions = {"DVN": "0000950170-25-022844", "CTRA": "0000858470-25-000075"}
+    try:
+        sources = [
+            load_index(Path("data/work") / f"{accessions[ticker]}.json")[0]
+            for ticker in request.issuers
+        ]
+        if len(sources) == 1:
+            return fundamentals(sources[0], request.metric, request.start, request.end)
+        return compare(sources, request.metric, request.start, request.end)
+    except OSError:
+        raise HTTPException(503, "Requested local filing is unavailable") from None
+    except (ValueError, ArithmeticError):
+        raise HTTPException(
+            422, "Invalid period, incompatible issuers, or invalid filing"
+        ) from None
 
 
 @app.get("/health")
