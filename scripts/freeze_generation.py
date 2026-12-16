@@ -90,7 +90,7 @@ def freeze(catalog):
             raise ValueError(f"Original blinded artifact changed: {filename}")
     inputs = freeze_inputs(catalog)
     model_digest, runtime_version = model_environment(baseline)
-    with database() as db:
+    with closing(database()) as db:
         configurations = []
         expected = set(
             json.loads((OUT / "finrank-sample.json").read_text())["development"]

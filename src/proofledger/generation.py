@@ -170,7 +170,7 @@ def generate_study(split, methods, k, base="bm25"):
         ]
         if runtime != freeze["runtime_version"]:
             raise ValueError("Ollama runtime differs from frozen revision")
-    with database() as db:
+    with closing(database()) as db, db:
         independent_sources = (
             inventory(catalog_file) if "independent" in methods else []
         )
@@ -411,7 +411,7 @@ def blind_export(directory, answered_only=False, split=None):
 
 def write_blind(directory, answered_only, split):
     reference = {r["id"]: r for r in records()}
-    with database() as db:
+    with closing(database()) as db:
         runs = [
             (key, qid, payload)
             for key, qid, payload, run_split in db.execute(

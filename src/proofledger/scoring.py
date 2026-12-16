@@ -4,6 +4,7 @@ import argparse
 import csv
 import json
 from collections import Counter
+from contextlib import closing
 from itertools import combinations
 import numpy as np
 from pathlib import Path
@@ -64,7 +65,7 @@ def preflight(review_dir, worksheet):
     original = read_review(review_dir / "review.csv")
     labeled = read_review(worksheet) if worksheet.exists() else original
     assessed = {row["blind_id"]: row for row in labeled}
-    with database() as db:
+    with closing(database()) as db:
         trials = {
             key: (qid, json.loads(payload))
             for key, qid, payload in db.execute(
@@ -158,7 +159,7 @@ def score(review_dir, worksheet=None, expected_trials=None, expected_split=None)
             raise ValueError(
                 "Completed labels must preserve the original blinded rows and evidence"
             )
-    with database() as db:
+    with closing(database()) as db:
         runs = {
             key: (split, qid, method, k, json.loads(payload))
             for key, split, qid, method, k, payload in db.execute(
