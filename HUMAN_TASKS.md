@@ -20,14 +20,14 @@ Use the original local checkout. The review files contain benchmark material and
 2. Review all 38 cases, including eight unique exact candidates, two ambiguous cases and 28 unresolved cases. Use the original filing and the evidence location. Confirm period, units and coverage of the complete passage. Ranked leads and overlap lists help locate the evidence.
 3. Set `decision` to `validated`, `rejected`, `ambiguous` or `unresolved`. For validated rows, paste the space-separated IDs of all indexed blocks needed for the span in `selected_block_ids`. Explain each decision in `notes`, including the source locator and any uncertainty. Keep every assignment row.
 
-**Complete when** all 38 assignments have an explicit decision and notes. Uncertain cases can remain unresolved. **Estimated effort** 3–6 hours. **Afterward** `uv run --locked python scripts/evaluate_reviewed_filings.py data/work/mapping-adjudication-v2.json data/work/full-filing-development.json --worksheet data/work/mapping-adjudication-v2.completed.csv`. This produces a development assignment diagnostic. A prospective question-level study uses its own roster.
+**Complete when** all 38 assignments have an explicit decision and notes. Uncertain cases can remain unresolved. **Estimated effort** 3–6 hours. **Afterward** `uv run --locked python scripts/evaluate_reviewed_filings.py data/work/mapping-adjudication-v2.json data/work/full-filing-development.json --worksheet data/work/mapping-adjudication-v2.completed.csv --require-complete`. This produces a development assignment diagnostic. A prospective question-level study uses its own roster.
 
 ## 3. Held-out answer review
 
 **Why human review is needed.** Held-out correctness and evidentiary support require fresh judgments after the configuration and generation are frozen.
 
 1. After Codex completes the 480 trial slots, open `data/work/review-heldout/review.html`. The compact view shows the drafts that need binary labels. Preserve the separate blind batch and keep condition assignments out of view.
-2. Apply the same rubric without looking up the condition. Score every reviewable draft and export `data/work/review-heldout/review.completed.csv`. If you choose to score optional numerical, citation or abstention outcomes, tell Codex before starting so it can prepare the appropriate blinded export. Blank optional fields leave metrics unavailable when their required labels are absent.
+2. Apply the same rubric without looking up the condition. Score every reviewable draft and export `data/work/review-heldout/review.completed.csv`. For numerical answers, mark numerical correctness only when metric, period, operands, formula and rounded value can be assessed. Count supported claim-to-excerpt links only after checking every citation in the draft. Leave unassessed optional fields blank. Preserve a copy of your original judgments as `data/work/review-heldout/first-review.csv` before resolving disagreements.
 
 **Complete when** the scorer accepts the completed worksheet covering all reviewable drafts and the original key covers all 480 frozen slots. **Estimated effort** 3–10 hours, depending on draft count and complexity. **Afterward**
 
@@ -40,10 +40,16 @@ uv run --locked python scripts/heldout_report.py
 
 **Why another person is needed.** Independent judgments measure agreement and expose rubric ambiguities. A first reviewer or automated tool cannot supply that independence.
 
-1. Agree on and record a subset of blinded IDs before revealing decisions. Ask Codex to prepare a separate local copy of the original blank worksheet, without the assignment key or first-round labels. Use the same rubric and record the sampling rule.
-2. Have the second reviewer score independently. Preserve their CSV at `data/work/independent-review/second-review.csv`. Compare overlapping blind IDs only after both reviewers finish. Adjudicate disagreements jointly and preserve both originals and a dated decision note at `data/work/independent-review/adjudication.md`.
+1. The runner prepares `data/work/review-heldout/independent/review.html` from the original blank compact held-out export. It sorts blind IDs as strings and samples up to 25 drafts without replacement using Python seed 42. Give the authorized reviewer only that offline page and the rubric. They should work independently in a separate browser profile.
+2. Save their unmodified export as `data/work/review-heldout/independent/second-review.csv`. Compare first-pass judgments before discussing differences. Preserve both first-pass files. Record reasons for disagreements and resolutions in `data/work/review-heldout/independent/adjudication.md` and write final labels to the full `review.completed.csv`.
+3. Ask a knowledgeable reviewer to assess the methodology, denominators, failure analysis and strength of the manuscript claims. Keep their dated comments with the local adjudication notes.
 
-**Complete when** the independent labels, overlap denominator, disagreements and resolutions are recorded. **Estimated effort** 1–3 hours per reviewer for a small subset. **Afterward** use `./scripts/run_after_review.ps1 -Preflight` for adjudicated development labels or the scoring commands above for adjudicated held-out labels. Codex can calculate and report agreement from the preserved independent CSVs.
+**Complete when** both first-pass files cover the sampled IDs, disagreements are resolved or explicitly documented, and independent feedback is recorded. **Estimated effort** 1?3 hours per reviewer plus coordination. **Afterward** Codex can include separate raw agreement rates and disagreement IDs in the private results using
+
+```powershell
+uv run --locked python -m proofledger.scoring data/work/review-heldout --worksheet data/work/review-heldout/review.completed.csv --first-review data/work/review-heldout/first-review.csv --second-review data/work/review-heldout/independent/second-review.csv --split generation --expected-trials 480 --output results/heldout-scored.json
+uv run --locked python scripts/heldout_report.py
+```
 
 ## 5. Personal technical learning
 

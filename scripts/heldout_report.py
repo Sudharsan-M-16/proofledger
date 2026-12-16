@@ -73,12 +73,13 @@ def main():
             "",
             "## Outcome diagnostics",
             "",
-            "| Condition | Correct among answered | Unsupported over all | Abstention rate | Failure rate | Citation precision | Numerical accuracy | Valid drafts rejected |",
-            "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+            "| Condition | Correct among answered | Grounded among answered | Unsupported over all | Abstention rate | Failure rate | Citation precision | Numerical accuracy | Valid drafts rejected |",
+            "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
         ]
     )
     keys = (
         "conditional_accuracy",
+        "accepted_grounded_accuracy",
         "unsupported_answer_rate",
         "abstention_rate",
         "runtime_failure_rate",
@@ -138,6 +139,15 @@ def main():
         lines.append(
             f"| {name} | {pair['n']} | {pair['difference']:+.1%} | [{low:+.1%}, {high:+.1%}] |"
         )
+    lines.extend(["", "## Independent first-pass agreement", ""])
+    if scores.get("reviewer_agreement"):
+        for label, agreement in scores["reviewer_agreement"].items():
+            lines.append(
+                f"- {label.replace('_', ' ').capitalize()} agreement was {percent(agreement['agreement'])} "
+                f"across {agreement['n']} overlapping drafts, with {len(agreement['disagreements'])} disagreements."
+            )
+    else:
+        lines.append("Independent reviewer agreement is unavailable.")
     mapping = Path("data/work/full-filing-development.json")
     if mapping.exists():
         coverage = json.loads(mapping.read_bytes())

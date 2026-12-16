@@ -42,6 +42,10 @@ try {
     if (-not (Test-Path -LiteralPath (Join-Path $HeldoutReviewDirectory 'review.html'))) {
         Invoke-ProofLedgerPython -m proofledger.review_workbench $HeldoutReviewDirectory
     }
+    $sample = Join-Path $HeldoutReviewDirectory 'independent'
+    if (-not (Test-Path -LiteralPath $sample)) {
+        Invoke-ProofLedgerPython -m proofledger.review_workbench $HeldoutReviewDirectory --independent $sample
+    }
 } finally {
     $studyLock.Dispose()
 }

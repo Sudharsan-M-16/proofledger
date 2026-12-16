@@ -3,7 +3,9 @@
 import argparse
 import csv
 import json
+import random
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from .study import digest, records
 
@@ -33,6 +35,33 @@ def read_worksheet(path):
     return fields, rows
 
 
+def sample_drafts(rows):
+    ordered = sorted(rows, key=lambda row: row["blind_id"])
+    return random.Random(42).sample(ordered, min(25, len(ordered)))
+
+
+def independent_sample(worksheet, destination):
+    fields, rows = read_worksheet(worksheet)
+    if not rows:
+        return
+    if destination.exists():
+        raise FileExistsError(f"Preserving independent review: {destination}")
+    sample = sample_drafts(rows)
+    public = {"blind_id", "question", "reference", "candidate", "excerpts"}
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=destination.parent) as temporary:
+        staged = Path(temporary) / "sample"
+        staged.mkdir()
+        csv_path = staged / "review.csv"
+        with csv_path.open("x", encoding="utf-8-sig", newline="") as handle:
+            writer = csv.DictWriter(handle, fieldnames=fields)
+            writer.writeheader()
+            for row in sample:
+                writer.writerow({key: row[key] for key in public})
+        (staged / "review.html").write_text(render(csv_path), encoding="utf8")
+        staged.rename(destination.resolve())
+
+
 def render(worksheet, resume=None):
     fields, rows = read_worksheet(worksheet)
     if resume:
@@ -44,6 +73,7 @@ def render(worksheet, resume=None):
             "notes",
             "supported_citations",
             "justified_abstention",
+            "numerical_correct",
         }
         if set(saved_fields) != set(fields) or saved.keys() != {
             r["blind_id"] for r in rows
@@ -107,12 +137,20 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; }
 <aside><h3>Review</h3>
 <label>Correctness <select id="correct"><option value="">Unscored</option><option value="1">Correct</option><option value="0">Incorrect</option></select></label>
 <label>Full support <select id="fully_supported"><option value="">Unscored</option><option value="1">Supported</option><option value="0">Unsupported</option></select></label>
+<div id="optional" hidden>
+<label>Numerical correctness <select id="numerical_correct"><option value="">Unassessed or inapplicable</option><option value="1">Correct</option><option value="0">Incorrect</option></select></label>
+<label>Supported citation links <input id="supported_citations" type="number" min="0" step="1" placeholder="Unassessed"></label>
+</div>
 <label>Notes<textarea id="notes" rows="3"></textarea></label>
 <p id="storage" role="status">The exported CSV is the durable review record.</p></aside>
 <script>
 const {rows, fields, metadata, batch} = /* REVIEW_DATA */;
 const element = id => document.getElementById(id);
 const editable = ["correct", "fully_supported", "notes"];
+if (fields.includes("numerical_correct")) {
+  editable.push("numerical_correct", "supported_citations");
+  element("optional").hidden = false;
+}
 const storageKey = "proofledger-review-" + batch;
 const complete = row => ["0", "1"].includes(row.correct) && ["0", "1"].includes(row.fully_supported);
 let index = 0;
@@ -143,7 +181,8 @@ function show() {
   element("metadata").textContent = info ? "Benchmark scope: " + info.join(" · ") : "";
   const candidate = JSON.parse(row.candidate);
   element("candidate").textContent = [candidate.answer, ...(candidate.claims || []).map(claim =>
-    claim.text + " [" + claim.citations.join(", ") + "]")].filter(Boolean).join("\\n\\n");
+    claim.text + " [" + claim.citations.join(", ") + "]"),
+    candidate.calculation ? JSON.stringify(candidate.calculation, null, 2) : ""].filter(Boolean).join("\\n\\n");
   const excerpts = element("excerpts");
   excerpts.replaceChildren();
   for (const [id, text] of JSON.parse(row.excerpts)) {
@@ -187,9 +226,20 @@ def main():
     args = argparse.ArgumentParser(description=__doc__)
     args.add_argument("directory", type=Path)
     args.add_argument(
+        "--independent",
+        type=Path,
+        help="Prepare the prespecified blinded held-out subset",
+    )
+    args.add_argument(
         "--resume", type=Path, help="Restore labels from a saved partial CSV"
     )
     args = args.parse_args()
+    if args.independent:
+        from .generation import validate_heldout_review
+
+        validate_heldout_review(args.directory)
+        independent_sample(args.directory / "review.csv", args.independent)
+        return
     file = args.directory / ("review.resumed.html" if args.resume else "review.html")
     page = render(args.directory / "review.csv", args.resume)
     staged = file.with_suffix(".html.tmp")

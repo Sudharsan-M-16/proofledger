@@ -14,11 +14,13 @@ from proofledger.study import save
 
 
 def reviewed_assignments(packet, worksheet):
-    cases = {row["assignment"]: row for row in json.loads(packet.read_bytes())}
+    entries = json.loads(packet.read_bytes())
+    cases = {row["assignment"]: row for row in entries}
     with worksheet.open(encoding="utf-8-sig", newline="") as handle:
         decisions = list(csv.DictReader(handle))
     if (
-        len(cases) != 38
+        len(entries) != 38
+        or len(cases) != 38
         or len(decisions) != 38
         or {r["assignment"] for r in decisions} != cases.keys()
     ):
@@ -124,5 +126,29 @@ if __name__ == "__main__":
         type=Path,
         help="Evaluate the development mapping CSV against its packet",
     )
+    p.add_argument(
+        "--require-complete",
+        action="store_true",
+        help="Require all development decisions before reporting",
+    )
     a = p.parse_args()
+    if a.require_complete:
+        if not a.worksheet:
+            p.error("--require-complete requires --worksheet")
+        audit = json.loads(Path("results/development-structural-v2.json").read_bytes())
+        packet = json.loads(a.roster.read_bytes())
+        expected = {
+            (row["assignment"], row["question"], row["status"]) for row in audit
+        }
+        actual = {
+            (row["assignment"], row["question_id"], row["status"]) for row in packet
+        }
+        if actual != expected:
+            p.error("Mapping packet differs from the audited development assignments")
+        pending = sum(
+            row["decision"] == "unreviewed"
+            for row in reviewed_assignments(a.roster, a.worksheet)
+        )
+        if pending:
+            p.error(f"{pending} evidence assignments still require human decisions")
     save(a.output, evaluate(a.catalog, a.roster, a.worksheet))

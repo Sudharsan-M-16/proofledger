@@ -17,6 +17,48 @@ def read_review(path):
         return list(csv.DictReader(f))
 
 
+def reviewer_agreement(primary, independent, original_review):
+    """Compare independent first-pass judgments before any adjudication."""
+    from .review_workbench import sample_drafts
+
+    def unique_rows(path):
+        rows = read_review(path)
+        indexed = {row["blind_id"]: row for row in rows}
+        if len(rows) != len(indexed) or not rows:
+            raise ValueError("Expected nonempty review with unique blind IDs")
+        return indexed
+
+    original = {
+        row["blind_id"]: row for row in sample_drafts(read_review(original_review))
+    }
+    first = unique_rows(primary)
+    second = unique_rows(independent)
+    if original.keys() != second.keys() or not original.keys() <= first.keys():
+        raise ValueError("Independent review must cover the complete selected subset")
+    result = {}
+    for label in ("correct", "fully_supported"):
+        disagreements = []
+        for blind_id, item in original.items():
+            for row in (first[blind_id], second[blind_id]):
+                if any(
+                    row[k] != item[k]
+                    for k in ("question", "reference", "candidate", "excerpts")
+                ):
+                    raise ValueError(
+                        "Independent review content differs from the selected subset"
+                    )
+                if row[label] not in ("0", "1"):
+                    raise ValueError("Resolve missing independent binary labels")
+            if first[blind_id][label] != second[blind_id][label]:
+                disagreements.append(blind_id)
+        result[label] = {
+            "n": len(original),
+            "agreement": (len(original) - len(disagreements)) / len(original),
+            "disagreements": disagreements,
+        }
+    return result
+
+
 def preflight(review_dir, worksheet):
     mapping = json.loads((review_dir / "private-key.json").read_text())
     original = read_review(review_dir / "review.csv")
@@ -100,7 +142,13 @@ def score(review_dir, worksheet=None, expected_trials=None, expected_split=None)
     if len(reviews) != len(review_by_id) or not review_by_id.keys() <= mapping.keys():
         raise ValueError("Review IDs differ from exported assignment")
     if worksheet is not None and worksheet.resolve() != original.resolve():
-        fields = ("question", "reference", "candidate", "excerpts")
+        fields = (
+            "question",
+            "reference",
+            "candidate",
+            "excerpts",
+            "abstention_eligible",
+        )
         originals = {r["blind_id"]: r for r in read_review(original)}
         if review_by_id.keys() != originals.keys() or any(
             row.get(field) != originals[blind_id].get(field)
@@ -226,6 +274,9 @@ def score(review_dir, worksheet=None, expected_trials=None, expected_split=None)
             coverage=float(a[:, 0].mean()),
             accuracy=float(a[:, 1].mean()),
             grounded=float(a[:, 3].mean()),
+            accepted_grounded_accuracy=float(a[:, 3].sum() / a[:, 0].sum())
+            if a[:, 0].sum()
+            else None,
             supported_rate=float(a[:, 2].mean()),
             conditional_accuracy=float(a[:, 1].sum() / a[:, 0].sum())
             if a[:, 0].sum()
@@ -292,8 +343,17 @@ if __name__ == "__main__":
     p.add_argument("--expected-trials", type=int)
     p.add_argument("--split", choices=["development", "generation"])
     p.add_argument("--preflight", action="store_true")
+    p.add_argument("--second-review", type=Path)
+    p.add_argument("--first-review", type=Path)
     p.add_argument("--output", type=Path, default=OUT / "scored.json")
     args = p.parse_args()
+    if args.second_review or args.first_review:
+        if not (
+            args.split == "generation" and args.first_review and args.second_review
+        ):
+            p.error("Provide both first-pass review files with --split generation")
+        if args.first_review.samefile(args.second_review):
+            p.error("First and second reviews must be separate files")
     if args.preflight:
         print(
             json.dumps(
@@ -317,4 +377,10 @@ if __name__ == "__main__":
         )
     elif args.split == "generation":
         result["freeze_sha256"] = heldout_progress()["freeze_sha256"]
+        if args.second_review:
+            result["reviewer_agreement"] = reviewer_agreement(
+                args.first_review,
+                args.second_review,
+                args.review / "review.csv",
+            )
     save(args.output, result)

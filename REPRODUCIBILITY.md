@@ -87,7 +87,7 @@ With Ollama running and the expanded catalog built, execute the following from t
 
 Prerequisites are the expanded catalog at `data/work/catalog-v3.json` and its pinned indexes and snapshots, original development trial database, FinRank release, pinned retrieval results, completed review and the matching local Ollama model. The script scores development, freezes the selected configuration, and runs the 60 held-out questions. For a completed development CSV saved elsewhere use `-Worksheet PATH` for preflight and execution. The verifier conditions replay each saved calculator proposal. Failures and abstentions occupy trial slots. Rerun the same command after interruption to reuse finished slots. After a freeze exists, inspect the validated count with `uv run --locked python -m proofledger.generation --split generation --progress`. The 480-slot completion gate writes `results/heldout-progress.json` and enables export under `data/work/review-heldout`. Existing review files are preserved.
 
-Open `data/work/review-heldout/review.html` locally, complete the separate blinded review and save `review.completed.csv` in that directory. Aggregate and render the held-out outcomes with:
+The runner prepares a blank independent sample of up to 25 answered drafts using the prespecified procedure in [Human tasks](HUMAN_TASKS.md). Preserve both reviewers' first-pass exports before adjudication. The scoring command there includes both files for separate correctness and support agreement. Use the following commands when only the primary review is available. Save its full compact export as `data/work/review-heldout/review.completed.csv`.
 
 ~~~powershell
 uv run --locked python -m proofledger.scoring data/work/review-heldout --worksheet data/work/review-heldout/review.completed.csv --split generation --expected-trials 480 --output results/heldout-scored.json
@@ -95,6 +95,8 @@ uv run --locked python scripts/heldout_report.py
 ~~~
 
 The report requires all 480 frozen slots and scores tied to their freeze. It renders the table, chart, paired intervals and prior research narrative. The generated report and chart, freeze, progress and score files under `results/` are ignored by Git. Preserve them alongside the original local records.
+
+The compact worksheet supports optional counts of supported claim-to-excerpt links and binary numerical correctness on assessable numeric answers. For a separate abstention audit after all slots complete, run `uv run --locked python -m proofledger.generation --split generation --blind data/work/review-heldout-full` once. The full export uses the same stable assignment order. Review only rows with `abstention_eligible=1` using the originally available evidence. Mark `justified_abstention` as 1 when evidence was insufficient and 0 when sufficient. Leave uncertain judgments blank and preserve their notes. To score these optional judgments, transfer the compact answer labels by blind ID into a copy of the full worksheet and use that directory and its completed copy for scoring. Report optional counts with their reviewed denominators.
 
 The additional source manifest has a per-file receipt and expected SHA-256. `uv run python -m proofledger.corpus --offline` checks and indexes previously downloaded files without contacting the network. The development audit uses cached model proposals and writes the separate alignment review packet to `data/work/development-alignment-review.json`. Each entry contains candidate source locations and text, with a blank human decision. This packet is distinct from answer review.
 

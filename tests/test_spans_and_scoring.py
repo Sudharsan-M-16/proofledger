@@ -111,8 +111,18 @@ def test_compact_review_keeps_abstentions_in_paired_scores(tmp_path, monkeypatch
         writer.writerow(["a1", 1, 1, 2])
     result = scoring.score(tmp_path)
     assert result["development/bm25/3"]["grounded"] == 0.5
+    assert result["development/bm25/3"]["accepted_grounded_accuracy"] == 1
+    assert result["development/dense/3"]["accepted_grounded_accuracy"] is None
     assert result["development/bm25/3"]["citation_precision"] == 1
     assert (
         result["paired_grounded"]["development/dense/3 minus bm25/3"]["difference"]
         == -0.5
     )
+    with (tmp_path / "review.csv").open("w", newline="") as handle:
+        csv.writer(handle).writerows(
+            [["blind_id", "correct", "fully_supported"], ["a1", 1, 0]]
+        )
+    unsupported = scoring.score(tmp_path)["development/bm25/3"]
+    assert unsupported["conditional_accuracy"] == 1
+    assert unsupported["accepted_grounded_accuracy"] == 0
+    assert unsupported["unsupported_answer_rate"] == 0.5

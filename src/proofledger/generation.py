@@ -339,6 +339,16 @@ def heldout_progress():
     }
 
 
+def blinded_candidate(trial):
+    # Keep verification-only metadata and superseded drafts out of reviewer exports.
+    output = trial.get("output", {})
+    return {
+        key: output[key]
+        for key in ("answer", "claims", "missing", "calculation")
+        if key in output
+    }
+
+
 def validate_heldout_review(directory):
     if not heldout_progress()["complete"]:
         raise ValueError("The held-out batch requires all 480 frozen trial slots")
@@ -373,8 +383,13 @@ def validate_heldout_review(directory):
         if (
             row["question"] != item["question"]
             or row["reference"] != item["answer"]
-            or json.loads(row["candidate"]) != trial.get("output", {})
+            or json.loads(row["candidate"]) != blinded_candidate(trial)
             or json.loads(row["excerpts"]) != trial["shown"]
+            or (
+                "abstention_eligible" in row
+                and row["abstention_eligible"]
+                != str(int(trial["status"] == "abstained"))
+            )
         ):
             raise ValueError(
                 "Original held-out worksheet differs from the frozen trial"
@@ -419,6 +434,8 @@ def write_blind(directory, answered_only, split):
                 "notes",
                 "supported_citations",
                 "justified_abstention",
+                "numerical_correct",
+                "abstention_eligible",
             ]
         )
         mapping = {}
@@ -433,13 +450,19 @@ def write_blind(directory, answered_only, split):
                     n,
                     item["question"],
                     item["answer"],
-                    json.dumps(obj.get("output", {})),
+                    json.dumps(
+                        blinded_candidate(obj)
+                        if split == "generation"
+                        else obj.get("output", {})
+                    ),
                     json.dumps(obj["shown"]),
                     "",
                     "",
                     "",
                     "",
                     "",
+                    "",
+                    str(int(obj["status"] == "abstained")),
                 ]
             )
     save(directory / "private-key.json", mapping)

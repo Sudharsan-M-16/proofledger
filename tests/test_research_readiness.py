@@ -4,7 +4,7 @@ from dataclasses import replace
 
 import pytest
 
-from proofledger import corpus, generation, review_workbench
+from proofledger import corpus, generation, review_workbench, scoring
 from proofledger.alignment import FilingText, tokens
 from proofledger.evidence import APPLE, Document
 from proofledger.sourcecheck import check_claims, normalize
@@ -130,6 +130,63 @@ def test_review_page_keeps_labels_and_does_not_include_assignment(
     backup.write_bytes(backup.read_bytes().replace(b"neutral", b"substituted"))
     with pytest.raises(ValueError, match="changed the original"):
         review_workbench.render(file, backup)
+
+
+def test_independent_subset_and_first_pass_agreement(tmp_path, monkeypatch):
+    monkeypatch.setattr(review_workbench, "records", lambda: [])
+    source = tmp_path / "review.csv"
+    fields = [
+        "blind_id",
+        "question",
+        "reference",
+        "candidate",
+        "excerpts",
+        "correct",
+        "fully_supported",
+        "notes",
+    ]
+    with source.open("w", newline="", encoding="utf8") as handle:
+        writer = csv.writer(handle)
+        writer.writerow(fields)
+        for i in range(30):
+            writer.writerow(
+                [
+                    str(i),
+                    "fixture",
+                    "ref",
+                    "{}",
+                    "[]",
+                    "1",
+                    "0",
+                    "private first-pass note",
+                ]
+            )
+    sample = tmp_path / "independent"
+    review_workbench.independent_sample(source, sample)
+    rows = scoring.read_review(sample / "review.csv")
+    assert len(rows) == 25
+    assert all(not row["correct"] and not row["fully_supported"] for row in rows)
+    assert "private first-pass note" not in (sample / "review.html").read_text(
+        encoding="utf8"
+    )
+    assert not (sample / "private-key.json").exists()
+    with pytest.raises(FileExistsError):
+        review_workbench.independent_sample(source, sample)
+    second = tmp_path / "second.csv"
+    with second.open("w", newline="", encoding="utf8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fields)
+        writer.writeheader()
+        for i, row in enumerate(rows):
+            writer.writerow(
+                {**row, "correct": "1", "fully_supported": str(int(i == 0))}
+            )
+    result = scoring.reviewer_agreement(source, second, source)
+    assert result["correct"]["agreement"] == 1
+    assert result["fully_supported"]["agreement"] == 24 / 25
+    assert result["fully_supported"]["disagreements"] == [rows[0]["blind_id"]]
+    assert generation.blinded_candidate(
+        {"output": {"answer": "a", "source_locations": ["private"]}}
+    ) == {"answer": "a"}
 
 
 def test_stale_freeze_stops_before_loading_benchmark(tmp_path, monkeypatch):
